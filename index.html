@@ -194,7 +194,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <p class="sub">Lo básico en una mirada. Lo que dice "por definir" es lo que falta decidir.</p>
     <div class="stats">
       <div><small>Fechas</small><strong>Lun 1 a mié 10 de marzo</strong></div>
-      <div><small>Viajan</small><strong>Sean, Naza y Fabiana, siempre juntos</strong></div>
+      <div><small>Viajan</small><strong>Sean, Naza y Fabiana, siempre juntos (más la mamá, según el plan)</strong></div>
       <div><small>Ciudades</small><strong>París y Médis (Royan)</strong></div>
       <div><small>Vuelos</small><strong>Por definir</strong></div>
       <div><small>Hotel en París</small><strong>Por definir</strong></div>
@@ -256,7 +256,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 
       <div class="day has-ph"><div class="d"><b>5</b><span>Vie 5 mar</span></div><div>
         <h3>Tren a Royan y Médis</h3>
-        <ul><li>Salir después del mediodía por la trasnochada.</li><li>Duración: de 3h45 a unas 5h20, con 1 o 2 transbordos (Angoulême o Saintes). Unos 6 trenes al día.</li><li>Pendiente: cómo llegan de la estación a la casa.</li></ul>
+        <ul><li>Salir después del mediodía por la trasnochada.</li><li>Duración: de 3h45 a unas 5h20, con 1 o 2 transbordos (Angoulême o Saintes). Unos 6 trenes al día.</li><li>Dormir en casa de la mamá si los hospeda (no es obligatorio). Pendiente: cómo llegan de la estación a la casa.</li></ul>
         <div class="chips">
           <a class="chip" href="https://www.sncf-connect.com/en-en/train/timetables/paris/royan" target="_blank" rel="noopener">Horarios SNCF</a>
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Gare+de+Royan" target="_blank" rel="noopener">Estación de Royan</a>
@@ -291,6 +291,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 
     <!-- ===== plan B ===== -->
     <div id="plan-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+      <div class="note" style="margin-top:0"><strong>Aquí la mamá viene a París</strong> y se une al grupo, así que son 4 personas y el hospedaje se cotiza para cuatro. Falta saber qué días llega y cuántas noches se queda.</div>
 
       <div class="day"><div class="d"><b>1</b><span>Lun 1 mar</span></div><div><h3>Llegada a París</h3><p>Igual que el Plan A.</p></div></div>
       <div class="day"><div class="d"><b>2</b><span>Mar 2 mar</span></div><div><h3>Torre Eiffel y Arco del Triunfo</h3><p>Igual que el Plan A.</p></div></div>
@@ -412,20 +413,29 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 <section id="hospedaje">
   <div class="wrap">
     <h2>Hospedaje</h2>
-    <p class="sub">Para tres personas en <strong>un solo cuarto con varias camas</strong> (triple). Pidan siempre "chambre triple" o "triple room", porque muchos hoteles solo ofrecen dobles. Lo ideal es una sola zona: <strong>1 al 5 de marzo</strong> (4 noches) y <strong>8 al 10</strong> (2 noches), y pedir que guarden las maletas mientras están en Médis. Los precios cambian por fecha, por eso los links ya llevan tus fechas para ver el precio real. Abajo van las opciones disponibles con su precio en colones.</p>
+    <p class="sub">Para tres personas (cuatro si viene la mamá a París) en <strong>un solo cuarto con varias camas</strong> (triple). Pidan siempre "chambre triple" o "triple room", porque muchos hoteles solo ofrecen dobles. Lo ideal es una sola zona: <strong>1 al 5 de marzo</strong> (4 noches) y <strong>8 al 10</strong> (2 noches), y pedir que guarden las maletas mientras están en Médis. Los precios cambian por fecha, por eso los links ya llevan tus fechas para ver el precio real. Abajo van las opciones disponibles con su precio en colones.</p>
 
 
     <h3 style="font-size:22px;margin:22px 0 6px">Opciones disponibles</h3>
-    <p class="mapnote" style="margin:0 0 10px">Precios por noche para el cuarto (para los albergues, por las tres personas), y el total de <strong>6 noches</strong> del Plan A (1 al 5 y 8 al 10 de marzo). No incluyen el impuesto de estancia. Para el Plan B son 9 noches.</p>
+    <p class="mapnote" style="margin:0 0 10px">Precios por noche del cuarto (para los albergues, por todas las personas) y el total de noches del escenario elegido. El Plan A usa 6 noches (1 al 5 y 8 al 10 de marzo) y el Plan B usa 9 (1 al 10). No incluyen el impuesto de estancia.</p>
     <div class="priv" style="margin:0 0 12px;border-style:solid">
       <label for="fx">Tipo de cambio: ₡ por 1 euro</label>
       <div class="f"><input type="text" id="fx" value="477" inputmode="decimal" style="flex:0 1 120px" aria-label="Colones por euro">
       <button type="button" id="fx-reset" class="g">Restablecer</button></div>
       <small>Valor de mercado del 12 de diciembre de 2026: 1 € = ₡477 y 1 US$ = ₡442,80. Los últimos 90 días fue de ₡477 a ₡520 por euro. Un banco o una tarjeta suma su propio margen, normalmente unos pocos puntos más. Cambia el número y la tabla se recalcula.</small>
     </div>
+    <div class="priv" style="margin:0 0 12px;border-style:solid">
+      <label for="esc">Escenario</label>
+      <select id="esc" style="font:inherit;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%">
+        <option value="6|3">Plan A: 3 personas, 6 noches (la mamá hospeda en Médis)</option>
+        <option value="9|4">Plan B con la mamá: 4 personas, 9 noches</option>
+        <option value="9|3">Plan B sin la mamá: 3 personas, 9 noches</option>
+      </select>
+      <small>Con 4 personas se calculan <strong>dos cuartos</strong>, como estimado. También puede haber un cuarto cuádruple o familiar, que se cotiza aparte (el Royal Saint Michel tiene uno de 4 personas, de 37 m²). Para el Plan A se asume que la mamá los hospeda las noches del 5, 6 y 7 en Médis; si no, hay que sumar hotel en Royan, que no está en esta tabla.</small>
+    </div>
     <div class="scroll"><table id="opts">
-      <thead><tr><th>Opción</th><th>Cuarto y fuente</th><th>Precio en euros</th><th>Por noche en colones</th><th>6 noches en colones</th></tr></thead>
-      <tbody><tr><td><strong>Solar Hotel</strong><br><span style="color:var(--dim)">Denfert-Rochereau (14e)</span></td><td>Habitación con desayuno bio incluido; falta confirmar si hay triple<div style="margin-top:6px">Rango publicado en su sitio oficial<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Confirmar triple</span></div></td><td class="num"><span class="eur" data-a="99" data-b="199" data-m="1">99 a 199 €</span></td><td class="num"><span class="crc" data-a="99" data-b="199" data-m="1" data-n="1">₡47.000 a ₡95.000</span></td><td class="num"><span class="crc" data-a="99" data-b="199" data-m="1" data-n="6">₡283.000 a ₡570.000</span></td></tr><tr><td><strong>Cluny Square</strong><br><span style="color:var(--dim)">Barrio Latino</span></td><td>Cuarto base; el triple no tiene precio publicado<div style="margin-top:6px">Precio inicial en portales de reserva ("desde")<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Triple por confirmar</span></div></td><td class="num"><span class="eur" data-a="155" data-b="155" data-m="1">desde 155 €</span></td><td class="num"><span class="crc" data-a="155" data-b="155" data-m="1" data-n="1">desde ₡74.000</span></td><td class="num"><span class="crc" data-a="155" data-b="155" data-m="1" data-n="6">desde ₡444.000</span></td></tr><tr><td><strong>Royal Saint Michel</strong><br><span style="color:var(--dim)">Barrio Latino, frente a la fuente Saint-Michel</span></td><td>Existe Triple Superior (21 m², 2 camas y un sofá cama); el precio sube sobre el base<div style="margin-top:6px">Precio inicial en portales de reserva ("desde")<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Triple confirmado en su sitio</span></div></td><td class="num"><span class="eur" data-a="160" data-b="160" data-m="1">desde 160 €</span></td><td class="num"><span class="crc" data-a="160" data-b="160" data-m="1" data-n="1">desde ₡76.000</span></td><td class="num"><span class="crc" data-a="160" data-b="160" data-m="1" data-n="6">desde ₡458.000</span></td></tr><tr><td><strong>Albergue, cama en dormitorio</strong><br><span style="color:var(--dim)">Varias zonas</span></td><td>Una cama por persona, dormitorio compartido; el cuarto privado cuesta más<div style="margin-top:6px">Rango de Hostelworld y guías (por persona)<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Solo referencia</span></div></td><td class="num"><span class="eur" data-a="30" data-b="50" data-m="3">30 a 50 € (x3)</span></td><td class="num"><span class="crc" data-a="30" data-b="50" data-m="3" data-n="1">₡43.000 a ₡72.000</span></td><td class="num"><span class="crc" data-a="30" data-b="50" data-m="3" data-n="6">₡258.000 a ₡429.000</span></td></tr><tr><td><strong>Referencia del mercado</strong><br><span style="color:var(--dim)">Todo París, hoteles</span></td><td>Muestra de enero de 2027: lo más barato en 3 estrellas y la mediana<div style="margin-top:6px">Muestra de un buscador de precios<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Solo referencia</span></div></td><td class="num">US$51 a US$148</td><td class="num"><span class="crc-usd" data-a="51" data-b="148" data-n="1">₡23.000 a ₡66.000</span></td><td class="num"><span class="crc-usd" data-a="51" data-b="148" data-n="6">₡135.000 a ₡393.000</span></td></tr></tbody>
+      <thead><tr><th>Opción</th><th>Cuarto y fuente</th><th>Precio en euros</th><th>Por noche en colones</th><th id="th-n">6 noches en colones</th></tr></thead>
+      <tbody><tr><td><strong>Solar Hotel</strong><br><span style="color:var(--dim)">Denfert-Rochereau (14e)</span></td><td>Habitación con desayuno bio incluido; falta confirmar si hay triple<div style="margin-top:6px">Rango publicado en su sitio oficial<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Confirmar triple</span></div></td><td class="num"><span class="eur" data-a="99" data-b="199" data-k="room">99 a 199 €</span></td><td class="num"><span class="crc" data-a="99" data-b="199" data-k="room" data-n="1">₡47.000 a ₡95.000</span></td><td class="num"><span class="crc" data-a="99" data-b="199" data-k="room" data-n="6">₡283.000 a ₡570.000</span></td></tr><tr><td><strong>Cluny Square</strong><br><span style="color:var(--dim)">Barrio Latino</span></td><td>Cuarto base; el triple no tiene precio publicado<div style="margin-top:6px">Precio inicial en portales de reserva ("desde")<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Triple por confirmar</span></div></td><td class="num"><span class="eur" data-a="155" data-b="155" data-k="room">desde 155 €</span></td><td class="num"><span class="crc" data-a="155" data-b="155" data-k="room" data-n="1">desde ₡74.000</span></td><td class="num"><span class="crc" data-a="155" data-b="155" data-k="room" data-n="6">desde ₡444.000</span></td></tr><tr><td><strong>Royal Saint Michel</strong><br><span style="color:var(--dim)">Barrio Latino, frente a la fuente Saint-Michel</span></td><td>Existe Triple Superior (21 m², 2 camas y un sofá cama); el precio sube sobre el base<div style="margin-top:6px">Precio inicial en portales de reserva ("desde")<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Triple confirmado en su sitio</span></div></td><td class="num"><span class="eur" data-a="160" data-b="160" data-k="room">desde 160 €</span></td><td class="num"><span class="crc" data-a="160" data-b="160" data-k="room" data-n="1">desde ₡76.000</span></td><td class="num"><span class="crc" data-a="160" data-b="160" data-k="room" data-n="6">desde ₡458.000</span></td></tr><tr><td><strong>Albergue, cama en dormitorio</strong><br><span style="color:var(--dim)">Varias zonas</span></td><td>Una cama por persona, dormitorio compartido; el cuarto privado cuesta más<div style="margin-top:6px">Rango de Hostelworld y guías (por persona)<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Solo referencia</span></div></td><td class="num"><span class="eur" data-a="30" data-b="50" data-k="pp">30 a 50 € (x3)</span></td><td class="num"><span class="crc" data-a="30" data-b="50" data-k="pp" data-n="1">₡43.000 a ₡72.000</span></td><td class="num"><span class="crc" data-a="30" data-b="50" data-k="pp" data-n="6">₡258.000 a ₡429.000</span></td></tr><tr><td><strong>Referencia del mercado</strong><br><span style="color:var(--dim)">Todo París, hoteles</span></td><td>Muestra de enero de 2027: lo más barato en 3 estrellas y la mediana<div style="margin-top:6px">Muestra de un buscador de precios<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Solo referencia</span></div></td><td class="num">US$51 a US$148</td><td class="num"><span class="crc" data-usd="1" data-k="room" data-a="51" data-b="148" data-n="1">₡23.000 a ₡66.000</span></td><td class="num"><span class="crc" data-usd="1" data-k="room" data-a="51" data-b="148" data-n="6">₡135.000 a ₡393.000</span></td></tr></tbody>
     </table></div>
     <div class="note" style="margin-top:12px"><strong>Cómo leerla:</strong> estos son precios publicados hoy, no cotizaciones para marzo de 2027. Marzo suele caer entre enero (lo más barato del año) y junio (el doble). Un cuarto triple casi siempre cuesta más que el precio inicial de "desde". Lo único confirmado como precio de cuarto es el rango del Solar Hotel, según su propio sitio. Quartier Latin, Clairefontaine y Grand Cœur Latin no tienen precio verificado, y Airbnb depende de cada anuncio: ahí hay que usar el link con tus fechas.</div>
 
@@ -436,7 +446,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
       <div class="card"><h3>Saint Michel Quartier Latin</h3><p>Con aire acondicionado, ubicación 9.7 en Booking.</p><div class="chips"><a class="chip" href="https://www.booking.com/hotel/fr/saint-michel-quartier-latin-paris12.html" target="_blank" rel="noopener">Ver en Booking</a></div></div>
       <div class="card"><h3>Hotel Grand Cœur Latin</h3><p>75 habitaciones con aire acondicionado, caja fuerte y café o té en el cuarto.</p><div class="chips"><a class="chip" href="https://www.booking.com/district/fr/paris/latin-quarter.en-gb.html" target="_blank" rel="noopener">Ver zona en Booking</a></div></div>
     </div>
-    <div class="chips" style="margin-top:12px"><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=3&no_rooms=1&group_children=0&checkin=2027-03-01&checkout=2027-03-05&ss=Saint-Michel%2C+Paris" target="_blank" rel="noopener">Buscar en Saint-Michel con mis fechas</a></div>
+    <div class="chips" style="margin-top:12px"><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=3&no_rooms=1&group_children=0&checkin=2027-03-01&checkout=2027-03-05&ss=Saint-Michel%2C+Paris" target="_blank" rel="noopener">Buscar en Saint-Michel con mis fechas</a><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=4&amp;no_rooms=2&amp;group_children=0&amp;checkin=2027-03-01&amp;checkout=2027-03-10&amp;ss=Saint-Michel%2C+Paris" target="_blank" rel="noopener">Con la mamá: 4 personas, 1 al 10</a></div>
 
     <h3 style="font-size:22px;margin:28px 0 12px">Hoteles cerca de Denfert-Rochereau (14e)</h3>
     <p class="mapnote" style="margin-top:-6px">Ventaja: las Catacumbas están a pie y el RER B va directo al aeropuerto. Suelen costar menos que el Barrio Latino. El Hôtel du Midi (también en Denfert) está cerrado por obras hasta septiembre de 2027, así que no sirve para marzo.</p>
@@ -446,7 +456,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
       <div class="card"><h3>Hôtel Clairefontaine</h3><p>Ubicación 9.1 con más de 1.300 reseñas en Booking.</p><div class="chips"><a class="chip" href="https://www.booking.com/hotel/fr/ha-tel-clairefontaine.nl.html" target="_blank" rel="noopener">Ver en Booking</a></div></div>
       <div class="card"><h3>Todos los hoteles junto a Denfert</h3><p>Lista de Booking con los más cercanos a la estación.</p><div class="chips"><a class="chip" href="https://www.booking.com/landmark/fr/denfert-rochereau1.it.html" target="_blank" rel="noopener">Ver lista</a></div></div>
     </div>
-    <div class="chips" style="margin-top:12px"><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=3&no_rooms=1&group_children=0&checkin=2027-03-01&checkout=2027-03-05&ss=Denfert-Rochereau%2C+Paris" target="_blank" rel="noopener">Buscar en Denfert-Rochereau con mis fechas</a></div>
+    <div class="chips" style="margin-top:12px"><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=3&no_rooms=1&group_children=0&checkin=2027-03-01&checkout=2027-03-05&ss=Denfert-Rochereau%2C+Paris" target="_blank" rel="noopener">Buscar en Denfert-Rochereau con mis fechas</a><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=4&amp;no_rooms=2&amp;group_children=0&amp;checkin=2027-03-01&amp;checkout=2027-03-10&amp;ss=Denfert-Rochereau%2C+Paris" target="_blank" rel="noopener">Con la mamá: 4 personas, 1 al 10</a></div>
 
     <h3 style="font-size:22px;margin:28px 0 12px">Lo más barato</h3>
     <div class="cols">
@@ -580,6 +590,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
         <li><strong>Plan A o Plan B.</strong> El A incluye Médis, a unos 500 km de París (de 3h45 a 5h20 en tren, unas 4h45 en carro, por lado). El B no va a Royan ni a Médis y se queda en París y alrededores.</li>
         <li>Cuántas noches de fiesta quieren.</li>
         <li>Cuándo llegan realmente a París (¿1 o 2 de marzo?).</li>
+        <li>La mamá: ¿los hospeda en Médis (Plan A, opcional) o viene a París (Plan B, y entonces son 4 personas)? En el segundo caso, qué días llega y cuántas noches se queda.</li>
         <li>Si la mamá puede recoger en la estación o prestar carro.</li>
         <li>Presupuesto y moneda.</li>
       </ol>
@@ -676,22 +687,30 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   window.__mr = mr; window.__rb = rb;
 })();
 
-/* tabla de hospedaje: recalcula colones segun el tipo de cambio que pongas */
+/* tabla de hospedaje: recalcula colones segun tipo de cambio y escenario */
 (function(){
-  var fx=document.getElementById("fx"); if(!fx) return;
+  var fx=document.getElementById("fx"), esc=document.getElementById("esc"); if(!fx||!esc) return;
   var DEF=477, USD=442.8;
   function fmt(x){ return "₡"+(Math.round(x/1000)*1000).toLocaleString("de-DE"); }
   function paint(){
     var r=parseFloat(String(fx.value).replace(",","."));
     if(!(r>0)) r=DEF;
+    var sc=esc.value.split("|"), noches=+sc[0], pers=+sc[1], cuartos=Math.ceil(pers/3);
+    document.getElementById("th-n").textContent=noches+" noches en colones";
+    document.querySelectorAll("#opts .eur").forEach(function(e){
+      if(e.dataset.k==="pp") e.textContent=e.dataset.a+" a "+e.dataset.b+" € (x"+pers+")";
+    });
     document.querySelectorAll("#opts .crc").forEach(function(e){
-      var a=+e.dataset.a,b=+e.dataset.b,m=+e.dataset.m,n=+e.dataset.n;
-      var lo=a*m*n*r, hi=b*m*n*r;
+      var a=+e.dataset.a,b=+e.dataset.b,n=e.dataset.n==="1"?1:noches;
+      var m=e.dataset.k==="pp"?pers:cuartos, rate=e.dataset.usd?USD:r;
+      var lo=a*m*n*rate, hi=b*m*n*rate;
       e.textContent=(a===b?"desde "+fmt(lo):fmt(lo)+" a "+fmt(hi));
     });
   }
   fx.addEventListener("input",paint);
+  esc.addEventListener("change",paint);
   document.getElementById("fx-reset").addEventListener("click",function(){ fx.value=DEF; paint(); });
+  paint();
 })();
 
 /* mapa 3d con maplibre y openfreemap, se inicia solo cuando lo vas a ver */
