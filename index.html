@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Plan del viaje a Francia, 1 al 10 de marzo de 2027.">
+<title>Francia 2027 | 1 al 10 de marzo</title>
+<style>
+/* ok so: tokens primero, todo el color sale de aca */
+:root{
+  --bg:#f6f2ea; --panel:#fffdf8; --ink:#1b1b1f; --dim:#5d5d66; --line:#ddd6c8;
+  --accent:#1e3a6e; --accent-ink:#fff; --ok:#1c7f46; --warn:#a87a00; --bad:#b0232b;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101216; --panel:#171a20; --ink:#ece8df; --dim:#9a9aa3; --line:#2a2e37;
+        --accent:#8fb0ee; --accent-ink:#101216; --ok:#4cc27f; --warn:#e0b341; --bad:#e5666c;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0 0 .8em;text-wrap:pretty}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+
+/* nav pegada arriba */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;padding:6px 12px;font-size:14px;color:var(--dim);text-decoration:none;border-radius:999px}
+nav a:hover{color:var(--ink);background:var(--panel)}
+
+header.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,8vw,76px);letter-spacing:-.02em}
+.hero .lead{font-size:18px;color:var(--dim);max-width:60ch;margin-top:18px}
+.count{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.count div{min-width:64px}
+.count b{display:block;font:600 34px/1 var(--serif);font-variant-numeric:tabular-nums}
+.count span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+section{padding:56px 0 8px}
+section>.wrap>h2{font-size:clamp(28px,4.5vw,38px);margin-bottom:6px}
+.sub{color:var(--dim);margin-bottom:24px;max-width:62ch}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--line);background:var(--panel)}
+.stats div{padding:16px 18px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.stats strong{font:600 20px/1.3 var(--serif)}
+
+/* tabs de plan */
+.tabs{display:flex;gap:0;margin-bottom:18px;border:1px solid var(--line);width:fit-content;background:var(--panel)}
+.tabs button{font:inherit;font-size:14px;padding:9px 18px;border:0;background:transparent;color:var(--dim);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* dias */
+.day{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.day:last-child{border-bottom:1px solid var(--line)}
+.d{font-family:var(--serif)}
+.d b{display:block;font-size:34px;line-height:1;font-weight:600}
+.d span{font-size:13px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.day h3{font-size:21px;margin-bottom:6px}
+.day ul{margin:.4em 0 0;padding-left:1.1em;color:var(--dim)}
+.day li{margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border:1px solid currentColor;border-radius:3px;margin-left:8px;vertical-align:middle;font-family:var(--sans);font-weight:600}
+.tag.ok{color:var(--ok)} .tag.warn{color:var(--warn)} .tag.bad{color:var(--bad)}
+.note{border:1px solid var(--line);background:var(--panel);padding:14px 16px;margin:18px 0;font-size:15px}
+
+/* checklist */
+.todo{border:1px solid var(--line);background:var(--panel)}
+.row{display:grid;grid-template-columns:28px 1fr auto;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:start}
+.row:last-child{border-bottom:0}
+.row input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
+.row label{cursor:pointer}
+.row strong{display:block}
+.row small{color:var(--dim);display:block}
+.when{font-size:13px;color:var(--dim);white-space:nowrap;text-align:right}
+.row input:checked + label strong{text-decoration:line-through;color:var(--dim)}
+.prog{font-size:14px;color:var(--dim);margin-bottom:10px}
+
+/* comparativa */
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);font-size:15px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--dim);white-space:nowrap}
+.scroll{overflow-x:auto}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--panel);padding:18px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--dim);font-size:15px}
+
+footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+
+@media (max-width:640px){
+  .day{grid-template-columns:1fr;gap:6px}
+  .d b{display:inline;font-size:26px;margin-right:8px}
+  .row{grid-template-columns:28px 1fr}
+  .when{grid-column:2;text-align:left}
+  .stats div{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media print{nav{display:none}body{background:#fff;color:#000}.tabs{display:none}[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <div class="wrap">
+    <a href="#resumen">Resumen</a>
+    <a href="#itinerario">Itinerario</a>
+    <a href="#reservas">Reservas</a>
+    <a href="#noche">De noche</a>
+    <a href="#hiking">Hiking</a>
+    <a href="#practico">Práctico</a>
+    <a href="#pendientes">Pendientes</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">1 al 10 de marzo de 2027</div>
+    <h1>Francia, París y la costa atlántica</h1>
+    <p class="lead">Borrador para revisar. Ciudad, noche de jazz o fiesta, un par de días de hiking y la visita a la mamá en Médis, cerca de Royan.</p>
+    <div class="count" id="count" aria-live="off">
+      <div><b id="cd-d">--</b><span>días</span></div>
+      <div><b id="cd-h">--</b><span>horas</span></div>
+      <div><b id="cd-m">--</b><span>min</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="resumen">
+  <div class="wrap">
+    <h2>Resumen</h2>
+    <p class="sub">Lo básico en una mirada. Lo que dice "por definir" es lo que falta decidir.</p>
+    <div class="stats">
+      <div><small>Fechas</small><strong>Lun 1 a mié 10 de marzo</strong></div>
+      <div><small>Viajan</small><strong>Sean, Naza y una amiga</strong></div>
+      <div><small>Ciudades</small><strong>París y Médis (Royan)</strong></div>
+      <div><small>Vuelos</small><strong>Por definir</strong></div>
+      <div><small>Hotel en París</small><strong>Por definir</strong></div>
+      <div><small>Presupuesto</small><strong>Por definir</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="itinerario">
+  <div class="wrap">
+    <h2>Itinerario</h2>
+    <p class="sub">Dos versiones. El Plan A incluye la visita a Médis; el Plan B se queda en París y alrededores. Los días están acomodados con los cierres reales de cada lugar.</p>
+
+    <div class="tabs" role="tablist" aria-label="Elegir plan">
+      <button role="tab" id="tab-a" aria-selected="true" aria-controls="plan-a">Plan A: con Médis</button>
+      <button role="tab" id="tab-b" aria-selected="false" aria-controls="plan-b">Plan B: solo París</button>
+    </div>
+
+    <!-- ===== plan A ===== -->
+    <div id="plan-a" role="tabpanel" aria-labelledby="tab-a">
+
+      <div class="day"><div class="d"><b>1</b><span>Lun 1 mar</span></div><div>
+        <h3>Llegada a París</h3>
+        <p>Check-in, descanso y paseo suave. Si el vuelo sale el 1, probablemente llegan el 2: ver "pendientes".</p>
+        <div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Champs-%C3%89lys%C3%A9es+Paris" target="_blank" rel="noopener">Champs-Élysées</a></div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>2</b><span>Mar 2 mar</span></div><div>
+        <h3>Torre Eiffel y Arco del Triunfo <span class="tag warn">Reservar</span></h3>
+        <ul><li>Mañana: Torre Eiffel con hora fija.</li><li>Tarde: Arco del Triunfo y paseo por los Champs-Élysées.</li><li>El Louvre cierra los martes, por eso hoy no.</li></ul>
+        <div class="chips">
+          <a class="chip" href="https://ticket.toureiffel.paris/en" target="_blank" rel="noopener">Entradas Eiffel</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Tour+Eiffel" target="_blank" rel="noopener">Mapa Eiffel</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Arc+de+Triomphe+Paris" target="_blank" rel="noopener">Mapa Arco</a>
+        </div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>3</b><span>Mié 3 mar</span></div><div>
+        <h3>Louvre <span class="tag warn">Reservar</span></h3>
+        <ul><li>Miércoles abre hasta las 21:00, así que se puede ir con calma.</li><li>Entrada para no europeos: 32 € (confirmar al comprar).</li></ul>
+        <div class="chips">
+          <a class="chip" href="https://www.louvre.fr/en/visit/hours-admission/tickets-and-prices" target="_blank" rel="noopener">Entradas Louvre</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+du+Louvre" target="_blank" rel="noopener">Mapa</a>
+        </div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>4</b><span>Jue 4 mar</span></div><div>
+        <h3>Catacumbas y noche de jazz <span class="tag warn">Reservar</span></h3>
+        <ul><li>Mediodía: Catacumbas (entrada con hora, se compra 7 días antes).</li><li>Cena por Saint-Michel.</li><li>Noche: Caveau de la Huchette, llegar a las 20:45. Ver sección "De noche".</li></ul>
+        <div class="chips">
+          <a class="chip" href="https://catacombes.paris.fr/es" target="_blank" rel="noopener">Catacumbas oficial</a>
+          <a class="chip" href="https://caveaudelahuchette.fr/" target="_blank" rel="noopener">Caveau</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Catacombes+de+Paris" target="_blank" rel="noopener">Mapa Catacumbas</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Caveau+de+la+Huchette+Paris" target="_blank" rel="noopener">Mapa Caveau</a>
+        </div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>5</b><span>Vie 5 mar</span></div><div>
+        <h3>Tren a Royan y Médis</h3>
+        <ul><li>Salir después del mediodía por la trasnochada.</li><li>Duración: de 3h45 a unas 5h20, con 1 o 2 transbordos (Angoulême o Saintes). Unos 6 trenes al día.</li><li>Pendiente: cómo llegan de la estación a la casa.</li></ul>
+        <div class="chips">
+          <a class="chip" href="https://www.sncf-connect.com/en-en/train/timetables/paris/royan" target="_blank" rel="noopener">Horarios SNCF</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Gare+de+Royan" target="_blank" rel="noopener">Estación de Royan</a>
+        </div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>6 y 7</b><span>Sáb 6 y dom 7</span></div><div>
+        <h3>Hiking y tiempo con la mamá</h3>
+        <p>Dos o tres rutas de las de abajo. En marzo hace fresco, llevar capa impermeable. Casi todo requiere carro.</p>
+        <div class="chips"><a class="chip" href="#hiking">Ver opciones</a></div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>8</b><span>Lun 8 mar</span></div><div>
+        <h3>Regreso a París</h3>
+        <p>Mañana con la mamá y tren de vuelta en la tarde. Dormir en París.</p>
+      </div></div>
+
+      <div class="day"><div class="d"><b>9</b><span>Mar 9 mar</span></div><div>
+        <h3>Día libre</h3>
+        <ul><li>Montmartre y Sacré-Cœur, compras, o el Musée d'Orsay (abre los martes).</li><li>Es el colchón por si el tren se atrasa y la mejor noche para un último plan tranquilo.</li></ul>
+        <div class="chips">
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur+Montmartre" target="_blank" rel="noopener">Montmartre</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+d%27Orsay" target="_blank" rel="noopener">Orsay</a>
+        </div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>10</b><span>Mié 10 mar</span></div><div>
+        <h3>Vuelo de regreso a Costa Rica</h3>
+        <p>Revisar la hora del vuelo para definir cuándo salir al aeropuerto.</p>
+      </div></div>
+    </div>
+
+    <!-- ===== plan B ===== -->
+    <div id="plan-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+
+      <div class="day"><div class="d"><b>1</b><span>Lun 1 mar</span></div><div><h3>Llegada a París</h3><p>Igual que el Plan A.</p></div></div>
+      <div class="day"><div class="d"><b>2</b><span>Mar 2 mar</span></div><div><h3>Torre Eiffel y Arco del Triunfo</h3><p>Igual que el Plan A.</p></div></div>
+      <div class="day"><div class="d"><b>3</b><span>Mié 3 mar</span></div><div><h3>Louvre</h3><p>Igual que el Plan A.</p></div></div>
+      <div class="day"><div class="d"><b>4</b><span>Jue 4 mar</span></div><div><h3>Catacumbas y noche de jazz</h3><p>Igual que el Plan A.</p></div></div>
+
+      <div class="day"><div class="d"><b>5</b><span>Vie 5 mar</span></div><div>
+        <h3>Versalles <span class="tag warn">Reservar</span></h3>
+        <p>Día completo. Cierra los lunes, hoy abre. Palacio y jardines.</p>
+        <div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Ch%C3%A2teau+de+Versailles" target="_blank" rel="noopener">Mapa</a></div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>6</b><span>Sáb 6 mar</span></div><div>
+        <h3>Montmartre y Sacré-Cœur</h3>
+        <div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur+Montmartre" target="_blank" rel="noopener">Mapa</a></div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>7</b><span>Dom 7 mar</span></div><div>
+        <h3>Naturaleza cerca de París</h3>
+        <ul><li>Fontainebleau es el mejor hiking, día completo (puede haber lodo en marzo).</li><li>Alternativas cortas: Bois de Boulogne o Buttes-Chaumont.</li></ul>
+        <div class="chips">
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=For%C3%AAt+de+Fontainebleau" target="_blank" rel="noopener">Fontainebleau</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Bois+de+Boulogne" target="_blank" rel="noopener">Bois de Boulogne</a>
+          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Parc+des+Buttes-Chaumont" target="_blank" rel="noopener">Buttes-Chaumont</a>
+        </div>
+      </div></div>
+
+      <div class="day"><div class="d"><b>8</b><span>Lun 8 mar</span></div><div><h3>Día libre y compras</h3><p>Ojo: Orsay y Versalles cierran los lunes.</p></div></div>
+      <div class="day"><div class="d"><b>9</b><span>Mar 9 mar</span></div><div><h3>Día libre o repetir favoritos</h3><p>Orsay abre hoy.</p></div></div>
+      <div class="day"><div class="d"><b>10</b><span>Mié 10 mar</span></div><div><h3>Vuelo de regreso a Costa Rica</h3></div></div>
+    </div>
+
+    <div class="note"><strong>Cuál conviene:</strong> el Plan A tiene dos días con trenes, pero deja 3 días buenos para la mamá y el hiking junto al mar. El Plan B es más relajado. Si la visita a Médis es la razón del viaje, es el A.</div>
+  </div>
+</section>
+
+<section id="reservas">
+  <div class="wrap">
+    <h2>Reservas y cosas por hacer</h2>
+    <p class="sub">Marca lo que ya hiciste. Se guarda en tu navegador. Las fechas límite salen de cada sitio oficial; confirmar al comprar.</p>
+    <div class="prog" id="prog"></div>
+
+    <div class="todo" id="todo">
+      <div class="row"><input type="checkbox" id="t1" data-k="vuelos"><label for="t1"><strong>Vuelos San José a París</strong><small>Fechas de ida y vuelta. Si salen el 1, llegan el 2.</small></label><span class="when">Ya</span></div>
+      <div class="row"><input type="checkbox" id="t2" data-k="pasaportes"><label for="t2"><strong>Pasaportes de las tres personas</strong><small>Vigencia de al menos 3 meses después de la salida. Revisar también si Naza y su amiga necesitan algo especial según su nacionalidad.</small></label><span class="when">Ya</span></div>
+      <div class="row"><input type="checkbox" id="t3" data-k="hotel"><label for="t3"><strong>Hotel en París</strong><small>Recomendado cerca de Saint-Michel o Denfert-Rochereau, para volver caminando o en pocos minutos de noche.</small></label><span class="when">Pronto</span></div>
+      <div class="row"><input type="checkbox" id="t4" data-k="eiffel"><label for="t4"><strong>Entradas Torre Eiffel, martes 2</strong><small>Venta online con hora fija. El sitio indica entre 60 y 90 días de anticipación y la cima se agota rápido. <a href="https://ticket.toureiffel.paris/en" target="_blank" rel="noopener">Comprar</a></small></label><span class="when">Ya, y revisar</span></div>
+      <div class="row"><input type="checkbox" id="t5" data-k="louvre"><label for="t5"><strong>Entradas Louvre, miércoles 3</strong><small>Hora fija. 32 € para no europeos. <a href="https://www.louvre.fr/en/visit/hours-admission/tickets-and-prices" target="_blank" rel="noopener">Comprar</a></small></label><span class="when">Enero</span></div>
+      <div class="row"><input type="checkbox" id="t6" data-k="tren"><label for="t6"><strong>Trenes París a Royan y regreso</strong><small>Ida viernes 5 en la tarde, vuelta lunes 8. <a href="https://www.sncf-connect.com/en-en/train/timetables/paris/royan" target="_blank" rel="noopener">Ver horarios</a></small></label><span class="when">Cuando abra la venta</span></div>
+      <div class="row"><input type="checkbox" id="t7" data-k="carro"><label for="t7"><strong>Carro o transporte en la zona de Médis</strong><small>El hiking y Pointe de Suzac o La Coubre casi exigen carro. Preguntar si la mamá tiene o si hay que alquilar.</small></label><span class="when">Febrero</span></div>
+      <div class="row"><input type="checkbox" id="t8" data-k="etias"><label for="t8"><strong>Confirmar si hace falta ETIAS</strong><small>Hoy el sistema no está en operación y la UE retiró su fecha. Revisar de nuevo en febrero. <a href="https://travel-europe.europa.eu/etias/faq" target="_blank" rel="noopener">Sitio oficial</a></small></label><span class="when">Febrero</span></div>
+      <div class="row"><input type="checkbox" id="t9" data-k="catacumbas"><label for="t9"><strong>Entradas Catacumbas, jueves 4</strong><small>Solo venden los próximos 7 días, por fraude. Hay que comprar el 25 de febrero. No reembolsables. <a href="https://catacombes.paris.fr/es" target="_blank" rel="noopener">Sitio oficial</a></small></label><span class="when">25 de febrero</span></div>
+      <div class="row"><input type="checkbox" id="t10" data-k="seguro"><label for="t10"><strong>Seguro de viaje</strong><small>Cobertura médica en Europa.</small></label><span class="when">Antes de salir</span></div>
+      <div class="row"><input type="checkbox" id="t11" data-k="caveau"><label for="t11"><strong>Caveau de la Huchette: no se reserva</strong><small>Solo llegar a las 20:45 del jueves 4 y hacer fila.</small></label><span class="when">4 de marzo</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="noche">
+  <div class="wrap">
+    <h2>De noche: dos opciones</h2>
+    <p class="sub">No hace falta ir a las dos. Elige una. Ya lo comparé con sus páginas oficiales y reseñas; no pude ver las calificaciones de Google Maps.</p>
+
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Caveau de la Huchette</th><th>Serpent à Plume</th></tr></thead>
+      <tbody>
+        <tr><td>Dónde</td><td>5 rue de la Huchette, Barrio Latino, a 2 minutos de Saint-Michel</td><td>24 Place des Vosges, Marais</td></tr>
+        <tr><td>Qué es</td><td>Club de jazz y swing en un sótano, desde 1946. La gente baila.</td><td>Café de día y bar-lounge de noche, con DJs.</td></tr>
+        <tr><td>Horario</td><td>Tres sets nocturnos desde las 21:30, el último termina cerca de la 1:30</td><td>Según un directorio: miércoles a domingo hasta las 2:00. Podría estar desactualizado.</td></tr>
+        <tr><td>Precio</td><td>Entrada de 14 a 16 € según 2026, bebidas caras</td><td>Cócteles de lounge</td></tr>
+        <tr><td>Reserva</td><td>No acepta. Llegar temprano.</td><td>Reserva para cenar, el bar probablemente no</td></tr>
+        <tr><td>Reseñas</td><td>Premio Travellers' Choice. Ambiente único, lleno, caluroso. Quejas por el sonido y las bebidas.</td><td>Mixtas: decoración muy bien valorada, comida criticada, a veces vacío.</td></tr>
+        <tr><td>Con Catacumbas</td><td>Bien: RER B de Denfert-Rochereau a Saint-Michel</td><td>Más lejos, otro lado de la ciudad</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="chips" style="margin-top:14px">
+      <a class="chip" href="https://caveaudelahuchette.fr/" target="_blank" rel="noopener">Caveau: sitio oficial</a>
+      <a class="chip" href="https://www.parisjazzclub.net/fr/19/club/caveau-de-la-huchette" target="_blank" rel="noopener">Caveau: programación</a>
+      <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Caveau+de+la+Huchette+Paris" target="_blank" rel="noopener">Caveau: Google Maps</a>
+      <a class="chip" href="https://www.opentable.fr/r/serpent-a-plume-paris" target="_blank" rel="noopener">Serpent: OpenTable</a>
+      <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Serpent+%C3%A0+Plume+Place+des+Vosges+Paris" target="_blank" rel="noopener">Serpent: Google Maps</a>
+    </div>
+    <div class="note"><strong>Mi recomendación:</strong> el Caveau, porque es más de baile, no se reserva y queda cerca de las Catacumbas. Plan B de jazz con reserva: Duc des Lombards.</div>
+  </div>
+</section>
+
+<section id="hiking">
+  <div class="wrap">
+    <h2>Hiking cerca de Médis</h2>
+    <p class="sub">Para los días 6 y 7. Casi todo está a poca distancia en carro.</p>
+    <div class="cols">
+      <div class="card"><h3>Sentier Détours, Médis</h3><p>Paseo local fácil de unos 4 km. Sirve para un rato corto.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Sentier+D%C3%A9tours+M%C3%A9dis" target="_blank" rel="noopener">Mapa</a></div></div>
+      <div class="card"><h3>Pointe de Suzac</h3><p>Acantilados sobre el estuario, en Saint-Georges-de-Didonne.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Pointe+de+Suzac" target="_blank" rel="noopener">Mapa</a></div></div>
+      <div class="card"><h3>Forêt de la Coubre</h3><p>Dunas y pinos junto al océano. La más completa del grupo.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=For%C3%AAt+de+la+Coubre" target="_blank" rel="noopener">Mapa</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="practico">
+  <div class="wrap">
+    <h2>Práctico</h2>
+    <div class="cols" style="margin-top:18px">
+      <div class="card"><h3>Clima</h3><p>París entre 4 y 13 °C, con lluvia posible. La costa atlántica es un poco más suave pero fresca. Capa impermeable y calzado cómodo.</p></div>
+      <div class="card"><h3>Cierres a tener presentes</h3><p>Louvre: martes. Catacumbas: lunes. Orsay y Versalles: lunes.</p></div>
+      <div class="card"><h3>Documentos</h3><p>Pasaporte con vigencia suficiente. Llevarlo también a la fiesta: suelen pedir identificación.</p></div>
+      <div class="card"><h3>Electricidad</h3><p>Francia usa 230 V y enchufes europeos; Costa Rica 120 V. Llevar adaptador y revisar que los cargadores digan 100-240 V.</p></div>
+      <div class="card"><h3>Noche y regreso</h3><p>Planear cómo volver al hotel antes de salir. El metro cierra de madrugada y de noche solo hay buses nocturnos.</p></div>
+      <div class="card"><h3>Dinero</h3><p>Euro. Avisar al banco del viaje y llevar una tarjeta de respaldo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pendientes">
+  <div class="wrap">
+    <h2>Pendientes por decidir</h2>
+    <p class="sub">Lo que cambia el plan según la respuesta.</p>
+    <div class="note">
+      <ol style="margin:0;padding-left:1.2em">
+        <li>Quién viaja a Médis: ¿solo Sean, o también Naza y su amiga?</li>
+        <li>Cuántas noches de fiesta quieren.</li>
+        <li>Cuándo llegan realmente a París (¿1 o 2 de marzo?).</li>
+        <li>Si la mamá puede recoger en la estación o prestar carro.</li>
+        <li>Presupuesto y moneda.</li>
+        <li>Plan A o Plan B.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Datos verificados el 12 de diciembre de 2026 contra los sitios oficiales de Catacumbas, Torre Eiffel, Louvre, Caveau de la Huchette, SNCF Connect y la Unión Europea. Horarios, precios y reglas pueden cambiar: confirmar al comprar.
+  </div>
+</footer>
+
+<script>
+/* countdown hasta el 1 de marzo 2027 hora de costa rica */
+(function(){
+  var target = new Date("2027-03-01T00:00:00-06:00").getTime();
+  var d=document.getElementById("cd-d"), h=document.getElementById("cd-h"), m=document.getElementById("cd-m");
+  function tick(){
+    var s = Math.max(0, Math.floor((target - Date.now())/1000));
+    d.textContent = Math.floor(s/86400);
+    h.textContent = Math.floor((s%86400)/3600);
+    m.textContent = Math.floor((s%3600)/60);
+  }
+  tick(); setInterval(tick, 30000);
+})();
+
+/* tabs de plan a y b, nada raro */
+(function(){
+  var tabs = [["tab-a","plan-a"],["tab-b","plan-b"]];
+  tabs.forEach(function(t){
+    document.getElementById(t[0]).addEventListener("click", function(){
+      tabs.forEach(function(o){
+        var on = o[0] === t[0];
+        document.getElementById(o[0]).setAttribute("aria-selected", on);
+        document.getElementById(o[1]).hidden = !on;
+      });
+    });
+  });
+})();
+
+/* checklist guardado en localStorage, si falla pues no se guarda y ya */
+(function(){
+  var KEY = "francia-2027-todo", boxes = document.querySelectorAll("#todo input[type=checkbox]"), prog = document.getElementById("prog");
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  function paint(){
+    var n = 0; boxes.forEach(function(b){ if(b.checked) n++; });
+    prog.textContent = n + " de " + boxes.length + " listas";
+  }
+  boxes.forEach(function(b){
+    b.checked = !!saved[b.dataset.k];
+    b.addEventListener("change", function(){
+      saved[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
