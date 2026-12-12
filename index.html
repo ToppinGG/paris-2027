@@ -70,7 +70,7 @@ section>.wrap>h2{font-size:clamp(28px,4.5vw,38px);margin-bottom:6px}
 .day ul{margin:.4em 0 0;padding-left:1.1em;color:var(--dim)}
 .day li{margin:2px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.chip{white-space:nowrap;font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;color:var(--ink)}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .tag{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border:1px solid currentColor;border-radius:3px;margin-left:8px;vertical-align:middle;font-family:var(--sans);font-weight:600}
 .tag.ok{color:var(--ok)} .tag.warn{color:var(--warn)} .tag.bad{color:var(--bad)}
@@ -120,10 +120,13 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   <div class="wrap">
     <a href="#resumen">Resumen</a>
     <a href="#itinerario">Itinerario</a>
+    <a href="#ubicaciones">Ubicaciones</a>
     <a href="#reservas">Reservas</a>
     <a href="#noche">De noche</a>
     <a href="#hiking">Hiking</a>
+    <a href="#seguridad">Seguridad</a>
     <a href="#practico">Práctico</a>
+    <a href="#banca">Ideas</a>
     <a href="#pendientes">Pendientes</a>
   </div>
 </nav>
@@ -184,6 +187,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
           <a class="chip" href="https://ticket.toureiffel.paris/en" target="_blank" rel="noopener">Entradas Eiffel</a>
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Tour+Eiffel" target="_blank" rel="noopener">Mapa Eiffel</a>
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Arc+de+Triomphe+Paris" target="_blank" rel="noopener">Mapa Arco</a>
+          <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tour%20Eiffel%20Paris&amp;destination=Arc%20de%20Triomphe%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Ruta Eiffel a Arco</a>
         </div>
       </div></div>
 
@@ -204,6 +208,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
           <a class="chip" href="https://caveaudelahuchette.fr/" target="_blank" rel="noopener">Caveau</a>
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Catacombes+de+Paris" target="_blank" rel="noopener">Mapa Catacumbas</a>
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Caveau+de+la+Huchette+Paris" target="_blank" rel="noopener">Mapa Caveau</a>
+          <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catacombes%20de%20Paris&amp;destination=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Ruta Catacumbas a Caveau</a>
         </div>
       </div></div>
 
@@ -280,6 +285,47 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   </div>
 </section>
 
+
+<section id="ubicaciones">
+  <div class="wrap">
+    <h2>Ubicaciones y cómo llegar</h2>
+    <p class="sub">Todos los lugares por día, con dirección, la estación más cercana y un botón que abre Google Maps. Tip: abran los links desde el celular y guarden los lugares con una estrella.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Día</th><th>Lugar</th><th>Cómo llegar</th><th>Mapa</th></tr></thead>
+      <tbody>
+<tr><td>Día 1 · Lun 1 mar</td><td><strong>Aeropuerto Charles de Gaulle (CDG)</strong><br><span style="color:var(--dim)">Roissy-en-France</span></td><td>RER B directo al centro: Saint-Michel Notre-Dame y Denfert-Rochereau</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A9roport%20Paris-Charles%20de%20Gaulle" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td></td><td><strong>Hotel en París</strong><br><span style="color:var(--dim)">Por definir (zona Saint-Michel o Denfert-Rochereau)</span></td><td>Ambas estaciones tienen RER B directo desde el aeropuerto</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Saint-Michel%20Notre-Dame%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 2 · Mar 2 mar</td><td><strong>Torre Eiffel</strong><br><span style="color:var(--dim)">Champ de Mars, 5 Av. Anatole France, 75007</span></td><td>Bir-Hakeim (M6) o Trocadéro (M6, M9)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Tour%20Eiffel%2C%205%20Avenue%20Anatole%20France%2C%2075007%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td></td><td><strong>Arco del Triunfo</strong><br><span style="color:var(--dim)">Place Charles de Gaulle, 75008</span></td><td>Charles de Gaulle-Étoile (M1, M2, M6, RER A)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Arc%20de%20Triomphe%2C%20Place%20Charles%20de%20Gaulle%2C%2075008%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 3 · Mié 3 mar</td><td><strong>Museo del Louvre</strong><br><span style="color:var(--dim)">Rue de Rivoli, 75001</span></td><td>Palais Royal-Musée du Louvre (M1, M7)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20du%20Louvre%2C%20Rue%20de%20Rivoli%2C%2075001%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 4 · Jue 4 mar</td><td><strong>Catacumbas de París</strong><br><span style="color:var(--dim)">1 Av. du Colonel Henri Rol-Tanguy, 75014</span></td><td>Denfert-Rochereau (M4, M6, RER B)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Catacombes%20de%20Paris%2C%201%20Avenue%20du%20Colonel%20Henri%20Rol-Tanguy%2C%2075014%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td></td><td><strong>Caveau de la Huchette</strong><br><span style="color:var(--dim)">5 Rue de la Huchette, 75005</span></td><td>Saint-Michel Notre-Dame (M4, RER B y C)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%2075005%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 5 · Vie 5 mar</td><td><strong>Gare Montparnasse</strong><br><span style="color:var(--dim)">17 Bd de Vaugirard, 75015</span></td><td>Montparnasse-Bienvenüe (M4, M6, M12, M13)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gare%20Montparnasse%2C%2017%20Boulevard%20de%20Vaugirard%2C%2075015%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td></td><td><strong>Estación de Royan</strong><br><span style="color:var(--dim)">Royan, 17200</span></td><td>Tren con transbordo en Angoulême o Saintes</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gare%20de%20Royan" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Días 5 a 8</td><td><strong>Médis (casa de la mamá)</strong><br><span style="color:var(--dim)">Médis, 17600, Charente-Maritime</span></td><td>Unos 10 km de Royan. Se confirma cómo llegar.</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A9dis%2C%2017600" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Días 6 y 7</td><td><strong>Pointe de Suzac</strong><br><span style="color:var(--dim)">Saint-Georges-de-Didonne</span></td><td>En carro desde Médis</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Pointe%20de%20Suzac" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td></td><td><strong>Forêt de la Coubre</strong><br><span style="color:var(--dim)">Charente-Maritime</span></td><td>En carro desde Médis</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=For%C3%AAt%20de%20la%20Coubre" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td></td><td><strong>Sentier Détours</strong><br><span style="color:var(--dim)">Médis</span></td><td>Cerca de la casa</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Sentier%20D%C3%A9tours%20M%C3%A9dis" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 8 · Lun 8 mar</td><td><strong>Royan a Gare Montparnasse</strong><br><span style="color:var(--dim)">Tren de regreso</span></td><td>Revisar horarios: el primero sale 7:32 y el último 19:34</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gare%20Montparnasse%2C%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 9 · Mar 9 mar</td><td><strong>Sacré-Cœur y Montmartre</strong><br><span style="color:var(--dim)">35 Rue du Chevalier de la Barre, 75018</span></td><td>Anvers (M2) o Abbesses (M12)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td></td><td><strong>Musée d&#x27;Orsay</strong><br><span style="color:var(--dim)">1 Rue de la Légion d&#x27;Honneur, 75007</span></td><td>Musée d&#x27;Orsay (RER C) o Solférino (M12)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 10 · Mié 10 mar</td><td><strong>Aeropuerto CDG, regreso</strong><br><span style="color:var(--dim)">Roissy-en-France</span></td><td>RER B desde Saint-Michel o Denfert-Rochereau</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A9roport%20Paris-Charles%20de%20Gaulle" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 style="margin:28px 0 10px;font-size:22px">Rutas listas en transporte público</h3>
+    <div class="chips">
+      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=A%C3%A9roport%20Paris-Charles%20de%20Gaulle&amp;destination=Saint-Michel%20Notre-Dame%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Aeropuerto a Saint-Michel</a>
+      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tour%20Eiffel%20Paris&amp;destination=Arc%20de%20Triomphe%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Eiffel a Arco del Triunfo</a>
+      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catacombes%20de%20Paris&amp;destination=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Catacumbas a Caveau</a>
+      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;destination=Catacombes%20de%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Caveau de vuelta a Denfert</a>
+      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Saint-Michel%20Notre-Dame%20Paris&amp;destination=Gare%20Montparnasse%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Hotel a Gare Montparnasse</a>
+      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gare%20Montparnasse%20Paris&amp;destination=A%C3%A9roport%20Paris-Charles%20de%20Gaulle&amp;travelmode=transit" target="_blank" rel="noopener">Montparnasse a aeropuerto</a>
+    </div>
+    <div class="note">Las rutas parten de Saint-Michel como hotel provisional. Cuando elijan hotel, cambio el punto de partida.</div>
+  </div>
+</section>
+
 <section id="reservas">
   <div class="wrap">
     <h2>Reservas y cosas por hacer</h2>
@@ -298,6 +344,9 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
       <div class="row"><input type="checkbox" id="t9" data-k="catacumbas"><label for="t9"><strong>Entradas Catacumbas, jueves 4</strong><small>Solo venden los próximos 7 días, por fraude. Hay que comprar el 25 de febrero. No reembolsables. <a href="https://catacombes.paris.fr/es" target="_blank" rel="noopener">Sitio oficial</a></small></label><span class="when">25 de febrero</span></div>
       <div class="row"><input type="checkbox" id="t10" data-k="seguro"><label for="t10"><strong>Seguro de viaje</strong><small>Cobertura médica en Europa.</small></label><span class="when">Antes de salir</span></div>
       <div class="row"><input type="checkbox" id="t11" data-k="caveau"><label for="t11"><strong>Caveau de la Huchette: no se reserva</strong><small>Solo llegar a las 20:45 del jueves 4 y hacer fila.</small></label><span class="when">4 de marzo</span></div>
+      <div class="row"><input type="checkbox" id="t12" data-k="offline"><label for="t12"><strong>Mapas sin internet</strong><small>Descargar París y la zona de Royan en Google Maps. Tener eSIM o roaming y cargador portátil.</small></label><span class="when">Antes de salir</span></div>
+      <div class="row"><input type="checkbox" id="t13" data-k="copias"><label for="t13"><strong>Copias digitales de documentos</strong><small>Pasaportes y seguro en la nube y enviados a alguien en Costa Rica. Anotar el teléfono de la embajada de Costa Rica en Francia.</small></label><span class="when">Antes de salir</span></div>
+      <div class="row"><input type="checkbox" id="t14" data-k="ubicacion"><label for="t14"><strong>Compartir ubicación en tiempo real</strong><small>Entre los tres, y definir un punto de encuentro por día.</small></label><span class="when">En el viaje</span></div>
     </div>
   </div>
 </section>
@@ -343,6 +392,22 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   </div>
 </section>
 
+
+<section id="seguridad">
+  <div class="wrap">
+    <h2>Seguridad y no perdernos</h2>
+    <p class="sub">Lo que hay que tener resuelto antes de salir.</p>
+    <div class="cols" style="margin-top:18px">
+      <div class="card"><h3>Emergencias en Francia</h3><p><strong>112</strong> número único europeo.<br><strong>15</strong> ambulancia (SAMU).<br><strong>17</strong> policía.<br><strong>18</strong> bomberos.</p></div>
+      <div class="card"><h3>Si nos separamos</h3><p>Fijar un punto de encuentro por día, por ejemplo la salida del metro del primer lugar. Compartir ubicación en tiempo real por WhatsApp o Google Maps. Quien se pierda espera ahí y no vaga por la zona.</p></div>
+      <div class="card"><h3>Carteristas</h3><p>Es el riesgo más común en los lugares turísticos: Eiffel, Louvre, Sacré-Cœur y los vagones llenos del metro. Mochila al frente, nada en bolsillos traseros, y desconfiar de quien se acerca con pulseras o firmas.</p></div>
+      <div class="card"><h3>Sin internet</h3><p>Descargar el mapa offline de París y de la zona de Royan en Google Maps. Tener eSIM o plan de roaming y un cargador portátil.</p></div>
+      <div class="card"><h3>Documentos</h3><p>Foto de los tres pasaportes y del seguro, guardadas en la nube y enviadas a un familiar en Costa Rica. Anotar el teléfono de la embajada de Costa Rica en Francia y guardarlo.</p></div>
+      <div class="card"><h3>De noche</h3><p>Volver siempre juntas, nadie sola. Ver el último metro antes de salir y tener una app de taxi para el regreso. No aceptar bebidas de desconocidos y no dejar el vaso solo.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="practico">
   <div class="wrap">
     <h2>Práctico</h2>
@@ -353,6 +418,22 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
       <div class="card"><h3>Electricidad</h3><p>Francia usa 230 V y enchufes europeos; Costa Rica 120 V. Llevar adaptador y revisar que los cargadores digan 100-240 V.</p></div>
       <div class="card"><h3>Noche y regreso</h3><p>Planear cómo volver al hotel antes de salir. El metro cierra de madrugada y de noche solo hay buses nocturnos.</p></div>
       <div class="card"><h3>Dinero</h3><p>Euro. Avisar al banco del viaje y llevar una tarjeta de respaldo.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="banca">
+  <div class="wrap">
+    <h2>Ideas en la banca</h2>
+    <p class="sub">Lo que salió en la conversación y no está en un día fijo. Si sobra tiempo o cambia el plan, salen de aquí.</p>
+    <div class="cols" style="margin-top:18px">
+      <div class="card"><h3>Duc des Lombards</h3><p>Jazz con reserva, alternativa si el Caveau está lleno.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Duc%20des%20Lombards%2C%2042%20Rue%20des%20Lombards%2C%2075001%20Paris" target="_blank" rel="noopener">Mapa</a><a class="chip" href="https://ducdeslombards.com/" target="_blank" rel="noopener">Sitio oficial</a></div></div>
+      <div class="card"><h3>Serpent à Plume</h3><p>Bar-lounge en la Place des Vosges, si prefieren cócteles a baile.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Serpent%20%C3%A0%20Plume%2C%2024%20Place%20des%20Vosges%2C%2075003%20Paris" target="_blank" rel="noopener">Mapa</a><a class="chip" href="https://www.opentable.fr/r/serpent-a-plume-paris" target="_blank" rel="noopener">OpenTable</a></div></div>
+      <div class="card"><h3>Musée d'Orsay</h3><p>Impresionistas. Abre martes a domingo, cierra los lunes.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris" target="_blank" rel="noopener">Mapa</a></div></div>
+      <div class="card"><h3>Versalles</h3><p>Día completo, solo en el Plan B. Cierra los lunes. RER C hasta Versailles-Château-Rive Gauche.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau%20de%20Versailles" target="_blank" rel="noopener">Mapa</a></div></div>
+      <div class="card"><h3>Bosque de Fontainebleau</h3><p>El mejor hiking de la zona de París, día completo. Puede haber lodo en marzo.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=For%C3%AAt%20de%20Fontainebleau" target="_blank" rel="noopener">Mapa</a></div></div>
+      <div class="card"><h3>Île de la Cité</h3><p>Paseo corto, cerca de Saint-Michel. Cabe antes del Caveau.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%8Ele%20de%20la%20Cit%C3%A9%2C%20Paris" target="_blank" rel="noopener">Mapa</a></div></div>
     </div>
   </div>
 </section>
