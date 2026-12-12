@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Plan del viaje a Francia, 1 al 10 de marzo de 2027.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <title>Francia 2027 | 1 al 10 de marzo</title>
 <style>
 /* ok so: tokens primero, todo el color sale de aca */
@@ -148,6 +149,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <a href="#resumen">Resumen</a>
     <a href="#itinerario">Itinerario</a>
     <a href="#mapa">Mapa</a>
+    <a href="#mapa3d">3D</a>
     <a href="#ubicaciones">Ubicaciones</a>
     <a href="#reservas">Reservas</a>
     <a href="#noche">De noche</a>
@@ -327,18 +329,31 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <h3 style="font-size:22px;margin-bottom:10px">Costa atlántica: Royan y alrededores</h3>
 
     <div class="priv" id="priv">
-      <label for="priv-in">Casa de la mamá (privado)</label>
+      <label for="priv-in">Punto exacto de la casa (opcional)</label>
       <div class="f">
         <input type="text" id="priv-in" placeholder="Pega aquí las coordenadas o el link largo de Google Maps" autocomplete="off">
         <button type="button" id="priv-save">Guardar</button>
         <button type="button" id="priv-clear" class="g">Borrar</button>
       </div>
-      <small>Se guarda solo en este navegador. No está en el código de la página ni en GitHub, así que nadie más la ve. Hay que pegarla una vez en cada dispositivo.</small>
+      <small>Se guarda solo en este navegador, no en el código. Hay que pegarlo una vez en cada dispositivo.</small>
       <div class="chips" id="priv-links" hidden></div>
     </div>
 
     <div id="map-royan" class="map" role="img" aria-label="Mapa de la zona de Royan"></div>
-    <p class="mapnote">La Forêt de la Coubre está unos 25 km al noroeste de Royan, por eso se ve más lejos.</p>
+    <p class="mapnote">El marcador rojo M es la zona de Médis, unos 10 km de Royan. Si pegas el punto exacto arriba, aparece una C roja.</p>
+  </div>
+</section>
+
+
+<section id="mapa3d">
+  <div class="wrap">
+    <h2>Mapa 3D</h2>
+    <p class="sub">Edificios en 3D que se pueden girar e inclinar. Arrastra con el botón derecho (o dos dedos en el celular) para rotar, y usa los botones de abajo para volar a cada lugar. Son edificios extruidos de OpenStreetMap; no tienen texturas como Google Earth.</p>
+    <div class="chips" id="fly" style="margin-bottom:12px"></div>
+    <div id="map-3d" class="map" style="height:560px" role="img" aria-label="Mapa 3D de los lugares del viaje"></div>
+    <h3 style="font-size:22px;margin:24px 0 10px">Versión fotorrealista: Google Earth</h3>
+    <p class="mapnote" style="margin-top:0">Estos links abren Google Earth con el modelo 3D fotográfico real de cada lugar (el mismo de Google Maps). Gratis y sin cuenta.</p>
+    <div class="chips"><a class="chip" href="https://earth.google.com/web/search/Tour%20Eiffel%2C%20Paris" target="_blank" rel="noopener">Torre Eiffel</a><a class="chip" href="https://earth.google.com/web/search/Arc%20de%20Triomphe%2C%20Paris" target="_blank" rel="noopener">Arco del Triunfo</a><a class="chip" href="https://earth.google.com/web/search/Mus%C3%A9e%20du%20Louvre%2C%20Paris" target="_blank" rel="noopener">Louvre</a><a class="chip" href="https://earth.google.com/web/search/Catacombes%20de%20Paris" target="_blank" rel="noopener">Catacumbas (zona)</a><a class="chip" href="https://earth.google.com/web/search/Caveau%20de%20la%20Huchette%2C%20Paris" target="_blank" rel="noopener">Caveau y Saint-Michel</a><a class="chip" href="https://earth.google.com/web/search/Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris" target="_blank" rel="noopener">Sacré-Cœur</a><a class="chip" href="https://earth.google.com/web/search/Mus%C3%A9e%20d%27Orsay%2C%20Paris" target="_blank" rel="noopener">Musée d'Orsay</a><a class="chip" href="https://earth.google.com/web/search/Royan%2C%20France" target="_blank" rel="noopener">Royan</a><a class="chip" href="https://earth.google.com/web/search/Pointe%20de%20Suzac%2C%20France" target="_blank" rel="noopener">Pointe de Suzac</a></div>
   </div>
 </section>
 
@@ -518,12 +533,13 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   <div class="wrap">
     <p style="margin-bottom:14px"><strong>Créditos de fotos</strong></p>
     <div class="credits"><p>Vista de París desde la Torre Eiffel: <a href="https://commons.wikimedia.org/wiki/File:Panorama_from_the_Eiffel_Tower_at_the_sunset,_Paris_20_April_2013.jpg" target="_blank" rel="noopener">Alexander Kachkaev</a>, CC BY 2.0, Wikimedia Commons.</p><p>Torre Eiffel: <a href="https://commons.wikimedia.org/wiki/File:Paris_-_The_Eiffel_Tower_in_spring_-_2307.jpg" target="_blank" rel="noopener">Jorge Royan</a>, CC BY-SA 3.0, Wikimedia Commons.</p><p>Arco del Triunfo: <a href="https://commons.wikimedia.org/wiki/File:Arc_Triomphe.jpg" target="_blank" rel="noopener">Benh LIEU SONG</a>, CC BY-SA 3.0, Wikimedia Commons.</p><p>Louvre: <a href="https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg" target="_blank" rel="noopener">Benh LIEU SONG (Flickr)</a>, CC BY-SA 3.0, Wikimedia Commons.</p><p>Catacumbas: <a href="https://commons.wikimedia.org/wiki/File:Catacombes_de_Paris_(21833466113).jpg" target="_blank" rel="noopener">Jorge Láscar from Melbourne, Australia</a>, CC BY 2.0, Wikimedia Commons.</p><p>Caveau de la Huchette: <a href="https://commons.wikimedia.org/wiki/File:Caveau_de_la_Huchette,_5_rue_de_la_Huchette,_Paris_5e.jpg" target="_blank" rel="noopener">Celette</a>, CC BY-SA 4.0, Wikimedia Commons.</p><p>Fuente Saint-Michel: <a href="https://commons.wikimedia.org/wiki/File:Fontaine_Saint-Michel,_Paris_25_June_2016.jpg" target="_blank" rel="noopener">Guilhem Vellut from Paris, France</a>, CC BY 2.0, Wikimedia Commons.</p><p>Sacré-Cœur: <a href="https://commons.wikimedia.org/wiki/File:Paris,_Sacr%C3%A9-C%C5%93ur_de_Montmartre_--_2014_--_1193.jpg" target="_blank" rel="noopener">Dietmar Rabich</a>, CC BY-SA 4.0, Wikimedia Commons.</p><p>Musée d'Orsay: <a href="https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_d%27Orsay_clock_-_January_2025.jpg" target="_blank" rel="noopener">Gingiberi Magnus</a>, CC0, Wikimedia Commons.</p><p>Royan: <a href="https://commons.wikimedia.org/wiki/File:Royan_plage.jpg" target="_blank" rel="noopener">Jack ma</a>, CC BY-SA 3.0, Wikimedia Commons.</p><p>Pointe de Suzac: <a href="https://commons.wikimedia.org/wiki/File:Pointe_de_Suzac_01.jpg" target="_blank" rel="noopener">Rémih</a>, CC BY-SA 4.0, Wikimedia Commons.</p></div>
-    <p style="margin-top:18px">Mapas: © colaboradores de OpenStreetMap.</p>
+    <p style="margin-top:18px">Mapas: © colaboradores de OpenStreetMap. Mapa 3D: OpenFreeMap y MapLibre.</p>
     Datos verificados el 12 de diciembre de 2026 contra los sitios oficiales de Catacumbas, Torre Eiffel, Louvre, Caveau de la Huchette, SNCF Connect y la Unión Europea. Horarios, precios y reglas pueden cambiar: confirmar al comprar.
   </div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 /* countdown hasta el 1 de marzo 2027 hora de costa rica */
 (function(){
@@ -575,7 +591,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 /* mapas con leaflet, si el cdn no carga pues se queda el aviso */
 (function(){
   var P = [{"n": "H", "name": "Hotel provisional, zona Saint-Michel", "day": "Día 1", "lat": 48.85332, "lng": 2.34376, "url": "https://www.google.com/maps/search/?api=1&query=Place%20Saint-Michel%2C%20Paris", "cls": ""}, {"n": "2", "name": "Torre Eiffel", "day": "Día 2 · martes", "lat": 48.85826, "lng": 2.2945, "url": "https://www.google.com/maps/search/?api=1&query=Tour%20Eiffel%2C%20Paris", "cls": ""}, {"n": "2", "name": "Arco del Triunfo", "day": "Día 2 · martes", "lat": 48.87378, "lng": 2.29504, "url": "https://www.google.com/maps/search/?api=1&query=Arc%20de%20Triomphe%2C%20Paris", "cls": ""}, {"n": "3", "name": "Museo del Louvre", "day": "Día 3 · miércoles", "lat": 48.86115, "lng": 2.33803, "url": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Louvre%2C%20Paris", "cls": ""}, {"n": "4", "name": "Catacumbas de París", "day": "Día 4 · jueves", "lat": 48.83374, "lng": 2.33229, "url": "https://www.google.com/maps/search/?api=1&query=Catacombes%20de%20Paris%2C%201%20Avenue%20du%20Colonel%20Henri%20Rol-Tanguy%2C%20Paris", "cls": ""}, {"n": "4", "name": "Caveau de la Huchette", "day": "Día 4 · jueves, noche", "lat": 48.85279, "lng": 2.3463, "url": "https://www.google.com/maps/search/?api=1&query=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris", "cls": ""}, {"n": "5", "name": "Gare Montparnasse", "day": "Día 5 (ida) y día 8 (regreso)", "lat": 48.84006, "lng": 2.31911, "url": "https://www.google.com/maps/search/?api=1&query=Gare%20Montparnasse%2C%20Paris", "cls": ""}, {"n": "9", "name": "Sacré-Cœur y Montmartre", "day": "Día 9 · martes", "lat": 48.88681, "lng": 2.34302, "url": "https://www.google.com/maps/search/?api=1&query=Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris", "cls": ""}, {"n": "9", "name": "Musée d'Orsay", "day": "Día 9 · opción", "lat": 48.85992, "lng": 2.32658, "url": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20d%27Orsay%2C%20Paris", "cls": ""}, {"n": "i", "name": "Serpent à Plume", "day": "Idea en la banca", "lat": 48.85613, "lng": 2.3667, "url": "https://www.google.com/maps/search/?api=1&query=Serpent%20%C3%A0%20Plume%2C%2024%20Place%20des%20Vosges%2C%20Paris", "cls": "idea"}];
-  var R = [{"n": "5", "name": "Estación de Royan", "day": "Día 5 y día 8", "lat": 45.62633, "lng": -1.01622, "url": "https://www.google.com/maps/search/?api=1&query=Gare%20de%20Royan", "cls": ""}, {"n": "6", "name": "Pointe de Suzac", "day": "Días 6 y 7 · hiking", "lat": 45.57758, "lng": -0.99195, "url": "https://www.google.com/maps/search/?api=1&query=Pointe%20de%20Suzac", "cls": ""}, {"n": "7", "name": "Forêt de la Coubre", "day": "Días 6 y 7 · hiking", "lat": 45.74348, "lng": -1.20758, "url": "https://www.google.com/maps/search/?api=1&query=For%C3%AAt%20de%20la%20Coubre", "cls": ""}];
+  var R = [{"n": "M", "name": "Médis (zona de la mamá)", "day": "Días 5 a 8", "lat": 45.64225, "lng": -0.96603, "url": "https://www.google.com/maps/search/?api=1&query=M%C3%A9dis%2C%2017600", "cls": "home"},{"n": "5", "name": "Estación de Royan", "day": "Día 5 y día 8", "lat": 45.62633, "lng": -1.01622, "url": "https://www.google.com/maps/search/?api=1&query=Gare%20de%20Royan", "cls": ""}, {"n": "6", "name": "Pointe de Suzac", "day": "Días 6 y 7 · hiking", "lat": 45.57758, "lng": -0.99195, "url": "https://www.google.com/maps/search/?api=1&query=Pointe%20de%20Suzac", "cls": ""}, {"n": "7", "name": "Forêt de la Coubre", "day": "Días 6 y 7 · hiking", "lat": 45.74348, "lng": -1.20758, "url": "https://www.google.com/maps/search/?api=1&query=For%C3%AAt%20de%20la%20Coubre", "cls": ""}];
   function noMap(id){ var e=document.getElementById(id); e.innerHTML='<p style="padding:20px;color:var(--dim)">No se pudo cargar el mapa. Usa la tabla de ubicaciones de abajo.</p>'; }
   if (typeof L === "undefined"){ noMap("map-paris"); noMap("map-royan"); return; }
   function base(id){
@@ -600,6 +616,37 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   window.__mr = mr; window.__rb = rb;
 })();
 
+/* mapa 3d con maplibre y openfreemap, se inicia solo cuando lo vas a ver */
+(function(){
+  var PL = [{"name": "Torre Eiffel", "lat": 48.85826, "lng": 2.2945, "bearing": -30}, {"name": "Arco del Triunfo", "lat": 48.87378, "lng": 2.29504, "bearing": 20}, {"name": "Louvre", "lat": 48.86115, "lng": 2.33803, "bearing": -20}, {"name": "Catacumbas (zona)", "lat": 48.83374, "lng": 2.33229, "bearing": 10}, {"name": "Caveau y Saint-Michel", "lat": 48.85279, "lng": 2.3463, "bearing": -40}, {"name": "Sacré-Cœur", "lat": 48.88681, "lng": 2.34302, "bearing": 30}, {"name": "Musée d'Orsay", "lat": 48.85992, "lng": 2.32658, "bearing": -10}, {"name": "Royan", "lat": 45.62453, "lng": -1.02876, "bearing": -60}, {"name": "Pointe de Suzac", "lat": 45.57758, "lng": -0.99195, "bearing": 40}];
+  var box = document.getElementById("map-3d"), fly = document.getElementById("fly"), map = null;
+  function fail(){ box.innerHTML = '<p style="padding:20px;color:var(--dim)">No se pudo cargar el mapa 3D en este dispositivo. Usa los links de Google Earth de abajo.</p>'; }
+  function init(){
+    if (map) return;
+    if (typeof maplibregl === "undefined") { fail(); return; }
+    try {
+      map = new maplibregl.Map({container:"map-3d", style:"https://tiles.openfreemap.org/styles/liberty",
+        center:[PL[0].lng,PL[0].lat], zoom:16.2, pitch:62, bearing:PL[0].bearing, maxPitch:80, attributionControl:{compact:true}});
+    } catch(e){ fail(); return; }
+    map.addControl(new maplibregl.NavigationControl({visualizePitch:true}));
+    PL.forEach(function(p,i){
+      var el = document.createElement("div"); el.className = "pin"; el.innerHTML = "<span>"+(i+1)+"</span>";
+      new maplibregl.Marker({element:el}).setLngLat([p.lng,p.lat]).addTo(map);
+    });
+    window.__m3 = map;
+  }
+  PL.forEach(function(p,i){
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.style.cursor = "pointer"; b.style.font = "inherit"; b.style.fontSize = "13px";
+    b.textContent = (i+1)+". "+p.name;
+    b.addEventListener("click", function(){ init(); if(!map) return; map.flyTo({center:[p.lng,p.lat], zoom:17, pitch:65, bearing:p.bearing, speed:.8, curve:1.4}); });
+    fly.appendChild(b);
+  });
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ init(); io.disconnect(); } },{rootMargin:"300px"});
+    io.observe(box);
+  } else { init(); }
+})();
+
 /* ubicacion privada de la mama, solo localstorage, nunca va al repo */
 (function(){
   var KEY="francia-2027-mama", inp=document.getElementById("priv-in"), box=document.getElementById("priv-links"), marker=null;
@@ -617,8 +664,8 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     chip("Cómo llegar desde la estación de Royan","https://www.google.com/maps/dir/?api=1&origin=Gare+de+Royan&destination="+q+"&travelmode=driving");
     chip("Ruta desde mi ubicación","https://www.google.com/maps/dir/?api=1&destination="+q);
     if (window.__mr && typeof L!=="undefined"){
-      var ic=L.divIcon({className:"pin home",html:"<span>M</span>",iconSize:[28,28],iconAnchor:[14,14]});
-      marker=L.marker(ll,{icon:ic}).addTo(window.__mr).bindPopup("Casa de la mamá");
+      var ic=L.divIcon({className:"pin home",html:"<span>C</span>",iconSize:[28,28],iconAnchor:[14,14]});
+      marker=L.marker(ll,{icon:ic}).addTo(window.__mr).bindPopup("Punto exacto de la casa");
       window.__mr.fitBounds(window.__rb.concat([ll]),{padding:[40,40]});
     }
   }
