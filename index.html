@@ -136,6 +136,16 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 .priv button{font:inherit;padding:9px 16px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .priv button.g{background:transparent;color:var(--dim);border:1px solid var(--line)}
 .priv small{display:block;margin-top:8px;color:var(--dim)}
+.num{white-space:nowrap}
+#opts{table-layout:fixed;min-width:0}
+#opts .num{white-space:normal}
+#opts td:first-child{white-space:normal;color:var(--ink)}
+#opts th:nth-child(1){width:19%}
+#opts th:nth-child(2){width:31%}
+#opts th:nth-child(3){width:14%}
+#opts th:nth-child(4){width:18%}
+#opts th:nth-child(5){width:18%}
+@media (max-width:760px){#opts{table-layout:auto;min-width:720px}}
 .credits{font-size:13px;color:var(--dim);columns:2 340px;column-gap:28px}
 .credits p{margin:0 0 6px;break-inside:avoid}
 @media (prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88)}}
@@ -402,9 +412,22 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 <section id="hospedaje">
   <div class="wrap">
     <h2>Hospedaje</h2>
-    <p class="sub">Para tres personas en <strong>un solo cuarto con varias camas</strong> (triple). Pidan siempre "chambre triple" o "triple room", porque muchos hoteles solo ofrecen dobles. Lo ideal es una sola zona: <strong>1 al 5 de marzo</strong> (4 noches) y <strong>8 al 10</strong> (2 noches), y pedir que guarden las maletas mientras están en Médis. Los precios cambian por fecha, por eso los links ya llevan tus fechas para ver el precio real.</p>
+    <p class="sub">Para tres personas en <strong>un solo cuarto con varias camas</strong> (triple). Pidan siempre "chambre triple" o "triple room", porque muchos hoteles solo ofrecen dobles. Lo ideal es una sola zona: <strong>1 al 5 de marzo</strong> (4 noches) y <strong>8 al 10</strong> (2 noches), y pedir que guarden las maletas mientras están en Médis. Los precios cambian por fecha, por eso los links ya llevan tus fechas para ver el precio real. Abajo van las opciones disponibles con su precio en colones.</p>
 
-    <div class="note"><strong>Referencia de precios:</strong> en una muestra de enero de 2027, la mediana en París fue de unos US$148 por noche y lo más barato en 3 estrellas rondaba US$51. Junio llega a duplicar. Marzo cae en medio. No pude ver el precio exacto de marzo, hay que mirarlo en el link.</div>
+
+    <h3 style="font-size:22px;margin:22px 0 6px">Opciones disponibles</h3>
+    <p class="mapnote" style="margin:0 0 10px">Precios por noche para el cuarto (para los albergues, por las tres personas), y el total de <strong>6 noches</strong> del Plan A (1 al 5 y 8 al 10 de marzo). No incluyen el impuesto de estancia. Para el Plan B son 9 noches.</p>
+    <div class="priv" style="margin:0 0 12px;border-style:solid">
+      <label for="fx">Tipo de cambio: ₡ por 1 euro</label>
+      <div class="f"><input type="text" id="fx" value="477" inputmode="decimal" style="flex:0 1 120px" aria-label="Colones por euro">
+      <button type="button" id="fx-reset" class="g">Restablecer</button></div>
+      <small>Valor de mercado del 12 de diciembre de 2026: 1 € = ₡477 y 1 US$ = ₡442,80. Los últimos 90 días fue de ₡477 a ₡520 por euro. Un banco o una tarjeta suma su propio margen, normalmente unos pocos puntos más. Cambia el número y la tabla se recalcula.</small>
+    </div>
+    <div class="scroll"><table id="opts">
+      <thead><tr><th>Opción</th><th>Cuarto y fuente</th><th>Precio en euros</th><th>Por noche en colones</th><th>6 noches en colones</th></tr></thead>
+      <tbody><tr><td><strong>Solar Hotel</strong><br><span style="color:var(--dim)">Denfert-Rochereau (14e)</span></td><td>Habitación con desayuno bio incluido; falta confirmar si hay triple<div style="margin-top:6px">Rango publicado en su sitio oficial<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Confirmar triple</span></div></td><td class="num"><span class="eur" data-a="99" data-b="199" data-m="1">99 a 199 €</span></td><td class="num"><span class="crc" data-a="99" data-b="199" data-m="1" data-n="1">₡47.000 a ₡95.000</span></td><td class="num"><span class="crc" data-a="99" data-b="199" data-m="1" data-n="6">₡283.000 a ₡570.000</span></td></tr><tr><td><strong>Cluny Square</strong><br><span style="color:var(--dim)">Barrio Latino</span></td><td>Cuarto base; el triple no tiene precio publicado<div style="margin-top:6px">Precio inicial en portales de reserva ("desde")<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Triple por confirmar</span></div></td><td class="num"><span class="eur" data-a="155" data-b="155" data-m="1">desde 155 €</span></td><td class="num"><span class="crc" data-a="155" data-b="155" data-m="1" data-n="1">desde ₡74.000</span></td><td class="num"><span class="crc" data-a="155" data-b="155" data-m="1" data-n="6">desde ₡444.000</span></td></tr><tr><td><strong>Royal Saint Michel</strong><br><span style="color:var(--dim)">Barrio Latino, frente a la fuente Saint-Michel</span></td><td>Existe Triple Superior (21 m², 2 camas y un sofá cama); el precio sube sobre el base<div style="margin-top:6px">Precio inicial en portales de reserva ("desde")<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Triple confirmado en su sitio</span></div></td><td class="num"><span class="eur" data-a="160" data-b="160" data-m="1">desde 160 €</span></td><td class="num"><span class="crc" data-a="160" data-b="160" data-m="1" data-n="1">desde ₡76.000</span></td><td class="num"><span class="crc" data-a="160" data-b="160" data-m="1" data-n="6">desde ₡458.000</span></td></tr><tr><td><strong>Albergue, cama en dormitorio</strong><br><span style="color:var(--dim)">Varias zonas</span></td><td>Una cama por persona, dormitorio compartido; el cuarto privado cuesta más<div style="margin-top:6px">Rango de Hostelworld y guías (por persona)<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Solo referencia</span></div></td><td class="num"><span class="eur" data-a="30" data-b="50" data-m="3">30 a 50 € (x3)</span></td><td class="num"><span class="crc" data-a="30" data-b="50" data-m="3" data-n="1">₡43.000 a ₡72.000</span></td><td class="num"><span class="crc" data-a="30" data-b="50" data-m="3" data-n="6">₡258.000 a ₡429.000</span></td></tr><tr><td><strong>Referencia del mercado</strong><br><span style="color:var(--dim)">Todo París, hoteles</span></td><td>Muestra de enero de 2027: lo más barato en 3 estrellas y la mediana<div style="margin-top:6px">Muestra de un buscador de precios<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Solo referencia</span></div></td><td class="num">US$51 a US$148</td><td class="num"><span class="crc-usd" data-a="51" data-b="148" data-n="1">₡23.000 a ₡66.000</span></td><td class="num"><span class="crc-usd" data-a="51" data-b="148" data-n="6">₡135.000 a ₡393.000</span></td></tr></tbody>
+    </table></div>
+    <div class="note" style="margin-top:12px"><strong>Cómo leerla:</strong> estos son precios publicados hoy, no cotizaciones para marzo de 2027. Marzo suele caer entre enero (lo más barato del año) y junio (el doble). Un cuarto triple casi siempre cuesta más que el precio inicial de "desde". Lo único confirmado como precio de cuarto es el rango del Solar Hotel, según su propio sitio. Quartier Latin, Clairefontaine y Grand Cœur Latin no tienen precio verificado, y Airbnb depende de cada anuncio: ahí hay que usar el link con tus fechas.</div>
 
     <h3 style="font-size:22px;margin:24px 0 12px">Hoteles en el Barrio Latino (zona Saint-Michel)</h3>
     <div class="cols">
@@ -652,6 +675,24 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   var rb = R.map(function(p){ pin(mr,p); return [p.lat,p.lng]; });
   mr.fitBounds(rb,{padding:[40,40]});
   window.__mr = mr; window.__rb = rb;
+})();
+
+/* tabla de hospedaje: recalcula colones segun el tipo de cambio que pongas */
+(function(){
+  var fx=document.getElementById("fx"); if(!fx) return;
+  var DEF=477, USD=442.8;
+  function fmt(x){ return "₡"+(Math.round(x/1000)*1000).toLocaleString("de-DE"); }
+  function paint(){
+    var r=parseFloat(String(fx.value).replace(",","."));
+    if(!(r>0)) r=DEF;
+    document.querySelectorAll("#opts .crc").forEach(function(e){
+      var a=+e.dataset.a,b=+e.dataset.b,m=+e.dataset.m,n=+e.dataset.n;
+      var lo=a*m*n*r, hi=b*m*n*r;
+      e.textContent=(a===b?"desde "+fmt(lo):fmt(lo)+" a "+fmt(hi));
+    });
+  }
+  fx.addEventListener("input",paint);
+  document.getElementById("fx-reset").addEventListener("click",function(){ fx.value=DEF; paint(); });
 })();
 
 /* mapa 3d con maplibre y openfreemap, se inicia solo cuando lo vas a ver */
