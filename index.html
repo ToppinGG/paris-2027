@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Plan del viaje a Francia, 1 al 10 de marzo de 2027.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>Francia 2027 | 1 al 10 de marzo</title>
 <style>
 /* ok so: tokens primero, todo el color sale de aca */
@@ -112,6 +113,32 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 }
 @media print{nav{display:none}body{background:#fff;color:#000}.tabs{display:none}[hidden]{display:block!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- visual: fotos, mapas, privado ---- */
+.hero-img{display:block;width:100%;height:clamp(180px,32vw,340px);object-fit:cover;margin-top:34px;border:1px solid var(--line)}
+.day.has-ph{grid-template-columns:110px 1fr 210px}
+.ph{display:grid;gap:8px;align-content:start}
+.ph img,.cimg,.pics img{display:block;width:100%;object-fit:cover;border:1px solid var(--line);background:var(--panel)}
+.ph img{height:118px}
+.cimg{height:140px;margin:-18px -18px 14px;width:calc(100% + 36px);border-width:0 0 1px 0}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px}
+.pics img{height:200px}
+.map{height:440px;border:1px solid var(--line);background:var(--panel);z-index:0}
+.mapnote{font-size:14px;color:var(--dim);margin:8px 0 28px}
+.pin span{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 13px/1 var(--sans);border:2px solid var(--panel)}
+.pin.idea span{background:var(--dim)}
+.pin.home span{background:var(--bad);color:#fff}
+.priv{border:1px dashed var(--accent);background:var(--panel);padding:16px;margin:18px 0}
+.priv label{display:block;font-weight:600;margin-bottom:6px}
+.priv .f{display:flex;gap:8px;flex-wrap:wrap}
+.priv input[type=text]{flex:1 1 280px;font:inherit;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.priv button{font:inherit;padding:9px 16px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.priv button.g{background:transparent;color:var(--dim);border:1px solid var(--line)}
+.priv small{display:block;margin-top:8px;color:var(--dim)}
+.credits{font-size:13px;color:var(--dim);columns:2 340px;column-gap:28px}
+.credits p{margin:0 0 6px;break-inside:avoid}
+@media (prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88)}}
+@media (max-width:640px){.day.has-ph{grid-template-columns:1fr}.ph{grid-template-columns:1fr 1fr}.map{height:340px}}
 </style>
 </head>
 <body>
@@ -120,6 +147,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   <div class="wrap">
     <a href="#resumen">Resumen</a>
     <a href="#itinerario">Itinerario</a>
+    <a href="#mapa">Mapa</a>
     <a href="#ubicaciones">Ubicaciones</a>
     <a href="#reservas">Reservas</a>
     <a href="#noche">De noche</a>
@@ -141,6 +169,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
       <div><b id="cd-h">--</b><span>horas</span></div>
       <div><b id="cd-m">--</b><span>min</span></div>
     </div>
+    <img class="hero-img" src="images/hero.jpg" alt="Vista panorámica de París desde la Torre Eiffel" width="1000" height="500">
   </div>
 </header>
 
@@ -174,13 +203,13 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <!-- ===== plan A ===== -->
     <div id="plan-a" role="tabpanel" aria-labelledby="tab-a">
 
-      <div class="day"><div class="d"><b>1</b><span>Lun 1 mar</span></div><div>
+      <div class="day has-ph"><div class="d"><b>1</b><span>Lun 1 mar</span></div><div>
         <h3>Llegada a París</h3>
         <p>Check-in, descanso y paseo suave. Si el vuelo sale el 1, probablemente llegan el 2: ver "pendientes".</p>
         <div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Champs-%C3%89lys%C3%A9es+Paris" target="_blank" rel="noopener">Champs-Élysées</a></div>
-      </div></div>
+      </div><div class="ph"><img src="images/saintmichel.jpg" alt="Fuente Saint-Michel, Barrio Latino" loading="lazy"></div></div>
 
-      <div class="day"><div class="d"><b>2</b><span>Mar 2 mar</span></div><div>
+      <div class="day has-ph"><div class="d"><b>2</b><span>Mar 2 mar</span></div><div>
         <h3>Torre Eiffel y Arco del Triunfo <span class="tag warn">Reservar</span></h3>
         <ul><li>Mañana: Torre Eiffel con hora fija.</li><li>Tarde: Arco del Triunfo y paseo por los Champs-Élysées.</li><li>El Louvre cierra los martes, por eso hoy no.</li></ul>
         <div class="chips">
@@ -189,18 +218,18 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Arc+de+Triomphe+Paris" target="_blank" rel="noopener">Mapa Arco</a>
           <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tour%20Eiffel%20Paris&amp;destination=Arc%20de%20Triomphe%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Ruta Eiffel a Arco</a>
         </div>
-      </div></div>
+      </div><div class="ph"><img src="images/eiffel.jpg" alt="Torre Eiffel" loading="lazy"><img src="images/arc.jpg" alt="Arco del Triunfo" loading="lazy"></div></div>
 
-      <div class="day"><div class="d"><b>3</b><span>Mié 3 mar</span></div><div>
+      <div class="day has-ph"><div class="d"><b>3</b><span>Mié 3 mar</span></div><div>
         <h3>Louvre <span class="tag warn">Reservar</span></h3>
         <ul><li>Miércoles abre hasta las 21:00, así que se puede ir con calma.</li><li>Entrada para no europeos: 32 € (confirmar al comprar).</li></ul>
         <div class="chips">
           <a class="chip" href="https://www.louvre.fr/en/visit/hours-admission/tickets-and-prices" target="_blank" rel="noopener">Entradas Louvre</a>
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+du+Louvre" target="_blank" rel="noopener">Mapa</a>
         </div>
-      </div></div>
+      </div><div class="ph"><img src="images/louvre.jpg" alt="Pirámide del Louvre de noche" loading="lazy"></div></div>
 
-      <div class="day"><div class="d"><b>4</b><span>Jue 4 mar</span></div><div>
+      <div class="day has-ph"><div class="d"><b>4</b><span>Jue 4 mar</span></div><div>
         <h3>Catacumbas y noche de jazz <span class="tag warn">Reservar</span></h3>
         <ul><li>Mediodía: Catacumbas (entrada con hora, se compra 7 días antes).</li><li>Cena por Saint-Michel.</li><li>Noche: Caveau de la Huchette, llegar a las 20:45. Ver sección "De noche".</li></ul>
         <div class="chips">
@@ -210,36 +239,36 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Caveau+de+la+Huchette+Paris" target="_blank" rel="noopener">Mapa Caveau</a>
           <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catacombes%20de%20Paris&amp;destination=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Ruta Catacumbas a Caveau</a>
         </div>
-      </div></div>
+      </div><div class="ph"><img src="images/catacombes.jpg" alt="Galería de las Catacumbas" loading="lazy"><img src="images/caveau.jpg" alt="Calle del Caveau de la Huchette" loading="lazy"></div></div>
 
-      <div class="day"><div class="d"><b>5</b><span>Vie 5 mar</span></div><div>
+      <div class="day has-ph"><div class="d"><b>5</b><span>Vie 5 mar</span></div><div>
         <h3>Tren a Royan y Médis</h3>
         <ul><li>Salir después del mediodía por la trasnochada.</li><li>Duración: de 3h45 a unas 5h20, con 1 o 2 transbordos (Angoulême o Saintes). Unos 6 trenes al día.</li><li>Pendiente: cómo llegan de la estación a la casa.</li></ul>
         <div class="chips">
           <a class="chip" href="https://www.sncf-connect.com/en-en/train/timetables/paris/royan" target="_blank" rel="noopener">Horarios SNCF</a>
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Gare+de+Royan" target="_blank" rel="noopener">Estación de Royan</a>
         </div>
-      </div></div>
+      </div><div class="ph"><img src="images/royan.jpg" alt="Playa de Royan" loading="lazy"></div></div>
 
-      <div class="day"><div class="d"><b>6 y 7</b><span>Sáb 6 y dom 7</span></div><div>
+      <div class="day has-ph"><div class="d"><b>6 y 7</b><span>Sáb 6 y dom 7</span></div><div>
         <h3>Hiking y tiempo con la mamá</h3>
         <p>Dos o tres rutas de las de abajo. En marzo hace fresco, llevar capa impermeable. Casi todo requiere carro.</p>
         <div class="chips"><a class="chip" href="#hiking">Ver opciones</a></div>
-      </div></div>
+      </div><div class="ph"><img src="images/suzac.jpg" alt="Pointe de Suzac" loading="lazy"></div></div>
 
       <div class="day"><div class="d"><b>8</b><span>Lun 8 mar</span></div><div>
         <h3>Regreso a París</h3>
         <p>Mañana con la mamá y tren de vuelta en la tarde. Dormir en París.</p>
       </div></div>
 
-      <div class="day"><div class="d"><b>9</b><span>Mar 9 mar</span></div><div>
+      <div class="day has-ph"><div class="d"><b>9</b><span>Mar 9 mar</span></div><div>
         <h3>Día libre</h3>
         <ul><li>Montmartre y Sacré-Cœur, compras, o el Musée d'Orsay (abre los martes).</li><li>Es el colchón por si el tren se atrasa y la mejor noche para un último plan tranquilo.</li></ul>
         <div class="chips">
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur+Montmartre" target="_blank" rel="noopener">Montmartre</a>
           <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+d%27Orsay" target="_blank" rel="noopener">Orsay</a>
         </div>
-      </div></div>
+      </div><div class="ph"><img src="images/sacrecoeur.jpg" alt="Sacré-Cœur" loading="lazy"></div></div>
 
       <div class="day"><div class="d"><b>10</b><span>Mié 10 mar</span></div><div>
         <h3>Vuelo de regreso a Costa Rica</h3>
@@ -285,6 +314,33 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   </div>
 </section>
 
+
+
+<section id="mapa">
+  <div class="wrap">
+    <h2>Mapa</h2>
+    <p class="sub">Los números son los días del viaje. Toca un marcador para abrirlo en Google Maps. El mapa es de OpenStreetMap, las posiciones son precisas pero conviene confirmar en Google Maps antes de salir.</p>
+    <h3 style="font-size:22px;margin-bottom:10px">París</h3>
+    <div id="map-paris" class="map" role="img" aria-label="Mapa de París con los lugares del viaje"></div>
+    <p class="mapnote">H es el hotel provisional (zona Saint-Michel). El gris es una idea en la banca. El aeropuerto CDG queda unos 25 km al norte y no sale en este mapa.</p>
+
+    <h3 style="font-size:22px;margin-bottom:10px">Costa atlántica: Royan y alrededores</h3>
+
+    <div class="priv" id="priv">
+      <label for="priv-in">Casa de la mamá (privado)</label>
+      <div class="f">
+        <input type="text" id="priv-in" placeholder="Pega aquí las coordenadas o el link largo de Google Maps" autocomplete="off">
+        <button type="button" id="priv-save">Guardar</button>
+        <button type="button" id="priv-clear" class="g">Borrar</button>
+      </div>
+      <small>Se guarda solo en este navegador. No está en el código de la página ni en GitHub, así que nadie más la ve. Hay que pegarla una vez en cada dispositivo.</small>
+      <div class="chips" id="priv-links" hidden></div>
+    </div>
+
+    <div id="map-royan" class="map" role="img" aria-label="Mapa de la zona de Royan"></div>
+    <p class="mapnote">La Forêt de la Coubre está unos 25 km al noroeste de Royan, por eso se ve más lejos.</p>
+  </div>
+</section>
 
 <section id="ubicaciones">
   <div class="wrap">
@@ -356,6 +412,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <h2>De noche: dos opciones</h2>
     <p class="sub">No hace falta ir a las dos. Elige una. Ya lo comparé con sus páginas oficiales y reseñas; no pude ver las calificaciones de Google Maps.</p>
 
+    <div class="pics"><img src="images/caveau.jpg" alt="Calle del Caveau de la Huchette" loading="lazy"><img src="images/saintmichel.jpg" alt="Fuente Saint-Michel, a pasos del Caveau" loading="lazy"></div>
     <div class="scroll"><table>
       <thead><tr><th></th><th>Caveau de la Huchette</th><th>Serpent à Plume</th></tr></thead>
       <tbody>
@@ -386,7 +443,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <p class="sub">Para los días 6 y 7. Casi todo está a poca distancia en carro.</p>
     <div class="cols">
       <div class="card"><h3>Sentier Détours, Médis</h3><p>Paseo local fácil de unos 4 km. Sirve para un rato corto.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Sentier+D%C3%A9tours+M%C3%A9dis" target="_blank" rel="noopener">Mapa</a></div></div>
-      <div class="card"><h3>Pointe de Suzac</h3><p>Acantilados sobre el estuario, en Saint-Georges-de-Didonne.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Pointe+de+Suzac" target="_blank" rel="noopener">Mapa</a></div></div>
+      <div class="card"><img class="cimg" src="images/suzac.jpg" alt="Pointe de Suzac" loading="lazy"><h3>Pointe de Suzac</h3><p>Acantilados sobre el estuario, en Saint-Georges-de-Didonne.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Pointe+de+Suzac" target="_blank" rel="noopener">Mapa</a></div></div>
       <div class="card"><h3>Forêt de la Coubre</h3><p>Dunas y pinos junto al océano. La más completa del grupo.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=For%C3%AAt+de+la+Coubre" target="_blank" rel="noopener">Mapa</a></div></div>
     </div>
   </div>
@@ -430,7 +487,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <div class="cols" style="margin-top:18px">
       <div class="card"><h3>Duc des Lombards</h3><p>Jazz con reserva, alternativa si el Caveau está lleno.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Duc%20des%20Lombards%2C%2042%20Rue%20des%20Lombards%2C%2075001%20Paris" target="_blank" rel="noopener">Mapa</a><a class="chip" href="https://ducdeslombards.com/" target="_blank" rel="noopener">Sitio oficial</a></div></div>
       <div class="card"><h3>Serpent à Plume</h3><p>Bar-lounge en la Place des Vosges, si prefieren cócteles a baile.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Serpent%20%C3%A0%20Plume%2C%2024%20Place%20des%20Vosges%2C%2075003%20Paris" target="_blank" rel="noopener">Mapa</a><a class="chip" href="https://www.opentable.fr/r/serpent-a-plume-paris" target="_blank" rel="noopener">OpenTable</a></div></div>
-      <div class="card"><h3>Musée d'Orsay</h3><p>Impresionistas. Abre martes a domingo, cierra los lunes.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris" target="_blank" rel="noopener">Mapa</a></div></div>
+      <div class="card"><img class="cimg" src="images/orsay.jpg" alt="Reloj del Musée d'Orsay" loading="lazy"><h3>Musée d'Orsay</h3><p>Impresionistas. Abre martes a domingo, cierra los lunes.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris" target="_blank" rel="noopener">Mapa</a></div></div>
       <div class="card"><h3>Versalles</h3><p>Día completo, solo en el Plan B. Cierra los lunes. RER C hasta Versailles-Château-Rive Gauche.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau%20de%20Versailles" target="_blank" rel="noopener">Mapa</a></div></div>
       <div class="card"><h3>Bosque de Fontainebleau</h3><p>El mejor hiking de la zona de París, día completo. Puede haber lodo en marzo.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=For%C3%AAt%20de%20Fontainebleau" target="_blank" rel="noopener">Mapa</a></div></div>
       <div class="card"><h3>Île de la Cité</h3><p>Paseo corto, cerca de Saint-Michel. Cabe antes del Caveau.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%8Ele%20de%20la%20Cit%C3%A9%2C%20Paris" target="_blank" rel="noopener">Mapa</a></div></div>
@@ -459,10 +516,14 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 
 <footer>
   <div class="wrap">
+    <p style="margin-bottom:14px"><strong>Créditos de fotos</strong></p>
+    <div class="credits"><p>Vista de París desde la Torre Eiffel: <a href="https://commons.wikimedia.org/wiki/File:Panorama_from_the_Eiffel_Tower_at_the_sunset,_Paris_20_April_2013.jpg" target="_blank" rel="noopener">Alexander Kachkaev</a>, CC BY 2.0, Wikimedia Commons.</p><p>Torre Eiffel: <a href="https://commons.wikimedia.org/wiki/File:Paris_-_The_Eiffel_Tower_in_spring_-_2307.jpg" target="_blank" rel="noopener">Jorge Royan</a>, CC BY-SA 3.0, Wikimedia Commons.</p><p>Arco del Triunfo: <a href="https://commons.wikimedia.org/wiki/File:Arc_Triomphe.jpg" target="_blank" rel="noopener">Benh LIEU SONG</a>, CC BY-SA 3.0, Wikimedia Commons.</p><p>Louvre: <a href="https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg" target="_blank" rel="noopener">Benh LIEU SONG (Flickr)</a>, CC BY-SA 3.0, Wikimedia Commons.</p><p>Catacumbas: <a href="https://commons.wikimedia.org/wiki/File:Catacombes_de_Paris_(21833466113).jpg" target="_blank" rel="noopener">Jorge Láscar from Melbourne, Australia</a>, CC BY 2.0, Wikimedia Commons.</p><p>Caveau de la Huchette: <a href="https://commons.wikimedia.org/wiki/File:Caveau_de_la_Huchette,_5_rue_de_la_Huchette,_Paris_5e.jpg" target="_blank" rel="noopener">Celette</a>, CC BY-SA 4.0, Wikimedia Commons.</p><p>Fuente Saint-Michel: <a href="https://commons.wikimedia.org/wiki/File:Fontaine_Saint-Michel,_Paris_25_June_2016.jpg" target="_blank" rel="noopener">Guilhem Vellut from Paris, France</a>, CC BY 2.0, Wikimedia Commons.</p><p>Sacré-Cœur: <a href="https://commons.wikimedia.org/wiki/File:Paris,_Sacr%C3%A9-C%C5%93ur_de_Montmartre_--_2014_--_1193.jpg" target="_blank" rel="noopener">Dietmar Rabich</a>, CC BY-SA 4.0, Wikimedia Commons.</p><p>Musée d'Orsay: <a href="https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_d%27Orsay_clock_-_January_2025.jpg" target="_blank" rel="noopener">Gingiberi Magnus</a>, CC0, Wikimedia Commons.</p><p>Royan: <a href="https://commons.wikimedia.org/wiki/File:Royan_plage.jpg" target="_blank" rel="noopener">Jack ma</a>, CC BY-SA 3.0, Wikimedia Commons.</p><p>Pointe de Suzac: <a href="https://commons.wikimedia.org/wiki/File:Pointe_de_Suzac_01.jpg" target="_blank" rel="noopener">Rémih</a>, CC BY-SA 4.0, Wikimedia Commons.</p></div>
+    <p style="margin-top:18px">Mapas: © colaboradores de OpenStreetMap.</p>
     Datos verificados el 12 de diciembre de 2026 contra los sitios oficiales de Catacumbas, Torre Eiffel, Louvre, Caveau de la Huchette, SNCF Connect y la Unión Europea. Horarios, precios y reglas pueden cambiar: confirmar al comprar.
   </div>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 /* countdown hasta el 1 de marzo 2027 hora de costa rica */
 (function(){
@@ -509,6 +570,69 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     });
   });
   paint();
+})();
+
+/* mapas con leaflet, si el cdn no carga pues se queda el aviso */
+(function(){
+  var P = [{"n": "H", "name": "Hotel provisional, zona Saint-Michel", "day": "Día 1", "lat": 48.85332, "lng": 2.34376, "url": "https://www.google.com/maps/search/?api=1&query=Place%20Saint-Michel%2C%20Paris", "cls": ""}, {"n": "2", "name": "Torre Eiffel", "day": "Día 2 · martes", "lat": 48.85826, "lng": 2.2945, "url": "https://www.google.com/maps/search/?api=1&query=Tour%20Eiffel%2C%20Paris", "cls": ""}, {"n": "2", "name": "Arco del Triunfo", "day": "Día 2 · martes", "lat": 48.87378, "lng": 2.29504, "url": "https://www.google.com/maps/search/?api=1&query=Arc%20de%20Triomphe%2C%20Paris", "cls": ""}, {"n": "3", "name": "Museo del Louvre", "day": "Día 3 · miércoles", "lat": 48.86115, "lng": 2.33803, "url": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Louvre%2C%20Paris", "cls": ""}, {"n": "4", "name": "Catacumbas de París", "day": "Día 4 · jueves", "lat": 48.83374, "lng": 2.33229, "url": "https://www.google.com/maps/search/?api=1&query=Catacombes%20de%20Paris%2C%201%20Avenue%20du%20Colonel%20Henri%20Rol-Tanguy%2C%20Paris", "cls": ""}, {"n": "4", "name": "Caveau de la Huchette", "day": "Día 4 · jueves, noche", "lat": 48.85279, "lng": 2.3463, "url": "https://www.google.com/maps/search/?api=1&query=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris", "cls": ""}, {"n": "5", "name": "Gare Montparnasse", "day": "Día 5 (ida) y día 8 (regreso)", "lat": 48.84006, "lng": 2.31911, "url": "https://www.google.com/maps/search/?api=1&query=Gare%20Montparnasse%2C%20Paris", "cls": ""}, {"n": "9", "name": "Sacré-Cœur y Montmartre", "day": "Día 9 · martes", "lat": 48.88681, "lng": 2.34302, "url": "https://www.google.com/maps/search/?api=1&query=Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris", "cls": ""}, {"n": "9", "name": "Musée d'Orsay", "day": "Día 9 · opción", "lat": 48.85992, "lng": 2.32658, "url": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20d%27Orsay%2C%20Paris", "cls": ""}, {"n": "i", "name": "Serpent à Plume", "day": "Idea en la banca", "lat": 48.85613, "lng": 2.3667, "url": "https://www.google.com/maps/search/?api=1&query=Serpent%20%C3%A0%20Plume%2C%2024%20Place%20des%20Vosges%2C%20Paris", "cls": "idea"}];
+  var R = [{"n": "5", "name": "Estación de Royan", "day": "Día 5 y día 8", "lat": 45.62633, "lng": -1.01622, "url": "https://www.google.com/maps/search/?api=1&query=Gare%20de%20Royan", "cls": ""}, {"n": "6", "name": "Pointe de Suzac", "day": "Días 6 y 7 · hiking", "lat": 45.57758, "lng": -0.99195, "url": "https://www.google.com/maps/search/?api=1&query=Pointe%20de%20Suzac", "cls": ""}, {"n": "7", "name": "Forêt de la Coubre", "day": "Días 6 y 7 · hiking", "lat": 45.74348, "lng": -1.20758, "url": "https://www.google.com/maps/search/?api=1&query=For%C3%AAt%20de%20la%20Coubre", "cls": ""}];
+  function noMap(id){ var e=document.getElementById(id); e.innerHTML='<p style="padding:20px;color:var(--dim)">No se pudo cargar el mapa. Usa la tabla de ubicaciones de abajo.</p>'; }
+  if (typeof L === "undefined"){ noMap("map-paris"); noMap("map-royan"); return; }
+  function base(id){
+    var m = L.map(id,{scrollWheelZoom:false});
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(m);
+    return m;
+  }
+  function pin(m,p){
+    var ic = L.divIcon({className:"pin "+(p.cls||""),html:"<span>"+p.n+"</span>",iconSize:[28,28],iconAnchor:[14,14]});
+    var pop = document.createElement("div");
+    var b = document.createElement("strong"); b.textContent = p.name;
+    var d = document.createElement("div"); d.textContent = p.day;
+    var a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Abrir en Google Maps";
+    pop.appendChild(b); pop.appendChild(d); pop.appendChild(a);
+    return L.marker([p.lat,p.lng],{icon:ic}).addTo(m).bindPopup(pop);
+  }
+  var mp = base("map-paris"), mr = base("map-royan");
+  P.forEach(function(p){ pin(mp,p); });
+  mp.fitBounds(P.map(function(p){return [p.lat,p.lng];}),{padding:[30,30]});
+  var rb = R.map(function(p){ pin(mr,p); return [p.lat,p.lng]; });
+  mr.fitBounds(rb,{padding:[40,40]});
+  window.__mr = mr; window.__rb = rb;
+})();
+
+/* ubicacion privada de la mama, solo localstorage, nunca va al repo */
+(function(){
+  var KEY="francia-2027-mama", inp=document.getElementById("priv-in"), box=document.getElementById("priv-links"), marker=null;
+  function parse(t){
+    var m = (t||"").match(/(-?\d{1,3}\.\d+)[\s,;]+(-?\d{1,3}\.\d+)/);
+    return m ? [parseFloat(m[1]),parseFloat(m[2])] : null;
+  }
+  function show(ll){
+    box.innerHTML=""; box.hidden=!ll;
+    if (marker && window.__mr){ window.__mr.removeLayer(marker); marker=null; }
+    if(!ll) return;
+    function chip(t,h){ var a=document.createElement("a"); a.className="chip"; a.href=h; a.target="_blank"; a.rel="noopener"; a.textContent=t; box.appendChild(a); }
+    var q = ll[0]+","+ll[1];
+    chip("Abrir la casa en Maps","https://www.google.com/maps/search/?api=1&query="+q);
+    chip("Cómo llegar desde la estación de Royan","https://www.google.com/maps/dir/?api=1&origin=Gare+de+Royan&destination="+q+"&travelmode=driving");
+    chip("Ruta desde mi ubicación","https://www.google.com/maps/dir/?api=1&destination="+q);
+    if (window.__mr && typeof L!=="undefined"){
+      var ic=L.divIcon({className:"pin home",html:"<span>M</span>",iconSize:[28,28],iconAnchor:[14,14]});
+      marker=L.marker(ll,{icon:ic}).addTo(window.__mr).bindPopup("Casa de la mamá");
+      window.__mr.fitBounds(window.__rb.concat([ll]),{padding:[40,40]});
+    }
+  }
+  var saved=null; try{ saved=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  if (saved){ inp.value = saved[0]+", "+saved[1]; show(saved); }
+  document.getElementById("priv-save").addEventListener("click",function(){
+    var ll=parse(inp.value);
+    if(!ll){ alert("No encontré coordenadas. Pega algo como 48.8584, 2.2945 o el link largo de Google Maps."); return; }
+    try{ localStorage.setItem(KEY,JSON.stringify(ll)); }catch(e){}
+    show(ll);
+  });
+  document.getElementById("priv-clear").addEventListener("click",function(){
+    try{ localStorage.removeItem(KEY); }catch(e){} inp.value=""; show(null);
+  });
 })();
 </script>
 </body>
