@@ -136,6 +136,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 .priv button{font:inherit;padding:9px 16px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .priv button.g{background:transparent;color:var(--dim);border:1px solid var(--line)}
 .priv .f>div{min-width:0;flex:1 1 150px}
+.priv input[type=text],.priv input[type=date]{font:inherit;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .priv .f>div:first-child{flex:2 1 300px}
 .priv select,.priv .f input[type=text]{width:100%;max-width:100%}
 .priv small{display:block;margin-top:8px;color:var(--dim)}
@@ -201,7 +202,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
       <div><small>Viajan</small><strong>Sean, Naza y Fabiana (esposa de Naza), siempre juntos. Más la mamá, según el plan</strong></div>
       <div><small>Ciudades</small><strong>París y Médis (Royan)</strong></div>
       <div><small>Vuelos</small><strong>Por definir</strong></div>
-      <div><small>Hospedaje</small><strong>Por definir: Hilton con descuento de Fabiana, Airbnb u hotel económico</strong></div>
+      <div><small>Hospedaje</small><strong>Respaldo: Airbnb ya reservado por Nazareth. Por definir: Hilton con descuento de Fabiana u otra opción</strong></div>
       <div><small>Presupuesto</small><strong>Por definir</strong></div>
     </div>
   </div>
@@ -324,6 +325,25 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <h2>Hospedaje</h2>
     <p class="sub">Para tres personas (cuatro si la mamá viene a París) en <strong>un solo cuarto con varias camas</strong> (triple), y con las fechas nuevas: <strong>26 de febrero al 10 de marzo</strong>. En el Plan A son 7 noches (26 feb al 5 mar) más 2 (8 al 10 mar), y se piden las maletas guardadas mientras están en Médis. En el Plan B son 12 noches. Fabiana tiene descuento en Hilton, así que abajo se compara con Airbnb y con hoteles económicos.</p>
 
+
+    <div class="priv" id="bk" style="margin:18px 0 8px;border-style:solid">
+      <label style="font-size:18px;margin-bottom:4px">Respaldo ya reservado: Airbnb de Nazareth</label>
+      <p style="margin:0 0 10px;color:var(--dim)">Peor escenario: ya hay dónde quedarse. El viaje sigue abierto a otras opciones, así que lo importante es saber hasta cuándo se puede cancelar sin costo.</p>
+      <div class="f" style="gap:12px;align-items:flex-end">
+        <div style="flex:2 1 260px"><label for="bk-l1">Link de la invitación 1</label><input type="text" id="bk-l1" placeholder="https://www.airbnb.com/l/..." autocomplete="off"></div>
+        <div style="flex:2 1 260px"><label for="bk-l2">Link de la invitación 2</label><input type="text" id="bk-l2" placeholder="https://www.airbnb.com/l/..." autocomplete="off"></div>
+      </div>
+      <div class="f" style="gap:12px;align-items:flex-end;margin-top:10px">
+        <div><label for="bk-tot">Total pagado o por pagar (€)</label><input type="text" id="bk-tot" inputmode="decimal" placeholder="ej. 1450"></div>
+        <div><label for="bk-n">Noches reservadas</label><input type="text" id="bk-n" inputmode="numeric" placeholder="ej. 12"></div>
+        <div><label for="bk-dl">Cancelación gratis hasta</label><input type="date" id="bk-dl" style="font:inherit;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%"></div>
+        <button type="button" id="bk-clear" class="g">Borrar</button>
+      </div>
+      <div class="chips" id="bk-links" style="margin-top:10px" hidden></div>
+      <div id="bk-dl-msg" style="margin-top:8px;font-weight:600" aria-live="polite"></div>
+      <small>Esos dos links son invitaciones privadas de Airbnb (piden iniciar sesión). Como esta página es pública, no los puse en el código: pégalos aquí y se guardan solo en este navegador, así que hay que pegarlos una vez en cada dispositivo. Lo que escribas en el total, las noches y la fecha también queda solo aquí.</small>
+    </div>
+
     <h3 style="font-size:22px;margin:22px 0 6px">Opciones disponibles</h3>
     <p class="mapnote" style="margin:0 0 10px">Precio por noche y total de noches del escenario elegido. Los números son de hoy, no cotizaciones para marzo de 2027. No incluyen el impuesto de estancia.</p>
 
@@ -335,12 +355,13 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
           <option value="12|4">Plan B con la mamá: 4 personas, 12 noches</option>
           <option value="12|3">Plan B sin la mamá: 3 personas, 12 noches</option>
         </select></div>
-        <div><label for="disc">Descuento Hilton de Fabiana (%)</label><input type="text" id="disc" value="35" inputmode="decimal" style="flex:0 1 90px" aria-label="Descuento Hilton"></div>
+        <div><label for="disc">Descuento Hilton de Fabiana (%)</label><input type="text" id="disc" value="35" inputmode="decimal" style="flex:0 1 90px" aria-label="Descuento Hilton en porcentaje"></div>
+        <div><label for="dfix">Más descuento fijo por noche (€)</label><input type="text" id="dfix" value="0" inputmode="decimal" style="flex:0 1 90px" aria-label="Descuento fijo por noche en euros"></div>
         <div><label for="fee">Tarifas de Airbnb (%)</label><input type="text" id="fee" value="15" inputmode="decimal" style="flex:0 1 90px" aria-label="Tarifas de Airbnb"></div>
         <div><label for="fx">₡ por 1 euro</label><input type="text" id="fx" value="477" inputmode="decimal" style="flex:0 1 90px" aria-label="Colones por euro"></div>
         <button type="button" id="fx-reset" class="g">Restablecer</button>
       </div>
-      <small>Con 4 personas se calculan <strong>dos cuartos</strong>, como estimado; también puede existir un cuarto cuádruple o familiar, que se cotiza aparte. Tipo de cambio de mercado al 12 de diciembre de 2026: 1 € = ₡477 y 1 US$ = ₡442,80 (en los últimos 90 días fue de ₡477 a ₡520). Un banco o tarjeta suma su margen. El 35 % de descuento y las tarifas de Airbnb del 15 % son <strong>supuestos</strong>: cámbialos por el descuento real de Fabiana y por el total que veas en Airbnb. Para el Plan A se asume que la mamá los hospeda del 5 al 8; si no, hay que sumar hotel en Royan, que no está aquí.</small>
+      <small>Con 4 personas se calculan <strong>dos cuartos</strong>, como estimado; también puede existir un cuarto cuádruple o familiar, que se cotiza aparte. Tipo de cambio de mercado al 12 de diciembre de 2026: 1 € = ₡477 y 1 US$ = ₡442,80 (en los últimos 90 días fue de ₡477 a ₡520). Un banco o tarjeta suma su margen. El 35 % de descuento y las tarifas de Airbnb del 15 % son <strong>supuestos</strong>: cámbialos por el descuento real de Fabiana (en porcentaje, o en euros fijos por noche si su descuento es una cantidad) y por el total que veas en Airbnb. Para el Plan A se asume que la mamá los hospeda del 5 al 8; si no, hay que sumar hotel en Royan, que no está aquí.</small>
     </div>
 
     <div class="note" id="best" style="margin:0 0 12px" aria-live="polite"></div>
@@ -348,6 +369,8 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <div class="scroll"><table id="opts">
       <thead><tr><th>Opción</th><th>Cuarto y fuente</th><th>Precio en euros</th><th>Por noche en colones</th><th id="th-n">9 noches en colones</th></tr></thead>
       <tbody>
+<tr class="grp"><td colspan="5">Ya reservado, respaldo</td></tr>
+<tr id="res-row" data-g="res" data-name="Airbnb reservado (respaldo)" data-a="0" data-b="0" data-k="apt"><td><strong>Airbnb reservado por Nazareth</strong><br><span style="color:var(--dim)">Ubicación por confirmar</span></td><td>Reserva de respaldo, ya hecha.<div style="margin-top:6px;color:var(--dim);font-size:13px">Total y noches que escribas arriba</div></td><td class="num"><span class="eur">Falta el total</span></td><td class="num"><span class="c1">Falta el total</span></td><td class="num"><span class="cn">Falta el total</span></td></tr>
 <tr class="grp"><td colspan="5">Hilton, con el descuento de Fabiana</td></tr>
 <tr data-g="hilton" data-name="Hampton by Hilton Paris Saint-Ouen" data-a="100" data-b="100" data-k="room"><td><strong>Hampton by Hilton Paris Saint-Ouen</strong><br><span style="color:var(--dim)">A las afueras, unas 3,5 millas del centro</span></td><td>Desayuno gratis incluido. Falta confirmar cuarto para 3.<div style="margin-top:6px;color:var(--dim);font-size:13px">Precio &quot;desde&quot; de la página de Hilton, próximos 30 días</div></td><td class="num"><span class="eur">100 € (con descuento: 65 €)</span></td><td class="num"><span class="c1">desde ₡31.000</span></td><td class="num"><span class="cn">desde ₡279.000</span></td></tr>
 <tr data-g="hilton" data-name="Hotel Camille Paris Gare de Lyon (Tapestry)" data-a="136" data-b="136" data-k="room"><td><strong>Hotel Camille Paris Gare de Lyon (Tapestry)</strong><br><span style="color:var(--dim)">Zona Gare de Lyon, a 1,3 millas del centro</span></td><td>Metro 1 y 14, RER A y D. Falta confirmar cuarto para 3.<div style="margin-top:6px;color:var(--dim);font-size:13px">Precio &quot;desde&quot; de la página de Hilton, próximos 30 días</div></td><td class="num"><span class="eur">136 € (con descuento: 88 €)</span></td><td class="num"><span class="c1">desde ₡42.000</span></td><td class="num"><span class="cn">desde ₡380.000</span></td></tr>
@@ -412,6 +435,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
       <div class="row"><input type="checkbox" id="t1" data-k="vuelos"><label for="t1"><strong>Vuelos San José a París</strong><small>Salida el jueves 25 o el viernes 26 de febrero y regreso el miércoles 10 de marzo. Si salen el 26, llegan el 27.</small></label><span class="when">Ya</span></div>
       <div class="row"><input type="checkbox" id="t2" data-k="pasaportes"><label for="t2"><strong>Pasaportes de las tres personas</strong><small>Vigencia de al menos 3 meses después de la salida. Revisar también si Naza y Fabiana necesitan algo especial según su nacionalidad.</small></label><span class="when">Ya</span></div>
       <div class="row"><input type="checkbox" id="t3" data-k="hotel"><label for="t3"><strong>Hospedaje en París</strong><small>Comparar el Hilton con descuento de Fabiana contra Airbnb y hoteles económicos, y confirmar cuarto para 3. <a href="#hospedaje">Ver opciones</a></small></label><span class="when">Pronto</span></div>
+      <div class="row"><input type="checkbox" id="t18" data-k="cancelacion"><label for="t18"><strong>Anotar hasta cuándo se cancela gratis el Airbnb de respaldo</strong><small>Se escribe en el cuadro de la sección Hospedaje y la página cuenta los días que quedan. <a href="#hospedaje">Ir</a></small></label><span class="when">Esta semana</span></div>
       <div class="row"><input type="checkbox" id="t4" data-k="hilton"><label for="t4"><strong>Pedirle a Fabiana su tarifa Hilton</strong><small>Qué descuento tiene, en qué hoteles aplica y si sirve para un cuarto de 3 personas. <a href="https://www.hilton.com/go" target="_blank" rel="noopener">hilton.com/go</a></small></label><span class="when">Esta semana</span></div>
       <div class="row"><input type="checkbox" id="t5" data-k="eiffel"><label for="t5"><strong>Entradas Torre Eiffel, sábado 27 feb</strong><small>Venta online con hora fija. El sitio indica entre 60 y 90 días de anticipación y la cima se agota rápido. <a href="https://ticket.toureiffel.paris/en" target="_blank" rel="noopener">Comprar</a></small></label><span class="when">Ya, y revisar</span></div>
       <div class="row"><input type="checkbox" id="t6" data-k="louvre"><label for="t6"><strong>Entradas Louvre, lunes 1 mar</strong><small>Hora fija. 32 € para no europeos. <a href="https://www.louvre.fr/en/visit/hours-admission/tickets-and-prices" target="_blank" rel="noopener">Comprar</a></small></label><span class="when">Enero</span></div>
@@ -525,6 +549,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
         <li><strong>Plan A o Plan B.</strong> El A incluye Médis, a unos 500 km de París (de 3h45 a 5h20 en tren, unas 4h45 en carro, por lado). El B no va a Royan ni a Médis y se queda en París y alrededores.</li>
         <li><strong>Hospedaje:</strong> descuento real de Fabiana en Hilton, y si ese cuarto sirve para 3 personas. Se compara con Airbnb y con el Solar Hotel.</li>
         <li>La mamá: ¿los hospeda en Médis (Plan A, opcional) o viene a París (Plan B, y entonces son 4 personas)? En el segundo caso, qué días llega y cuántas noches se queda.</li>
+        <li><strong>Airbnb de respaldo:</strong> hasta qué fecha se cancela gratis, el total y las noches reservadas, para decidir si se queda o se cambia por un Hilton con descuento.</li>
         <li>Cuándo llegan realmente a París: ¿26 o 27 de febrero?</li>
         <li>Cuántas noches de fiesta quieren (hoy hay una: jueves 4 de marzo, y el sábado 27 de febrero queda libre).</li>
         <li>Si la mamá puede recoger en la estación o prestar carro.</li>
@@ -622,42 +647,86 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   mr.fitBounds(rb,{padding:[40,40]});
 })();
 
-/* tabla de hospedaje: recalcula segun escenario, tipo de cambio, descuento hilton y tarifas airbnb */
+/* tabla de hospedaje: recalcula segun escenario, cambio, descuento hilton y tarifas airbnb */
 (function(){
   var $=function(i){return document.getElementById(i);};
-  var fx=$("fx"), esc=$("esc"), dc=$("disc"), fe=$("fee"), best=$("best");
-  if(!fx||!esc||!dc||!fe) return;
-  var DEF=477, rows=[].slice.call(document.querySelectorAll("#opts tbody tr[data-g]"));
+  var fx=$("fx"), esc=$("esc"), dc=$("disc"), dfx=$("dfix"), fe=$("fee"), best=$("best");
+  var bt=$("bk-tot"), bn=$("bk-n"), bdl=$("bk-dl"), b1=$("bk-l1"), b2=$("bk-l2");
+  if(!fx||!esc||!dc||!fe||!dfx) return;
+  var DEF=477, KEY="francia-2027-airbnb", rows=[].slice.call(document.querySelectorAll("#opts tbody tr[data-g]"));
   function num(el,def,max){ var v=parseFloat(String(el.value).replace(",",".")); return (v>=0&&v<=max)?v:def; }
   function fmt(x){ return "₡"+(Math.round(x/1000)*1000).toLocaleString("de-DE"); }
   function rng(lo,hi,desde){ return desde ? "desde "+fmt(lo) : fmt(lo)+" a "+fmt(hi); }
   function paint(){
     var r=num(fx,DEF,5000); if(!(r>0)) r=DEF;
-    var d=num(dc,35,90)/100, f=num(fe,15,60)/100;
+    var d=num(dc,35,90)/100, fixed=num(dfx,0,500), f=num(fe,15,60)/100;
     var sc=esc.value.split("|"), noches=+sc[0], pers=+sc[1], cuartos=Math.ceil(pers/3);
     $("th-n").textContent=noches+" noches en colones";
-    var res=[];
+    var res=[], tot=num(bt,0,100000), rn=Math.floor(num(bn,0,100)), perN=0;
     rows.forEach(function(tr){
       var g=tr.dataset.g, a=+tr.dataset.a, b=+tr.dataset.b, k=tr.dataset.k, desde=(a===b);
+      if(g==="res"){
+        if(tot>0&&rn>0){ perN=tot/rn;
+          tr.querySelector(".eur").textContent=Math.round(perN)+" € por noche ("+Math.round(tot)+" € en total)";
+          tr.querySelector(".c1").textContent=fmt(perN*r);
+          tr.querySelector(".cn").textContent=fmt(tot*r)+" por sus "+rn+" noches";
+        } else {
+          ["eur","c1","cn"].forEach(function(c){ tr.querySelector("."+c).textContent="Falta el total"; });
+        }
+        return;
+      }
       var m = k==="pp"?pers:(k==="apt"?1:cuartos);
-      var fac = g==="hilton"?(1-d):(g==="airbnb"?(1+f):1);
-      var lo=a*m*fac*r, hi=b*m*fac*r;
+      var base = g==="hilton" ? Math.max(0,a*(1-d)-fixed) : a;
+      var baseB = g==="hilton" ? Math.max(0,b*(1-d)-fixed) : b;
+      var fac = g==="airbnb"?(1+f):1;
+      var lo=base*m*fac*r, hi=baseB*m*fac*r;
       tr.querySelector(".c1").textContent=rng(lo,hi,desde);
       tr.querySelector(".cn").textContent=rng(lo*noches,hi*noches,desde);
       var e=tr.querySelector(".eur");
-      if(g==="hilton") e.textContent=a+" € (con descuento: "+Math.round(a*(1-d))+" €)";
+      if(g==="hilton") e.textContent=a+" € (con descuento: "+Math.round(base)+" €)";
       if(k==="pp") e.textContent=a+" a "+b+" € (x"+pers+")";
-      res.push({name:tr.dataset.name,g:g,lo:lo*noches});
+      res.push({name:tr.dataset.name,g:g,lo:lo*noches,base:base*m*fac*r});
     });
     function min(g){ var x=res.filter(function(q){return !g||q.g===g;}); return x.reduce(function(m,q){return q.lo<m.lo?q:m;},x[0]); }
     var all=min(), h=min("hilton"), ab=min("airbnb");
+    var dtxt = fixed>0 ? Math.round(d*100)+" % más "+fixed+" € por noche" : Math.round(d*100)+" %";
     var cmp = h.lo<=ab.lo ? "El Hilton más barato sale "+fmt(ab.lo-h.lo)+" menos que el Airbnb promedio." : "El Airbnb promedio sale "+fmt(h.lo-ab.lo)+" menos que el Hilton más barato.";
-    best.innerHTML="<strong>Resumen del escenario ("+noches+" noches, "+pers+" personas):</strong> lo más barato, en el mejor caso, es "+all.name+" (desde "+fmt(all.lo)+"). El Hilton más barato con "+Math.round(d*100)+" % de descuento es "+h.name+" (desde "+fmt(h.lo)+"), y el Airbnb promedio es desde "+fmt(ab.lo)+" con "+Math.round(f*100)+" % de tarifas. "+cmp;
+    var txt="<strong>Resumen del escenario ("+noches+" noches, "+pers+" personas):</strong> lo más barato, en el mejor caso, es "+all.name+" (desde "+fmt(all.lo)+"). El Hilton más barato con descuento de "+dtxt+" es "+h.name+" (desde "+fmt(h.lo)+"), y el Airbnb promedio es desde "+fmt(ab.lo)+" con "+Math.round(f*100)+" % de tarifas. "+cmp;
+    if(perN>0){
+      var hmin=res.filter(function(q){return q.g==="hilton";}).reduce(function(m,q){return q.base<m.base?q:m;});
+      var hilR=hmin.base*rn, resC=tot*r;
+      txt+=" <strong>Tu Airbnb reservado</strong> cuesta "+fmt(resC)+" por "+rn+" noches ("+fmt(perN*r)+" por noche); el "+hmin.name+" costaría "+fmt(hilR)+" por esas mismas noches, es decir, "+(hilR<resC?fmt(resC-hilR)+" menos que el respaldo.":fmt(hilR-resC)+" más que el respaldo.");
+    }
+    best.innerHTML=txt;
   }
-  [fx,dc,fe].forEach(function(el){ el.addEventListener("input",paint); });
+  [fx,dc,dfx,fe,bt,bn].forEach(function(el){ el.addEventListener("input",paint); });
   esc.addEventListener("change",paint);
-  $("fx-reset").addEventListener("click",function(){ fx.value=DEF; dc.value=35; fe.value=15; esc.value="9|3"; paint(); });
-  paint();
+  $("fx-reset").addEventListener("click",function(){ fx.value=DEF; dc.value=35; dfx.value=0; fe.value=15; esc.value="9|3"; paint(); });
+
+  /* respaldo de airbnb: todo en localstorage, nada de esto va al repo */
+  var linksBox=$("bk-links"), msg=$("bk-dl-msg");
+  function saveB(){ try{ localStorage.setItem(KEY,JSON.stringify({l1:b1.value,l2:b2.value,t:bt.value,n:bn.value,d:bdl.value})); }catch(e){} }
+  function showLinks(){
+    linksBox.innerHTML="";
+    [[b1.value,"Abrir invitación 1"],[b2.value,"Abrir invitación 2"]].forEach(function(x){
+      var u=String(x[0]).trim();
+      if(/^https:\/\/www\.airbnb\.[a-z.]+\//.test(u)){
+        var a=document.createElement("a"); a.className="chip"; a.href=u; a.target="_blank"; a.rel="noopener"; a.textContent=x[1]; linksBox.appendChild(a);
+      }
+    });
+    linksBox.hidden=!linksBox.childNodes.length;
+  }
+  function showDl(){
+    if(!bdl.value){ msg.textContent=""; return; }
+    var d=new Date(bdl.value+"T23:59:59"), left=Math.ceil((d-new Date())/86400000);
+    if(left<0){ msg.style.color="var(--bad)"; msg.textContent="La cancelación gratis ya venció."; }
+    else { msg.style.color= left<=7 ? "var(--bad)" : "var(--ok)"; msg.textContent="Quedan "+left+" días de cancelación gratis."; }
+  }
+  var sv=null; try{ sv=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  if(sv){ b1.value=sv.l1||""; b2.value=sv.l2||""; bt.value=sv.t||""; bn.value=sv.n||""; bdl.value=sv.d||""; }
+  [b1,b2,bt,bn,bdl].forEach(function(el){ el.addEventListener("input",function(){ saveB(); showLinks(); showDl(); }); });
+  $("bk-clear").addEventListener("click",function(){ try{ localStorage.removeItem(KEY); }catch(e){} [b1,b2,bt,bn,bdl].forEach(function(el){ el.value=""; }); showLinks(); showDl(); paint(); });
+  showLinks(); showDl(); paint();
 })();
 
 /* mapa 3d con maplibre y openfreemap, se inicia solo cuando lo vas a ver */
