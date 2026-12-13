@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Plan del viaje a Francia, 1 al 10 de marzo de 2027.">
+<meta name="description" content="Plan del viaje a Francia, 26 de febrero al 10 de marzo de 2027.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<title>Francia 2027 | 1 al 10 de marzo</title>
+<title>Francia 2027 | 26 de febrero al 10 de marzo</title>
 <style>
 /* ok so: tokens primero, todo el color sale de aca */
 :root{
@@ -135,6 +135,9 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 .priv input[type=text]{flex:1 1 280px;font:inherit;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .priv button{font:inherit;padding:9px 16px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .priv button.g{background:transparent;color:var(--dim);border:1px solid var(--line)}
+.priv .f>div{min-width:0;flex:1 1 150px}
+.priv .f>div:first-child{flex:2 1 300px}
+.priv select,.priv .f input[type=text]{width:100%;max-width:100%}
 .priv small{display:block;margin-top:8px;color:var(--dim)}
 .num{white-space:nowrap}
 #opts{table-layout:fixed;min-width:0}
@@ -149,6 +152,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 .credits{font-size:13px;color:var(--dim);columns:2 340px;column-gap:28px}
 .credits p{margin:0 0 6px;break-inside:avoid}
 @media (prefers-color-scheme:dark){.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88)}}
+#opts tr.grp td{background:var(--bg);font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:8px 14px}
 @media (max-width:640px){.day.has-ph{grid-template-columns:1fr}.ph{grid-template-columns:1fr 1fr}.map{height:340px}}
 </style>
 </head>
@@ -174,7 +178,7 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">1 al 10 de marzo de 2027</div>
+    <div class="kicker">26 de febrero al 10 de marzo de 2027</div>
     <h1>Francia, París y la costa atlántica</h1>
     <p class="lead">Borrador para revisar. Ciudad, noche de jazz o fiesta, un par de días de hiking y la visita a la mamá en Médis, cerca de Royan.</p>
     <div class="count" id="count" aria-live="off">
@@ -193,11 +197,11 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <h2>Resumen</h2>
     <p class="sub">Lo básico en una mirada. Lo que dice "por definir" es lo que falta decidir.</p>
     <div class="stats">
-      <div><small>Fechas</small><strong>Lun 1 a mié 10 de marzo</strong></div>
-      <div><small>Viajan</small><strong>Sean, Naza y Fabiana, siempre juntos (más la mamá, según el plan)</strong></div>
+      <div><small>Fechas</small><strong>Vie 26 feb a mié 10 mar (12 noches)</strong></div>
+      <div><small>Viajan</small><strong>Sean, Naza y Fabiana (esposa de Naza), siempre juntos. Más la mamá, según el plan</strong></div>
       <div><small>Ciudades</small><strong>París y Médis (Royan)</strong></div>
       <div><small>Vuelos</small><strong>Por definir</strong></div>
-      <div><small>Hotel en París</small><strong>Por definir</strong></div>
+      <div><small>Hospedaje</small><strong>Por definir: Hilton con descuento de Fabiana, Airbnb u hotel económico</strong></div>
       <div><small>Presupuesto</small><strong>Por definir</strong></div>
     </div>
   </div>
@@ -206,125 +210,46 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 <section id="itinerario">
   <div class="wrap">
     <h2>Itinerario</h2>
-    <p class="sub">Los tres van juntos a todos los lugares. Dos versiones: el Plan A incluye la visita a Médis; el Plan B se queda en París y alrededores. Los días están acomodados con los cierres reales de cada lugar.</p>
+    <p class="sub">Los tres van juntos a todos los lugares, del viernes 26 de febrero al miércoles 10 de marzo. Dos versiones: el Plan A incluye la visita a Médis; el Plan B se queda en París y alrededores. Los días están acomodados con los cierres reales de cada lugar.</p>
 
     <div class="tabs" role="tablist" aria-label="Elegir plan">
       <button role="tab" id="tab-a" aria-selected="true" aria-controls="plan-a">Plan A: con Médis</button>
       <button role="tab" id="tab-b" aria-selected="false" aria-controls="plan-b">Plan B: solo París</button>
     </div>
 
-    <!-- ===== plan A ===== -->
     <div id="plan-a" role="tabpanel" aria-labelledby="tab-a">
-
-      <div class="day has-ph"><div class="d"><b>1</b><span>Lun 1 mar</span></div><div>
-        <h3>Llegada a París</h3>
-        <p>Check-in, descanso y paseo suave. Si el vuelo sale el 1, probablemente llegan el 2: ver "pendientes".</p>
-        <div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Champs-%C3%89lys%C3%A9es+Paris" target="_blank" rel="noopener">Champs-Élysées</a></div>
-      </div><div class="ph"><img src="images/saintmichel.jpg" alt="Fuente Saint-Michel, Barrio Latino" loading="lazy"></div></div>
-
-      <div class="day has-ph"><div class="d"><b>2</b><span>Mar 2 mar</span></div><div>
-        <h3>Torre Eiffel y Arco del Triunfo <span class="tag warn">Reservar</span></h3>
-        <ul><li>Mañana: Torre Eiffel con hora fija.</li><li>Tarde: Arco del Triunfo y paseo por los Champs-Élysées.</li><li>El Louvre cierra los martes, por eso hoy no.</li></ul>
-        <div class="chips">
-          <a class="chip" href="https://ticket.toureiffel.paris/en" target="_blank" rel="noopener">Entradas Eiffel</a>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Tour+Eiffel" target="_blank" rel="noopener">Mapa Eiffel</a>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Arc+de+Triomphe+Paris" target="_blank" rel="noopener">Mapa Arco</a>
-          <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tour%20Eiffel%20Paris&amp;destination=Arc%20de%20Triomphe%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Ruta Eiffel a Arco</a>
-        </div>
-      </div><div class="ph"><img src="images/eiffel.jpg" alt="Torre Eiffel" loading="lazy"><img src="images/arc.jpg" alt="Arco del Triunfo" loading="lazy"></div></div>
-
-      <div class="day has-ph"><div class="d"><b>3</b><span>Mié 3 mar</span></div><div>
-        <h3>Louvre <span class="tag warn">Reservar</span></h3>
-        <ul><li>Miércoles abre hasta las 21:00, así que se puede ir con calma.</li><li>Entrada para no europeos: 32 € (confirmar al comprar).</li></ul>
-        <div class="chips">
-          <a class="chip" href="https://www.louvre.fr/en/visit/hours-admission/tickets-and-prices" target="_blank" rel="noopener">Entradas Louvre</a>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+du+Louvre" target="_blank" rel="noopener">Mapa</a>
-        </div>
-      </div><div class="ph"><img src="images/louvre.jpg" alt="Pirámide del Louvre de noche" loading="lazy"></div></div>
-
-      <div class="day has-ph"><div class="d"><b>4</b><span>Jue 4 mar</span></div><div>
-        <h3>Catacumbas y noche de jazz <span class="tag warn">Reservar</span></h3>
-        <ul><li>Mediodía: Catacumbas (entrada con hora, se compra 7 días antes).</li><li>Cena por Saint-Michel.</li><li>Noche: Caveau de la Huchette, llegar a las 20:45. Ver sección "De noche".</li></ul>
-        <div class="chips">
-          <a class="chip" href="https://catacombes.paris.fr/es" target="_blank" rel="noopener">Catacumbas oficial</a>
-          <a class="chip" href="https://caveaudelahuchette.fr/" target="_blank" rel="noopener">Caveau</a>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Catacombes+de+Paris" target="_blank" rel="noopener">Mapa Catacumbas</a>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Caveau+de+la+Huchette+Paris" target="_blank" rel="noopener">Mapa Caveau</a>
-          <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catacombes%20de%20Paris&amp;destination=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Ruta Catacumbas a Caveau</a>
-        </div>
-      </div><div class="ph"><img src="images/catacombes.jpg" alt="Galería de las Catacumbas" loading="lazy"><img src="images/caveau.jpg" alt="Calle del Caveau de la Huchette" loading="lazy"></div></div>
-
-      <div class="day has-ph"><div class="d"><b>5</b><span>Vie 5 mar</span></div><div>
-        <h3>Tren a Royan y Médis</h3>
-        <ul><li>Salir después del mediodía por la trasnochada.</li><li>Duración: de 3h45 a unas 5h20, con 1 o 2 transbordos (Angoulême o Saintes). Unos 6 trenes al día.</li><li>Dormir en casa de la mamá si los hospeda (no es obligatorio). Pendiente: cómo llegan de la estación a la casa.</li></ul>
-        <div class="chips">
-          <a class="chip" href="https://www.sncf-connect.com/en-en/train/timetables/paris/royan" target="_blank" rel="noopener">Horarios SNCF</a>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Gare+de+Royan" target="_blank" rel="noopener">Estación de Royan</a>
-        </div>
-      </div><div class="ph"><img src="images/royan.jpg" alt="Playa de Royan" loading="lazy"></div></div>
-
-      <div class="day has-ph"><div class="d"><b>6 y 7</b><span>Sáb 6 y dom 7</span></div><div>
-        <h3>Hiking y tiempo con la mamá</h3>
-        <p>Dos o tres rutas de las de abajo. En marzo hace fresco, llevar capa impermeable. Casi todo requiere carro.</p>
-        <div class="chips"><a class="chip" href="#hiking">Ver opciones</a></div>
-      </div><div class="ph"><img src="images/suzac.jpg" alt="Pointe de Suzac" loading="lazy"></div></div>
-
-      <div class="day"><div class="d"><b>8</b><span>Lun 8 mar</span></div><div>
-        <h3>Regreso a París</h3>
-        <p>Mañana con la mamá y tren de vuelta en la tarde. Dormir en París.</p>
-      </div></div>
-
-      <div class="day has-ph"><div class="d"><b>9</b><span>Mar 9 mar</span></div><div>
-        <h3>Día libre</h3>
-        <ul><li>Montmartre y Sacré-Cœur, compras, o el Musée d'Orsay (abre los martes).</li><li>Es el colchón por si el tren se atrasa y la mejor noche para un último plan tranquilo.</li></ul>
-        <div class="chips">
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur+Montmartre" target="_blank" rel="noopener">Montmartre</a>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+d%27Orsay" target="_blank" rel="noopener">Orsay</a>
-        </div>
-      </div><div class="ph"><img src="images/sacrecoeur.jpg" alt="Sacré-Cœur" loading="lazy"></div></div>
-
-      <div class="day"><div class="d"><b>10</b><span>Mié 10 mar</span></div><div>
-        <h3>Vuelo de regreso a Costa Rica</h3>
-        <p>Revisar la hora del vuelo para definir cuándo salir al aeropuerto.</p>
-      </div></div>
+<div class="day has-ph"><div class="d"><b>1</b><span>Vie 26 feb</span></div><div><h3>Llegada a París</h3><p>Check-in, descanso y paseo suave por el Barrio Latino. Si el vuelo sale el 26, llegan el 27: ver "pendientes".</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Place%20Saint-Michel%2C%20Paris" target="_blank" rel="noopener">Barrio Latino</a></div></div><div class="ph"><img src="images/saintmichel.jpg" alt="Fuente Saint-Michel, Barrio Latino" loading="lazy"></div></div>
+<div class="day has-ph"><div class="d"><b>2</b><span>Sáb 27 feb</span></div><div><h3>Torre Eiffel y Arco del Triunfo <span class="tag warn">Reservar</span></h3><ul><li>Mañana: Torre Eiffel con hora fija.</li><li>Tarde: Arco del Triunfo y paseo por los Champs-Élysées.</li><li>Sábado hay más gente: conviene comprar la entrada con tiempo.</li></ul><div class="chips"><a class="chip" href="https://ticket.toureiffel.paris/en" target="_blank" rel="noopener">Entradas Eiffel</a><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Tour%20Eiffel%2C%20Paris" target="_blank" rel="noopener">Mapa Eiffel</a><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Arc%20de%20Triomphe%2C%20Paris" target="_blank" rel="noopener">Mapa Arco</a><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tour%20Eiffel%20Paris&amp;destination=Arc%20de%20Triomphe%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Ruta Eiffel a Arco</a></div></div><div class="ph"><img src="images/eiffel.jpg" alt="Torre Eiffel" loading="lazy"><img src="images/arc.jpg" alt="Arco del Triunfo" loading="lazy"></div></div>
+<div class="day has-ph"><div class="d"><b>3</b><span>Dom 28 feb</span></div><div><h3>Montmartre y Sacré-Cœur</h3><ul><li>Subir a Montmartre y ver París desde la colina.</li><li>Domingo: la zona está animada, con calles de artistas y cafés.</li></ul><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris" target="_blank" rel="noopener">Mapa Sacré-Cœur</a></div></div><div class="ph"><img src="images/sacrecoeur.jpg" alt="Sacré-Cœur" loading="lazy"></div></div>
+<div class="day has-ph"><div class="d"><b>4</b><span>Lun 1 mar</span></div><div><h3>Louvre <span class="tag warn">Reservar</span></h3><ul><li>El lunes abre hasta las 18:00; miércoles y viernes hasta las 21:00.</li><li>Entrada para no europeos: 32 € (confirmar al comprar).</li></ul><div class="chips"><a class="chip" href="https://www.louvre.fr/en/visit/hours-admission/tickets-and-prices" target="_blank" rel="noopener">Entradas Louvre</a><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20du%20Louvre%2C%20Paris" target="_blank" rel="noopener">Mapa</a></div></div><div class="ph"><img src="images/louvre.jpg" alt="Pirámide del Louvre de noche" loading="lazy"></div></div>
+<div class="day has-ph"><div class="d"><b>5</b><span>Mar 2 mar</span></div><div><h3>Musée d'Orsay <span class="tag warn">Reservar</span></h3><ul><li>Abre los martes (cierra los lunes). El Louvre cierra los martes, por eso hoy toca Orsay.</li><li>Impresionistas y el reloj de la antigua estación.</li></ul><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris" target="_blank" rel="noopener">Mapa Orsay</a></div></div><div class="ph"><img src="images/orsay.jpg" alt="Reloj del Musée d'Orsay" loading="lazy"></div></div>
+<div class="day"><div class="d"><b>6</b><span>Mié 3 mar</span></div><div><h3>Palacio de Versalles <span class="tag warn">Reservar</span></h3><ul><li>Día completo. Abre de martes a domingo.</li><li>Se llega en RER C hasta Versailles-Château-Rive Gauche.</li></ul><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau%20de%20Versailles" target="_blank" rel="noopener">Mapa Versalles</a></div></div></div>
+<div class="day has-ph"><div class="d"><b>7</b><span>Jue 4 mar</span></div><div><h3>Catacumbas y noche de jazz <span class="tag warn">Reservar</span></h3><ul><li>Mediodía: Catacumbas (entrada con hora, se compra 7 días antes: el 25 de febrero).</li><li>Cena por Saint-Michel.</li><li>Noche: Caveau de la Huchette, llegar a las 20:45. Ver sección "De noche".</li></ul><div class="chips"><a class="chip" href="https://catacombes.paris.fr/es" target="_blank" rel="noopener">Catacumbas oficial</a><a class="chip" href="https://caveaudelahuchette.fr/" target="_blank" rel="noopener">Caveau</a><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Catacombes%20de%20Paris" target="_blank" rel="noopener">Mapa Catacumbas</a><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Caveau%20de%20la%20Huchette%20Paris" target="_blank" rel="noopener">Mapa Caveau</a><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catacombes%20de%20Paris&amp;destination=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Ruta Catacumbas a Caveau</a></div></div><div class="ph"><img src="images/catacombes.jpg" alt="Galería de las Catacumbas" loading="lazy"><img src="images/caveau.jpg" alt="Calle del Caveau de la Huchette" loading="lazy"></div></div>
+<div class="day has-ph"><div class="d"><b>8</b><span>Vie 5 mar</span></div><div><h3>Tren a Royan y Médis</h3><ul><li>Salir después del mediodía por la trasnochada.</li><li>Duración: de 3h45 a unas 5h20, con 1 o 2 transbordos (Angoulême o Saintes). Unos 6 trenes al día.</li><li>Dormir en casa de la mamá si los hospeda (no es obligatorio). Dirección: Rue des Sports, Médis. Pendiente: cómo llegan de la estación a la casa.</li></ul><div class="chips"><a class="chip" href="https://www.sncf-connect.com/en-en/train/timetables/paris/royan" target="_blank" rel="noopener">Horarios SNCF</a><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gare%20de%20Royan" target="_blank" rel="noopener">Estación de Royan</a><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Rue%20des%20Sports%2C%2017600%20M%C3%A9dis" target="_blank" rel="noopener">Rue des Sports, Médis</a></div></div><div class="ph"><img src="images/royan.jpg" alt="Playa de Royan" loading="lazy"></div></div>
+<div class="day has-ph"><div class="d"><b>9 y 10</b><span>Sáb 6 y dom 7</span></div><div><h3>Hiking y tiempo con la mamá</h3><p>Dos o tres rutas de las de abajo. En marzo hace fresco, llevar capa impermeable. Casi todo requiere carro.</p><div class="chips"><a class="chip" href="#hiking" target="_blank" rel="noopener">Ver opciones</a></div></div><div class="ph"><img src="images/suzac.jpg" alt="Pointe de Suzac" loading="lazy"></div></div>
+<div class="day"><div class="d"><b>11</b><span>Lun 8 mar</span></div><div><h3>Regreso a París</h3><p>Mañana con la mamá y tren de vuelta en la tarde. Dormir en París.</p></div></div>
+<div class="day"><div class="d"><b>12</b><span>Mar 9 mar</span></div><div><h3>Día libre</h3><ul><li>Compras, el Marais o lo que haya quedado pendiente.</li><li>Es el colchón por si el tren se atrasa.</li></ul></div></div>
+<div class="day"><div class="d"><b>13</b><span>Mié 10 mar</span></div><div><h3>Vuelo de regreso a Costa Rica</h3><p>Revisar la hora del vuelo para definir cuándo salir al aeropuerto.</p></div></div>
     </div>
 
-    <!-- ===== plan B ===== -->
     <div id="plan-b" role="tabpanel" aria-labelledby="tab-b" hidden>
       <div class="note" style="margin-top:0"><strong>Aquí la mamá viene a París</strong> y se une al grupo, así que son 4 personas y el hospedaje se cotiza para cuatro. Falta saber qué días llega y cuántas noches se queda.</div>
-
-      <div class="day"><div class="d"><b>1</b><span>Lun 1 mar</span></div><div><h3>Llegada a París</h3><p>Igual que el Plan A.</p></div></div>
-      <div class="day"><div class="d"><b>2</b><span>Mar 2 mar</span></div><div><h3>Torre Eiffel y Arco del Triunfo</h3><p>Igual que el Plan A.</p></div></div>
-      <div class="day"><div class="d"><b>3</b><span>Mié 3 mar</span></div><div><h3>Louvre</h3><p>Igual que el Plan A.</p></div></div>
-      <div class="day"><div class="d"><b>4</b><span>Jue 4 mar</span></div><div><h3>Catacumbas y noche de jazz</h3><p>Igual que el Plan A.</p></div></div>
-
-      <div class="day"><div class="d"><b>5</b><span>Vie 5 mar</span></div><div>
-        <h3>Versalles <span class="tag warn">Reservar</span></h3>
-        <p>Día completo. Cierra los lunes, hoy abre. Palacio y jardines.</p>
-        <div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Ch%C3%A2teau+de+Versailles" target="_blank" rel="noopener">Mapa</a></div>
-      </div></div>
-
-      <div class="day"><div class="d"><b>6</b><span>Sáb 6 mar</span></div><div>
-        <h3>Montmartre y Sacré-Cœur</h3>
-        <div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&query=Sacr%C3%A9-C%C5%93ur+Montmartre" target="_blank" rel="noopener">Mapa</a></div>
-      </div></div>
-
-      <div class="day"><div class="d"><b>7</b><span>Dom 7 mar</span></div><div>
-        <h3>Naturaleza cerca de París</h3>
-        <ul><li>Fontainebleau es el mejor hiking, día completo (puede haber lodo en marzo).</li><li>Alternativas cortas: Bois de Boulogne o Buttes-Chaumont.</li></ul>
-        <div class="chips">
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=For%C3%AAt+de+Fontainebleau" target="_blank" rel="noopener">Fontainebleau</a>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Bois+de+Boulogne" target="_blank" rel="noopener">Bois de Boulogne</a>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&query=Parc+des+Buttes-Chaumont" target="_blank" rel="noopener">Buttes-Chaumont</a>
-        </div>
-      </div></div>
-
-      <div class="day"><div class="d"><b>8</b><span>Lun 8 mar</span></div><div><h3>Día libre y compras</h3><p>Ojo: Orsay y Versalles cierran los lunes.</p></div></div>
-      <div class="day"><div class="d"><b>9</b><span>Mar 9 mar</span></div><div><h3>Día libre o repetir favoritos</h3><p>Orsay abre hoy.</p></div></div>
-      <div class="day"><div class="d"><b>10</b><span>Mié 10 mar</span></div><div><h3>Vuelo de regreso a Costa Rica</h3></div></div>
+<div class="day"><div class="d"><b>1</b><span>Vie 26 feb</span></div><div><h3>Llegada a París</h3><p>Igual que el Plan A.</p></div></div>
+<div class="day"><div class="d"><b>2</b><span>Sáb 27 feb</span></div><div><h3>Torre Eiffel y Arco del Triunfo</h3><p>Igual que el Plan A.</p></div></div>
+<div class="day"><div class="d"><b>3</b><span>Dom 28 feb</span></div><div><h3>Montmartre y Sacré-Cœur</h3><p>Igual que el Plan A.</p></div></div>
+<div class="day"><div class="d"><b>4</b><span>Lun 1 mar</span></div><div><h3>Louvre</h3><p>Igual que el Plan A.</p></div></div>
+<div class="day"><div class="d"><b>5</b><span>Mar 2 mar</span></div><div><h3>Musée d'Orsay</h3><p>Igual que el Plan A.</p></div></div>
+<div class="day"><div class="d"><b>6</b><span>Mié 3 mar</span></div><div><h3>Palacio de Versalles</h3><p>Igual que el Plan A.</p></div></div>
+<div class="day"><div class="d"><b>7</b><span>Jue 4 mar</span></div><div><h3>Catacumbas y noche de jazz</h3><p>Igual que el Plan A.</p></div></div>
+<div class="day"><div class="d"><b>8</b><span>Vie 5 mar</span></div><div><h3>Bosque de Fontainebleau</h3><ul><li>El mejor hiking cerca de París, día completo. Puede haber lodo en marzo.</li><li>Se llega en tren desde la Gare de Lyon, unos 40 minutos y luego un bus.</li></ul><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=For%C3%AAt%20de%20Fontainebleau" target="_blank" rel="noopener">Mapa</a></div></div></div>
+<div class="day"><div class="d"><b>9</b><span>Sáb 6 mar</span></div><div><h3>El Marais y Place des Vosges</h3><ul><li>Paseo, tiendas y comida.</li><li>Si quieren cócteles de noche: Serpent à Plume, en la Place des Vosges.</li></ul><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Place%20des%20Vosges%2C%20Paris" target="_blank" rel="noopener">Mapa Place des Vosges</a><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Serpent%20%C3%A0%20Plume%2C%2024%20Place%20des%20Vosges%2C%20Paris" target="_blank" rel="noopener">Serpent à Plume</a></div></div></div>
+<div class="day"><div class="d"><b>10</b><span>Dom 7 mar</span></div><div><h3>Sena e Île de la Cité</h3><ul><li>Paseo por el río, Notre-Dame por fuera y Sainte-Chapelle.</li><li>Cerca del hotel si están en Saint-Michel.</li></ul><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%8Ele%20de%20la%20Cit%C3%A9%2C%20Paris" target="_blank" rel="noopener">Mapa</a></div></div></div>
+<div class="day"><div class="d"><b>11</b><span>Lun 8 mar</span></div><div><h3>Día libre y compras</h3><ul><li>Ojo: Orsay y Versalles cierran los lunes; el Louvre abre.</li></ul></div></div>
+<div class="day"><div class="d"><b>12</b><span>Mar 9 mar</span></div><div><h3>Día libre o repetir favoritos</h3><ul><li>El Louvre cierra los martes; Orsay abre.</li></ul></div></div>
+<div class="day"><div class="d"><b>13</b><span>Mié 10 mar</span></div><div><h3>Vuelo de regreso a Costa Rica</h3><p>Revisar la hora del vuelo para definir cuándo salir al aeropuerto.</p></div></div>
     </div>
 
-    <div class="note"><strong>Cuál conviene:</strong> Médis queda a unos 500 km de París: de 3h45 a 5h20 en tren por cada lado, y unas 4h45 en carro. Los tres van juntos, así que el viaje a Médis lo hacen los tres. El Plan A tiene dos días de trenes y deja 3 días buenos para la mamá y el hiking junto al mar. El Plan B evita esa distancia y es más relajado: más tiempo en París, con Versalles y Fontainebleau. Si ver a la mamá es la razón principal del viaje, es el A; si prefieren no gastar dos días en trenes, el B.</div>
+    <div class="note"><strong>Cuál conviene:</strong> Médis queda a unos 500 km de París: de 3h45 a 5h20 en tren por cada lado, y unas 4h45 en carro. Los tres van juntos, así que el viaje a Médis lo hacen los tres. El Plan A tiene dos días de trenes y deja 3 días buenos para la mamá y el hiking junto al mar. El Plan B evita esa distancia y es más relajado: más tiempo en París, con Fontainebleau y el Marais. Si ver a la mamá es la razón principal del viaje, es el A; si prefieren no gastar dos días en trenes, el B.</div>
   </div>
 </section>
 
@@ -340,19 +265,8 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 
     <h3 style="font-size:22px;margin-bottom:10px">Costa atlántica: Royan y alrededores</h3>
 
-    <div class="priv" id="priv">
-      <label for="priv-in">Punto exacto de la casa (opcional)</label>
-      <div class="f">
-        <input type="text" id="priv-in" placeholder="Pega aquí las coordenadas o el link largo de Google Maps" autocomplete="off">
-        <button type="button" id="priv-save">Guardar</button>
-        <button type="button" id="priv-clear" class="g">Borrar</button>
-      </div>
-      <small>Se guarda solo en este navegador, no en el código. Hay que pegarlo una vez en cada dispositivo.</small>
-      <div class="chips" id="priv-links" hidden></div>
-    </div>
-
     <div id="map-royan" class="map" role="img" aria-label="Mapa de la zona de Royan"></div>
-    <p class="mapnote">El marcador rojo M es la zona de Médis, unos 10 km de Royan. Si pegas el punto exacto arriba, aparece una C roja.</p>
+    <p class="mapnote">El marcador rojo M es el pueblo de Médis, unos 10 km de Royan. La calle es Rue des Sports. La Forêt de la Coubre queda unos 25 km al noroeste de Royan, por eso se ve más lejos.</p>
   </div>
 </section>
 
@@ -376,36 +290,31 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <div class="scroll"><table>
       <thead><tr><th>Día</th><th>Lugar</th><th>Cómo llegar</th><th>Mapa</th></tr></thead>
       <tbody>
-<tr><td>Día 1 · Lun 1 mar</td><td><strong>Aeropuerto Charles de Gaulle (CDG)</strong><br><span style="color:var(--dim)">Roissy-en-France</span></td><td>RER B directo al centro: Saint-Michel Notre-Dame y Denfert-Rochereau</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A9roport%20Paris-Charles%20de%20Gaulle" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td></td><td><strong>Hotel en París</strong><br><span style="color:var(--dim)">Por definir (zona Saint-Michel o Denfert-Rochereau)</span></td><td>Ambas estaciones tienen RER B directo desde el aeropuerto</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Saint-Michel%20Notre-Dame%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td>Día 2 · Mar 2 mar</td><td><strong>Torre Eiffel</strong><br><span style="color:var(--dim)">Champ de Mars, 5 Av. Anatole France, 75007</span></td><td>Bir-Hakeim (M6) o Trocadéro (M6, M9)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Tour%20Eiffel%2C%205%20Avenue%20Anatole%20France%2C%2075007%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 1 · Vie 26 feb</td><td><strong>Aeropuerto Charles de Gaulle (CDG)</strong><br><span style="color:var(--dim)">Roissy-en-France</span></td><td>RER B directo al centro: Saint-Michel Notre-Dame y Denfert-Rochereau</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A9roport%20Paris-Charles%20de%20Gaulle" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td></td><td><strong>Hotel en París</strong><br><span style="color:var(--dim)">Por definir (Saint-Michel, Denfert o el Hilton elegido)</span></td><td>Saint-Michel y Denfert tienen RER B directo desde el aeropuerto</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Saint-Michel%20Notre-Dame%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 2 · Sáb 27 feb</td><td><strong>Torre Eiffel</strong><br><span style="color:var(--dim)">Champ de Mars, 5 Av. Anatole France, 75007</span></td><td>Bir-Hakeim (M6) o Trocadéro (M6, M9)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Tour%20Eiffel%2C%205%20Avenue%20Anatole%20France%2C%2075007%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
 <tr><td></td><td><strong>Arco del Triunfo</strong><br><span style="color:var(--dim)">Place Charles de Gaulle, 75008</span></td><td>Charles de Gaulle-Étoile (M1, M2, M6, RER A)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Arc%20de%20Triomphe%2C%20Place%20Charles%20de%20Gaulle%2C%2075008%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td>Día 3 · Mié 3 mar</td><td><strong>Museo del Louvre</strong><br><span style="color:var(--dim)">Rue de Rivoli, 75001</span></td><td>Palais Royal-Musée du Louvre (M1, M7)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20du%20Louvre%2C%20Rue%20de%20Rivoli%2C%2075001%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td>Día 4 · Jue 4 mar</td><td><strong>Catacumbas de París</strong><br><span style="color:var(--dim)">1 Av. du Colonel Henri Rol-Tanguy, 75014</span></td><td>Denfert-Rochereau (M4, M6, RER B)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Catacombes%20de%20Paris%2C%201%20Avenue%20du%20Colonel%20Henri%20Rol-Tanguy%2C%2075014%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 3 · Dom 28 feb</td><td><strong>Sacré-Cœur y Montmartre</strong><br><span style="color:var(--dim)">35 Rue du Chevalier de la Barre, 75018</span></td><td>Anvers (M2) o Abbesses (M12)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 4 · Lun 1 mar</td><td><strong>Museo del Louvre</strong><br><span style="color:var(--dim)">Rue de Rivoli, 75001</span></td><td>Palais Royal-Musée du Louvre (M1, M7)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20du%20Louvre%2C%20Rue%20de%20Rivoli%2C%2075001%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 5 · Mar 2 mar</td><td><strong>Musée d&#x27;Orsay</strong><br><span style="color:var(--dim)">1 Rue de la Légion d&#x27;Honneur, 75007</span></td><td>Musée d&#x27;Orsay (RER C) o Solférino (M12)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 6 · Mié 3 mar</td><td><strong>Palacio de Versalles</strong><br><span style="color:var(--dim)">Place d&#x27;Armes, 78000 Versailles</span></td><td>RER C hasta Versailles-Château-Rive Gauche</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau%20de%20Versailles" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 7 · Jue 4 mar</td><td><strong>Catacumbas de París</strong><br><span style="color:var(--dim)">1 Av. du Colonel Henri Rol-Tanguy, 75014</span></td><td>Denfert-Rochereau (M4, M6, RER B)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Catacombes%20de%20Paris%2C%201%20Avenue%20du%20Colonel%20Henri%20Rol-Tanguy%2C%2075014%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
 <tr><td></td><td><strong>Caveau de la Huchette</strong><br><span style="color:var(--dim)">5 Rue de la Huchette, 75005</span></td><td>Saint-Michel Notre-Dame (M4, RER B y C)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%2075005%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td>Día 5 · Vie 5 mar</td><td><strong>Gare Montparnasse</strong><br><span style="color:var(--dim)">17 Bd de Vaugirard, 75015</span></td><td>Montparnasse-Bienvenüe (M4, M6, M12, M13)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gare%20Montparnasse%2C%2017%20Boulevard%20de%20Vaugirard%2C%2075015%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 8 · Vie 5 mar</td><td><strong>Gare Montparnasse</strong><br><span style="color:var(--dim)">17 Bd de Vaugirard, 75015</span></td><td>Montparnasse-Bienvenüe (M4, M6, M12, M13)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gare%20Montparnasse%2C%2017%20Boulevard%20de%20Vaugirard%2C%2075015%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
 <tr><td></td><td><strong>Estación de Royan</strong><br><span style="color:var(--dim)">Royan, 17200</span></td><td>Tren con transbordo en Angoulême o Saintes</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gare%20de%20Royan" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td>Días 5 a 8</td><td><strong>Médis (casa de la mamá)</strong><br><span style="color:var(--dim)">Médis, 17600, Charente-Maritime</span></td><td>Unos 10 km de Royan. Se confirma cómo llegar.</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=M%C3%A9dis%2C%2017600" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td>Días 6 y 7</td><td><strong>Pointe de Suzac</strong><br><span style="color:var(--dim)">Saint-Georges-de-Didonne</span></td><td>En carro desde Médis</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Pointe%20de%20Suzac" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Días 8 a 11</td><td><strong>Médis, casa de la mamá</strong><br><span style="color:var(--dim)">Rue des Sports, 17600 Médis</span></td><td>Unos 10 km de Royan. Se confirma cómo llegar.</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Rue%20des%20Sports%2C%2017600%20M%C3%A9dis" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Días 9 y 10</td><td><strong>Pointe de Suzac</strong><br><span style="color:var(--dim)">Saint-Georges-de-Didonne</span></td><td>En carro desde Médis</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Pointe%20de%20Suzac" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
 <tr><td></td><td><strong>Forêt de la Coubre</strong><br><span style="color:var(--dim)">Charente-Maritime</span></td><td>En carro desde Médis</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=For%C3%AAt%20de%20la%20Coubre" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
 <tr><td></td><td><strong>Sentier Détours</strong><br><span style="color:var(--dim)">Médis</span></td><td>Cerca de la casa</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Sentier%20D%C3%A9tours%20M%C3%A9dis" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td>Día 8 · Lun 8 mar</td><td><strong>Royan a Gare Montparnasse</strong><br><span style="color:var(--dim)">Tren de regreso</span></td><td>Revisar horarios: el primero sale 7:32 y el último 19:34</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gare%20Montparnasse%2C%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td>Día 9 · Mar 9 mar</td><td><strong>Sacré-Cœur y Montmartre</strong><br><span style="color:var(--dim)">35 Rue du Chevalier de la Barre, 75018</span></td><td>Anvers (M2) o Abbesses (M12)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td></td><td><strong>Musée d&#x27;Orsay</strong><br><span style="color:var(--dim)">1 Rue de la Légion d&#x27;Honneur, 75007</span></td><td>Musée d&#x27;Orsay (RER C) o Solférino (M12)</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
-<tr><td>Día 10 · Mié 10 mar</td><td><strong>Aeropuerto CDG, regreso</strong><br><span style="color:var(--dim)">Roissy-en-France</span></td><td>RER B desde Saint-Michel o Denfert-Rochereau</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A9roport%20Paris-Charles%20de%20Gaulle" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 11 · Lun 8 mar</td><td><strong>Royan a Gare Montparnasse</strong><br><span style="color:var(--dim)">Tren de regreso</span></td><td>Revisar horarios: el primero sale 7:32 y el último 19:34</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Gare%20Montparnasse%2C%20Paris" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Día 13 · Mié 10 mar</td><td><strong>Aeropuerto CDG, regreso</strong><br><span style="color:var(--dim)">Roissy-en-France</span></td><td>RER B desde Saint-Michel o Denfert-Rochereau</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=A%C3%A9roport%20Paris-Charles%20de%20Gaulle" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
+<tr><td>Plan B · Vie 5 mar</td><td><strong>Bosque de Fontainebleau</strong><br><span style="color:var(--dim)">Fontainebleau, 77300</span></td><td>Tren desde la Gare de Lyon y bus, unos 40 minutos de tren</td><td><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=For%C3%AAt%20de%20Fontainebleau" target="_blank" rel="noopener">Abrir mapa</a></td></tr>
       </tbody>
     </table></div>
 
     <h3 style="margin:28px 0 10px;font-size:22px">Rutas listas en transporte público</h3>
-    <div class="chips">
-      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=A%C3%A9roport%20Paris-Charles%20de%20Gaulle&amp;destination=Saint-Michel%20Notre-Dame%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Aeropuerto a Saint-Michel</a>
-      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tour%20Eiffel%20Paris&amp;destination=Arc%20de%20Triomphe%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Eiffel a Arco del Triunfo</a>
-      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catacombes%20de%20Paris&amp;destination=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Catacumbas a Caveau</a>
-      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;destination=Catacombes%20de%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Caveau de vuelta a Denfert</a>
-      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Saint-Michel%20Notre-Dame%20Paris&amp;destination=Gare%20Montparnasse%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Hotel a Gare Montparnasse</a>
-      <a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gare%20Montparnasse%20Paris&amp;destination=A%C3%A9roport%20Paris-Charles%20de%20Gaulle&amp;travelmode=transit" target="_blank" rel="noopener">Montparnasse a aeropuerto</a>
-    </div>
-    <div class="note">Las rutas parten de Saint-Michel como hotel provisional. Cuando elijan hotel, cambio el punto de partida.</div>
+    <div class="chips"><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=A%C3%A9roport%20Paris-Charles%20de%20Gaulle&amp;destination=Saint-Michel%20Notre-Dame%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Aeropuerto a Saint-Michel</a><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Tour%20Eiffel%20Paris&amp;destination=Arc%20de%20Triomphe%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Eiffel a Arco del Triunfo</a><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catacombes%20de%20Paris&amp;destination=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Catacumbas a Caveau</a><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris&amp;destination=Catacombes%20de%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Caveau de vuelta a Denfert</a><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Saint-Michel%20Notre-Dame%20Paris&amp;destination=Gare%20Montparnasse%20Paris&amp;travelmode=transit" target="_blank" rel="noopener">Hotel a Gare Montparnasse</a><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gare%20Montparnasse%20Paris&amp;destination=A%C3%A9roport%20Paris-Charles%20de%20Gaulle&amp;travelmode=transit" target="_blank" rel="noopener">Montparnasse a aeropuerto</a><a class="chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=Saint-Michel%20Notre-Dame%20Paris&amp;destination=Ch%C3%A2teau%20de%20Versailles&amp;travelmode=transit" target="_blank" rel="noopener">Saint-Michel a Versalles</a></div>
+    <div class="note">Las rutas parten de Saint-Michel como hotel provisional. Cuando elijan hospedaje, cambio el punto de partida.</div>
   </div>
 </section>
 
@@ -413,55 +322,80 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 <section id="hospedaje">
   <div class="wrap">
     <h2>Hospedaje</h2>
-    <p class="sub">Para tres personas (cuatro si viene la mamá a París) en <strong>un solo cuarto con varias camas</strong> (triple). Pidan siempre "chambre triple" o "triple room", porque muchos hoteles solo ofrecen dobles. Lo ideal es una sola zona: <strong>1 al 5 de marzo</strong> (4 noches) y <strong>8 al 10</strong> (2 noches), y pedir que guarden las maletas mientras están en Médis. Los precios cambian por fecha, por eso los links ya llevan tus fechas para ver el precio real. Abajo van las opciones disponibles con su precio en colones.</p>
-
+    <p class="sub">Para tres personas (cuatro si la mamá viene a París) en <strong>un solo cuarto con varias camas</strong> (triple), y con las fechas nuevas: <strong>26 de febrero al 10 de marzo</strong>. En el Plan A son 7 noches (26 feb al 5 mar) más 2 (8 al 10 mar), y se piden las maletas guardadas mientras están en Médis. En el Plan B son 12 noches. Fabiana tiene descuento en Hilton, así que abajo se compara con Airbnb y con hoteles económicos.</p>
 
     <h3 style="font-size:22px;margin:22px 0 6px">Opciones disponibles</h3>
-    <p class="mapnote" style="margin:0 0 10px">Precios por noche del cuarto (para los albergues, por todas las personas) y el total de noches del escenario elegido. El Plan A usa 6 noches (1 al 5 y 8 al 10 de marzo) y el Plan B usa 9 (1 al 10). No incluyen el impuesto de estancia.</p>
-    <div class="priv" style="margin:0 0 12px;border-style:solid">
-      <label for="fx">Tipo de cambio: ₡ por 1 euro</label>
-      <div class="f"><input type="text" id="fx" value="477" inputmode="decimal" style="flex:0 1 120px" aria-label="Colones por euro">
-      <button type="button" id="fx-reset" class="g">Restablecer</button></div>
-      <small>Valor de mercado del 12 de diciembre de 2026: 1 € = ₡477 y 1 US$ = ₡442,80. Los últimos 90 días fue de ₡477 a ₡520 por euro. Un banco o una tarjeta suma su propio margen, normalmente unos pocos puntos más. Cambia el número y la tabla se recalcula.</small>
-    </div>
-    <div class="priv" style="margin:0 0 12px;border-style:solid">
-      <label for="esc">Escenario</label>
-      <select id="esc" style="font:inherit;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%">
-        <option value="6|3">Plan A: 3 personas, 6 noches (la mamá hospeda en Médis)</option>
-        <option value="9|4">Plan B con la mamá: 4 personas, 9 noches</option>
-        <option value="9|3">Plan B sin la mamá: 3 personas, 9 noches</option>
-      </select>
-      <small>Con 4 personas se calculan <strong>dos cuartos</strong>, como estimado. También puede haber un cuarto cuádruple o familiar, que se cotiza aparte (el Royal Saint Michel tiene uno de 4 personas, de 37 m²). Para el Plan A se asume que la mamá los hospeda las noches del 5, 6 y 7 en Médis; si no, hay que sumar hotel en Royan, que no está en esta tabla.</small>
-    </div>
-    <div class="scroll"><table id="opts">
-      <thead><tr><th>Opción</th><th>Cuarto y fuente</th><th>Precio en euros</th><th>Por noche en colones</th><th id="th-n">6 noches en colones</th></tr></thead>
-      <tbody><tr><td><strong>Solar Hotel</strong><br><span style="color:var(--dim)">Denfert-Rochereau (14e)</span></td><td>Habitación con desayuno bio incluido; falta confirmar si hay triple<div style="margin-top:6px">Rango publicado en su sitio oficial<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Confirmar triple</span></div></td><td class="num"><span class="eur" data-a="99" data-b="199" data-k="room">99 a 199 €</span></td><td class="num"><span class="crc" data-a="99" data-b="199" data-k="room" data-n="1">₡47.000 a ₡95.000</span></td><td class="num"><span class="crc" data-a="99" data-b="199" data-k="room" data-n="6">₡283.000 a ₡570.000</span></td></tr><tr><td><strong>Cluny Square</strong><br><span style="color:var(--dim)">Barrio Latino</span></td><td>Cuarto base; el triple no tiene precio publicado<div style="margin-top:6px">Precio inicial en portales de reserva ("desde")<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Triple por confirmar</span></div></td><td class="num"><span class="eur" data-a="155" data-b="155" data-k="room">desde 155 €</span></td><td class="num"><span class="crc" data-a="155" data-b="155" data-k="room" data-n="1">desde ₡74.000</span></td><td class="num"><span class="crc" data-a="155" data-b="155" data-k="room" data-n="6">desde ₡444.000</span></td></tr><tr><td><strong>Royal Saint Michel</strong><br><span style="color:var(--dim)">Barrio Latino, frente a la fuente Saint-Michel</span></td><td>Existe Triple Superior (21 m², 2 camas y un sofá cama); el precio sube sobre el base<div style="margin-top:6px">Precio inicial en portales de reserva ("desde")<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Triple confirmado en su sitio</span></div></td><td class="num"><span class="eur" data-a="160" data-b="160" data-k="room">desde 160 €</span></td><td class="num"><span class="crc" data-a="160" data-b="160" data-k="room" data-n="1">desde ₡76.000</span></td><td class="num"><span class="crc" data-a="160" data-b="160" data-k="room" data-n="6">desde ₡458.000</span></td></tr><tr><td><strong>Albergue, cama en dormitorio</strong><br><span style="color:var(--dim)">Varias zonas</span></td><td>Una cama por persona, dormitorio compartido; el cuarto privado cuesta más<div style="margin-top:6px">Rango de Hostelworld y guías (por persona)<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Solo referencia</span></div></td><td class="num"><span class="eur" data-a="30" data-b="50" data-k="pp">30 a 50 € (x3)</span></td><td class="num"><span class="crc" data-a="30" data-b="50" data-k="pp" data-n="1">₡43.000 a ₡72.000</span></td><td class="num"><span class="crc" data-a="30" data-b="50" data-k="pp" data-n="6">₡258.000 a ₡429.000</span></td></tr><tr><td><strong>Referencia del mercado</strong><br><span style="color:var(--dim)">Todo París, hoteles</span></td><td>Muestra de enero de 2027: lo más barato en 3 estrellas y la mediana<div style="margin-top:6px">Muestra de un buscador de precios<br><span style="color:var(--dim);font-size:13px"><span class="tag warn" style="margin-left:0;margin-top:4px">Solo referencia</span></div></td><td class="num">US$51 a US$148</td><td class="num"><span class="crc" data-usd="1" data-k="room" data-a="51" data-b="148" data-n="1">₡23.000 a ₡66.000</span></td><td class="num"><span class="crc" data-usd="1" data-k="room" data-a="51" data-b="148" data-n="6">₡135.000 a ₡393.000</span></td></tr></tbody>
-    </table></div>
-    <div class="note" style="margin-top:12px"><strong>Cómo leerla:</strong> estos son precios publicados hoy, no cotizaciones para marzo de 2027. Marzo suele caer entre enero (lo más barato del año) y junio (el doble). Un cuarto triple casi siempre cuesta más que el precio inicial de "desde". Lo único confirmado como precio de cuarto es el rango del Solar Hotel, según su propio sitio. Quartier Latin, Clairefontaine y Grand Cœur Latin no tienen precio verificado, y Airbnb depende de cada anuncio: ahí hay que usar el link con tus fechas.</div>
+    <p class="mapnote" style="margin:0 0 10px">Precio por noche y total de noches del escenario elegido. Los números son de hoy, no cotizaciones para marzo de 2027. No incluyen el impuesto de estancia.</p>
 
-    <h3 style="font-size:22px;margin:24px 0 12px">Hoteles en el Barrio Latino (zona Saint-Michel)</h3>
+    <div class="priv" style="margin:0 0 12px;border-style:solid">
+      <div class="f" style="gap:16px;align-items:flex-end">
+        <div><label for="esc">Escenario</label>
+        <select id="esc" style="font:inherit;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%">
+          <option value="9|3">Plan A: 3 personas, 9 noches (la mamá hospeda en Médis)</option>
+          <option value="12|4">Plan B con la mamá: 4 personas, 12 noches</option>
+          <option value="12|3">Plan B sin la mamá: 3 personas, 12 noches</option>
+        </select></div>
+        <div><label for="disc">Descuento Hilton de Fabiana (%)</label><input type="text" id="disc" value="35" inputmode="decimal" style="flex:0 1 90px" aria-label="Descuento Hilton"></div>
+        <div><label for="fee">Tarifas de Airbnb (%)</label><input type="text" id="fee" value="15" inputmode="decimal" style="flex:0 1 90px" aria-label="Tarifas de Airbnb"></div>
+        <div><label for="fx">₡ por 1 euro</label><input type="text" id="fx" value="477" inputmode="decimal" style="flex:0 1 90px" aria-label="Colones por euro"></div>
+        <button type="button" id="fx-reset" class="g">Restablecer</button>
+      </div>
+      <small>Con 4 personas se calculan <strong>dos cuartos</strong>, como estimado; también puede existir un cuarto cuádruple o familiar, que se cotiza aparte. Tipo de cambio de mercado al 12 de diciembre de 2026: 1 € = ₡477 y 1 US$ = ₡442,80 (en los últimos 90 días fue de ₡477 a ₡520). Un banco o tarjeta suma su margen. El 35 % de descuento y las tarifas de Airbnb del 15 % son <strong>supuestos</strong>: cámbialos por el descuento real de Fabiana y por el total que veas en Airbnb. Para el Plan A se asume que la mamá los hospeda del 5 al 8; si no, hay que sumar hotel en Royan, que no está aquí.</small>
+    </div>
+
+    <div class="note" id="best" style="margin:0 0 12px" aria-live="polite"></div>
+
+    <div class="scroll"><table id="opts">
+      <thead><tr><th>Opción</th><th>Cuarto y fuente</th><th>Precio en euros</th><th>Por noche en colones</th><th id="th-n">9 noches en colones</th></tr></thead>
+      <tbody>
+<tr class="grp"><td colspan="5">Hilton, con el descuento de Fabiana</td></tr>
+<tr data-g="hilton" data-name="Hampton by Hilton Paris Saint-Ouen" data-a="100" data-b="100" data-k="room"><td><strong>Hampton by Hilton Paris Saint-Ouen</strong><br><span style="color:var(--dim)">A las afueras, unas 3,5 millas del centro</span></td><td>Desayuno gratis incluido. Falta confirmar cuarto para 3.<div style="margin-top:6px;color:var(--dim);font-size:13px">Precio &quot;desde&quot; de la página de Hilton, próximos 30 días</div></td><td class="num"><span class="eur">100 € (con descuento: 65 €)</span></td><td class="num"><span class="c1">desde ₡31.000</span></td><td class="num"><span class="cn">desde ₡279.000</span></td></tr>
+<tr data-g="hilton" data-name="Hotel Camille Paris Gare de Lyon (Tapestry)" data-a="136" data-b="136" data-k="room"><td><strong>Hotel Camille Paris Gare de Lyon (Tapestry)</strong><br><span style="color:var(--dim)">Zona Gare de Lyon, a 1,3 millas del centro</span></td><td>Metro 1 y 14, RER A y D. Falta confirmar cuarto para 3.<div style="margin-top:6px;color:var(--dim);font-size:13px">Precio &quot;desde&quot; de la página de Hilton, próximos 30 días</div></td><td class="num"><span class="eur">136 € (con descuento: 88 €)</span></td><td class="num"><span class="c1">desde ₡42.000</span></td><td class="num"><span class="cn">desde ₡380.000</span></td></tr>
+<tr data-g="hilton" data-name="Maison Astor Paris (Curio Collection)" data-a="232" data-b="232" data-k="room"><td><strong>Maison Astor Paris (Curio Collection)</strong><br><span style="color:var(--dim)">Cerca de la Ópera, a 1,7 millas del centro</span></td><td>Falta confirmar cuarto para 3.<div style="margin-top:6px;color:var(--dim);font-size:13px">Precio &quot;desde&quot; de la página de Hilton, próximos 30 días</div></td><td class="num"><span class="eur">232 € (con descuento: 151 €)</span></td><td class="num"><span class="c1">desde ₡72.000</span></td><td class="num"><span class="cn">desde ₡647.000</span></td></tr>
+<tr data-g="hilton" data-name="Hilton Paris Opera" data-a="276" data-b="276" data-k="room"><td><strong>Hilton Paris Opera</strong><br><span style="color:var(--dim)">Cerca de Saint-Lazare, a 1,6 millas del centro</span></td><td>Falta confirmar cuarto para 3.<div style="margin-top:6px;color:var(--dim);font-size:13px">Precio &quot;desde&quot; de la página de Hilton, próximos 30 días</div></td><td class="num"><span class="eur">276 € (con descuento: 179 €)</span></td><td class="num"><span class="c1">desde ₡86.000</span></td><td class="num"><span class="cn">desde ₡770.000</span></td></tr>
+<tr class="grp"><td colspan="5">Airbnb</td></tr>
+<tr data-g="airbnb" data-name="Airbnb, promedio de París" data-a="120" data-b="120" data-k="apt"><td><strong>Airbnb, promedio de París</strong><br><span style="color:var(--dim)">Todo París, apartamento completo</span></td><td>Promedio del mercado, no un anuncio concreto.<div style="margin-top:6px;color:var(--dim);font-size:13px">Promedio de 2026 según bnbcalc.com, sin tarifas</div></td><td class="num"><span class="eur">120 € (promedio)</span></td><td class="num"><span class="c1">desde ₡66.000</span></td><td class="num"><span class="cn">desde ₡592.000</span></td></tr>
+<tr data-g="airbnb" data-name="Airbnb, promedio del sur de París" data-a="143" data-b="143" data-k="apt"><td><strong>Airbnb, promedio del sur de París</strong><br><span style="color:var(--dim)">Zona sur, apartamento completo</span></td><td>Promedio del mercado, no un anuncio concreto.<div style="margin-top:6px;color:var(--dim);font-size:13px">Promedio de 2026 según bnbcalc.com, sin tarifas</div></td><td class="num"><span class="eur">143 € (promedio)</span></td><td class="num"><span class="c1">desde ₡78.000</span></td><td class="num"><span class="cn">desde ₡706.000</span></td></tr>
+<tr class="grp"><td colspan="5">Hoteles económicos</td></tr>
+<tr data-g="econ" data-name="Solar Hotel" data-a="99" data-b="199" data-k="room"><td><strong>Solar Hotel</strong><br><span style="color:var(--dim)">Denfert-Rochereau (14e)</span></td><td>Desayuno bio incluido. Falta confirmar si hay triple.<div style="margin-top:6px;color:var(--dim);font-size:13px">Su sitio o portales de reserva</div></td><td class="num"><span class="eur">99 a 199 €</span></td><td class="num"><span class="c1">₡47.000 a ₡95.000</span></td><td class="num"><span class="cn">₡425.000 a ₡854.000</span></td></tr>
+<tr data-g="econ" data-name="Cluny Square" data-a="155" data-b="155" data-k="room"><td><strong>Cluny Square</strong><br><span style="color:var(--dim)">Barrio Latino</span></td><td>Cuarto base; el triple no tiene precio publicado.<div style="margin-top:6px;color:var(--dim);font-size:13px">Su sitio o portales de reserva</div></td><td class="num"><span class="eur">desde 155 €</span></td><td class="num"><span class="c1">desde ₡74.000</span></td><td class="num"><span class="cn">desde ₡665.000</span></td></tr>
+<tr data-g="econ" data-name="Royal Saint Michel" data-a="160" data-b="160" data-k="room"><td><strong>Royal Saint Michel</strong><br><span style="color:var(--dim)">Barrio Latino, frente a la fuente Saint-Michel</span></td><td>Tiene Triple Superior; el precio sube sobre el base.<div style="margin-top:6px;color:var(--dim);font-size:13px">Su sitio o portales de reserva</div></td><td class="num"><span class="eur">desde 160 €</span></td><td class="num"><span class="c1">desde ₡76.000</span></td><td class="num"><span class="cn">desde ₡687.000</span></td></tr>
+<tr class="grp"><td colspan="5">Lo más barato</td></tr>
+<tr data-g="pp" data-name="Albergue, cama en dormitorio" data-a="30" data-b="50" data-k="pp"><td><strong>Albergue, cama en dormitorio</strong><br><span style="color:var(--dim)">Varias zonas</span></td><td>Una cama por persona, dormitorio compartido.<div style="margin-top:6px;color:var(--dim);font-size:13px">Rango de Hostelworld y guías (por persona)</div></td><td class="num"><span class="eur">30 a 50 € (x3)</span></td><td class="num"><span class="c1">₡43.000 a ₡72.000</span></td><td class="num"><span class="cn">₡386.000 a ₡644.000</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note" style="margin-top:12px"><strong>Cómo leerla:</strong> no son equivalentes. El Hampton queda lejos del centro y el Airbnb es el promedio de apartamentos de cualquier tamaño, no uno para 3 o 4 con seguridad. En Airbnb el precio final suele subir por la tarifa de servicio y la de limpieza, que pesa menos en estancias largas como esta. Quartier Latin, Clairefontaine y Grand Cœur Latin no tienen precio verificado y no están en la tabla.</div>
+
+    <h3 style="font-size:22px;margin:28px 0 12px">Hoteles Hilton</h3>
+    <div class="cols">
+      <div class="card"><h3>Hampton by Hilton Paris Saint-Ouen</h3><p>Desde 100 €, con desayuno gratis. Es el más barato de la familia Hilton en la ciudad, pero queda en Saint-Ouen, fuera del centro.</p><div class="chips"><a class="chip" href="https://www.hilton.com/en/hotels/cdgedhx-hampton-paris-saint-ouen/" target="_blank" rel="noopener">Sitio Hilton</a></div></div>
+      <div class="card"><h3>Hotel Camille Paris Gare de Lyon</h3><p>Hotel de la colección Tapestry, desde 136 €. Zona bien conectada con el metro 1 y 14 y los RER A y D.</p><div class="chips"><a class="chip" href="https://www.hilton.com/en/locations/france/paris/" target="_blank" rel="noopener">Hoteles Hilton en París</a></div></div>
+      <div class="card"><h3>Maison Astor Paris</h3><p>Colección Curio, desde 232 €. Cerca de la Ópera.</p><div class="chips"><a class="chip" href="https://www.hilton.com/en/hotels/parahqq-maison-astor-paris-curio-collection-by-hilton/" target="_blank" rel="noopener">Sitio Hilton</a></div></div>
+      <div class="card"><h3>Hilton Paris Opera</h3><p>Desde 276 €. Edificio de 1889 junto a la estación Saint-Lazare, a 15 minutos de la Torre Eiffel.</p><div class="chips"><a class="chip" href="https://www.hilton.com/en/hotels/parophi-hilton-paris-opera/" target="_blank" rel="noopener">Sitio Hilton</a></div></div>
+    </div>
+    <div class="note" style="margin-top:12px"><strong>Sobre el descuento de Fabiana:</strong> según las guías, los programas de Hilton para amigos y familiares dan entre 35 % y 50 % sobre la tarifa flexible, y el descuento de Honors arranca desde 2 %. El precio "desde" de Hilton ya puede incluir la promoción Honors, y el descuento de ella normalmente se calcula sobre la tarifa flexible, así que los dos podrían no sumarse. Hay que ver el precio real con su tarifa en hilton.com/go y confirmar que el cuarto sirva para 3 personas. Hilton también anuncia que Maison Bram Paris Gare de l'Est acepta reservas desde el 26 de febrero de 2027, justo cuando llegan, pero figura como "próximamente".</div>
+    <div class="chips" style="margin-top:12px"><a class="chip" href="https://www.hilton.com/go" target="_blank" rel="noopener">Tarifa de amigos y familiares (Go Hilton)</a></div>
+
+    <h3 style="font-size:22px;margin:28px 0 12px">Hoteles en el Barrio Latino (zona Saint-Michel)</h3>
     <div class="cols">
       <div class="card"><h3>Royal Saint Michel</h3><p>Hotel de 4 estrellas con 39 habitaciones. Tiene <strong>Triple Superior</strong>: 3 personas, 21 m², 2 camas sencillas y un sofá cama, con aire acondicionado y recepción 24 horas. Ubicación 9.8 en Booking. Es el más caro de la lista, probablemente.</p><div class="chips"><a class="chip" href="https://www.hotelroyalsaintmichel.com/en/rooms" target="_blank" rel="noopener">Sitio oficial</a><a class="chip" href="https://www.booking.com/hotel/fr/royal-saint-michel.en-gb.html" target="_blank" rel="noopener">Booking</a></div></div>
       <div class="card"><h3>Hotel Cluny Square</h3><p>Ubicación calificada 9.6 en Booking, cerca del Caveau y de Notre-Dame.</p><div class="chips"><a class="chip" href="https://www.booking.com/hotel/fr/clunysquareparis.en-gb.html" target="_blank" rel="noopener">Ver en Booking</a></div></div>
       <div class="card"><h3>Saint Michel Quartier Latin</h3><p>Con aire acondicionado, ubicación 9.7 en Booking.</p><div class="chips"><a class="chip" href="https://www.booking.com/hotel/fr/saint-michel-quartier-latin-paris12.html" target="_blank" rel="noopener">Ver en Booking</a></div></div>
-      <div class="card"><h3>Hotel Grand Cœur Latin</h3><p>75 habitaciones con aire acondicionado, caja fuerte y café o té en el cuarto.</p><div class="chips"><a class="chip" href="https://www.booking.com/district/fr/paris/latin-quarter.en-gb.html" target="_blank" rel="noopener">Ver zona en Booking</a></div></div>
     </div>
-    <div class="chips" style="margin-top:12px"><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=3&no_rooms=1&group_children=0&checkin=2027-03-01&checkout=2027-03-05&ss=Saint-Michel%2C+Paris" target="_blank" rel="noopener">Buscar en Saint-Michel con mis fechas</a><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=4&amp;no_rooms=2&amp;group_children=0&amp;checkin=2027-03-01&amp;checkout=2027-03-10&amp;ss=Saint-Michel%2C+Paris" target="_blank" rel="noopener">Con la mamá: 4 personas, 1 al 10</a></div>
+    <div class="chips" style="margin-top:12px"><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=3&no_rooms=1&group_children=0&checkin=2027-02-26&checkout=2027-03-05&ss=Saint-Michel%2C+Paris" target="_blank" rel="noopener">Buscar en Saint-Michel con mis fechas</a><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=4&no_rooms=2&group_children=0&checkin=2027-02-26&checkout=2027-03-10&ss=Saint-Michel%2C+Paris" target="_blank" rel="noopener">Con la mamá: 4 personas, 26 feb al 10 mar</a></div>
 
     <h3 style="font-size:22px;margin:28px 0 12px">Hoteles cerca de Denfert-Rochereau (14e)</h3>
-    <p class="mapnote" style="margin-top:-6px">Ventaja: las Catacumbas están a pie y el RER B va directo al aeropuerto. Suelen costar menos que el Barrio Latino. El Hôtel du Midi (también en Denfert) está cerrado por obras hasta septiembre de 2027, así que no sirve para marzo.</p>
+    <p class="mapnote" style="margin-top:-6px">Ventaja: las Catacumbas están a pie y el RER B va directo al aeropuerto. Suelen costar menos que el Barrio Latino. El Hôtel du Midi (también en Denfert) está cerrado por obras hasta septiembre de 2027, así que no sirve.</p>
     <div class="cols">
-      
-      <div class="card"><h3>Solar Hotel (mi favorito por precio)</h3><p>Hotel ecológico y económico en la rue Boulard, junto a Denfert-Rochereau, con 34 habitaciones y recepción 24 horas. Según su sitio: <strong>de 99 a 199 € por habitación con desayuno bio incluido</strong>, y su buscador acepta hasta 3 adultos. Tiene RER directo al aeropuerto de CDG. Falta confirmar con ellos si tienen cuarto triple en marzo. Teléfono: +33 1 43 21 08 20. Ubicación 9.3 en Booking.</p><div class="chips"><a class="chip" href="https://www.solarhotel.fr/en/" target="_blank" rel="noopener">Sitio oficial</a><a class="chip" href="https://www.booking.com/hotel/fr/solar.it.html" target="_blank" rel="noopener">Booking</a></div></div>
+      <div class="card"><h3>Solar Hotel (mi favorito por precio entre los no Hilton)</h3><p>Hotel ecológico y económico en la rue Boulard, junto a Denfert-Rochereau, con 34 habitaciones y recepción 24 horas. Según su sitio: <strong>de 99 a 199 € por habitación con desayuno bio incluido</strong>, y su buscador acepta hasta 3 adultos. Falta confirmar si tienen cuarto triple. Teléfono: +33 1 43 21 08 20. Ubicación 9.3 en Booking.</p><div class="chips"><a class="chip" href="https://www.solarhotel.fr/en/" target="_blank" rel="noopener">Sitio oficial</a><a class="chip" href="https://www.booking.com/hotel/fr/solar.it.html" target="_blank" rel="noopener">Booking</a></div></div>
       <div class="card"><h3>Hôtel Clairefontaine</h3><p>Ubicación 9.1 con más de 1.300 reseñas en Booking.</p><div class="chips"><a class="chip" href="https://www.booking.com/hotel/fr/ha-tel-clairefontaine.nl.html" target="_blank" rel="noopener">Ver en Booking</a></div></div>
-      <div class="card"><h3>Todos los hoteles junto a Denfert</h3><p>Lista de Booking con los más cercanos a la estación.</p><div class="chips"><a class="chip" href="https://www.booking.com/landmark/fr/denfert-rochereau1.it.html" target="_blank" rel="noopener">Ver lista</a></div></div>
     </div>
-    <div class="chips" style="margin-top:12px"><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=3&no_rooms=1&group_children=0&checkin=2027-03-01&checkout=2027-03-05&ss=Denfert-Rochereau%2C+Paris" target="_blank" rel="noopener">Buscar en Denfert-Rochereau con mis fechas</a><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=4&amp;no_rooms=2&amp;group_children=0&amp;checkin=2027-03-01&amp;checkout=2027-03-10&amp;ss=Denfert-Rochereau%2C+Paris" target="_blank" rel="noopener">Con la mamá: 4 personas, 1 al 10</a></div>
+    <div class="chips" style="margin-top:12px"><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=3&no_rooms=1&group_children=0&checkin=2027-02-26&checkout=2027-03-05&ss=Denfert-Rochereau%2C+Paris" target="_blank" rel="noopener">Buscar en Denfert-Rochereau con mis fechas</a><a class="chip" href="https://www.booking.com/searchresults.html?group_adults=4&no_rooms=2&group_children=0&checkin=2027-02-26&checkout=2027-03-10&ss=Denfert-Rochereau%2C+Paris" target="_blank" rel="noopener">Con la mamá: 4 personas, 26 feb al 10 mar</a></div>
 
-    <h3 style="font-size:22px;margin:28px 0 12px">Lo más barato</h3>
+    <h3 style="font-size:22px;margin:28px 0 12px">Airbnb y albergues</h3>
     <div class="cols">
-      <div class="card"><h3>Albergues con cuarto privado</h3><p>Camas en dormitorio desde unos 30 a 50 € por persona; los cuartos privados para tres varían mucho. Generator queda cerca de Gare du Nord, a 15 o 20 minutos a pie de esa estación. The People Marais tiene dormitorios desde unos 49 €.</p><div class="chips"><a class="chip" href="https://www.hostelworld.com/hostels/europe/france/paris/d/latin-quarter/" target="_blank" rel="noopener">Albergues en Barrio Latino</a><a class="chip" href="https://staygenerator.com/hostels/paris?lang=es-ES" target="_blank" rel="noopener">Generator</a></div></div>
-      <div class="card"><h3>Airbnb</h3><p>Conviene un lugar con dos camas o más, porque hay que cuidar la tarifa de limpieza, que pesa más en estancias de pocas noches. Los barrios 13e, 14e y 15e suelen ser más baratos que el centro y tienen metro cercano. En París, el anfitrión debe mostrar su número de registro.</p><div class="chips"><a class="chip" href="https://www.airbnb.com/s/Saint-Michel--Paris--France/homes?checkin=2027-03-01&checkout=2027-03-05&adults=3" target="_blank" rel="noopener">Airbnb Saint-Michel</a><a class="chip" href="https://www.airbnb.com/s/Denfert-Rochereau--Paris--France/homes?checkin=2027-03-01&checkout=2027-03-05&adults=3" target="_blank" rel="noopener">Airbnb Denfert-Rochereau</a></div></div>
+      <div class="card"><h3>Airbnb</h3><p>Conviene un lugar con dos camas o más, y para 4 personas buscar 2 dormitorios, porque el precio promedio de la tabla es el de cualquier tamaño. Los barrios 13e, 14e y 15e suelen ser más baratos que el centro y tienen metro cercano. En París, el anfitrión debe mostrar su número de registro. En estancias largas, algunos anuncios dan descuento semanal.</p><div class="chips"><a class="chip" href="https://www.airbnb.com/s/Saint-Michel--Paris--France/homes?checkin=2027-02-26&checkout=2027-03-05&adults=3" target="_blank" rel="noopener">Airbnb Saint-Michel</a><a class="chip" href="https://www.airbnb.com/s/Denfert-Rochereau--Paris--France/homes?checkin=2027-02-26&checkout=2027-03-05&adults=3" target="_blank" rel="noopener">Airbnb Denfert-Rochereau</a><a class="chip" href="https://www.airbnb.com/s/Saint-Michel--Paris--France/homes?checkin=2027-02-26&checkout=2027-03-10&adults=4" target="_blank" rel="noopener">Con la mamá: 4 personas</a></div></div>
+      <div class="card"><h3>Albergues con cuarto privado</h3><p>Camas en dormitorio desde unos 30 a 50 € por persona; los cuartos privados para tres varían mucho.</p><div class="chips"><a class="chip" href="https://www.hostelworld.com/hostels/europe/france/paris/d/latin-quarter/" target="_blank" rel="noopener">Albergues en Barrio Latino</a></div></div>
     </div>
 
     <div class="note"><strong>A tener en cuenta:</strong> en los hoteles se cobra además un impuesto de estancia por persona y noche, que se paga al llegar. Revisar si el precio es por cuarto o por persona, si incluye desayuno y si la política de cancelación es gratuita. Con vuelos aún sin definir, conviene cancelación gratuita.</div>
@@ -475,20 +409,23 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <div class="prog" id="prog"></div>
 
     <div class="todo" id="todo">
-      <div class="row"><input type="checkbox" id="t1" data-k="vuelos"><label for="t1"><strong>Vuelos San José a París</strong><small>Fechas de ida y vuelta. Si salen el 1, llegan el 2.</small></label><span class="when">Ya</span></div>
+      <div class="row"><input type="checkbox" id="t1" data-k="vuelos"><label for="t1"><strong>Vuelos San José a París</strong><small>Salida el jueves 25 o el viernes 26 de febrero y regreso el miércoles 10 de marzo. Si salen el 26, llegan el 27.</small></label><span class="when">Ya</span></div>
       <div class="row"><input type="checkbox" id="t2" data-k="pasaportes"><label for="t2"><strong>Pasaportes de las tres personas</strong><small>Vigencia de al menos 3 meses después de la salida. Revisar también si Naza y Fabiana necesitan algo especial según su nacionalidad.</small></label><span class="when">Ya</span></div>
-      <div class="row"><input type="checkbox" id="t3" data-k="hotel"><label for="t3"><strong>Hotel en París</strong><small>Recomendado cerca de Saint-Michel o Denfert-Rochereau. <a href="#hospedaje">Ver opciones</a></small></label><span class="when">Pronto</span></div>
-      <div class="row"><input type="checkbox" id="t4" data-k="eiffel"><label for="t4"><strong>Entradas Torre Eiffel, martes 2</strong><small>Venta online con hora fija. El sitio indica entre 60 y 90 días de anticipación y la cima se agota rápido. <a href="https://ticket.toureiffel.paris/en" target="_blank" rel="noopener">Comprar</a></small></label><span class="when">Ya, y revisar</span></div>
-      <div class="row"><input type="checkbox" id="t5" data-k="louvre"><label for="t5"><strong>Entradas Louvre, miércoles 3</strong><small>Hora fija. 32 € para no europeos. <a href="https://www.louvre.fr/en/visit/hours-admission/tickets-and-prices" target="_blank" rel="noopener">Comprar</a></small></label><span class="when">Enero</span></div>
-      <div class="row"><input type="checkbox" id="t6" data-k="tren"><label for="t6"><strong>Trenes París a Royan y regreso</strong><small>Ida viernes 5 en la tarde, vuelta lunes 8. <a href="https://www.sncf-connect.com/en-en/train/timetables/paris/royan" target="_blank" rel="noopener">Ver horarios</a></small></label><span class="when">Cuando abra la venta</span></div>
-      <div class="row"><input type="checkbox" id="t7" data-k="carro"><label for="t7"><strong>Carro o transporte en la zona de Médis</strong><small>El hiking y Pointe de Suzac o La Coubre casi exigen carro. Preguntar si la mamá tiene o si hay que alquilar.</small></label><span class="when">Febrero</span></div>
-      <div class="row"><input type="checkbox" id="t8" data-k="etias"><label for="t8"><strong>Confirmar si hace falta ETIAS</strong><small>Hoy el sistema no está en operación y la UE retiró su fecha. Revisar de nuevo en febrero. <a href="https://travel-europe.europa.eu/etias/faq" target="_blank" rel="noopener">Sitio oficial</a></small></label><span class="when">Febrero</span></div>
-      <div class="row"><input type="checkbox" id="t9" data-k="catacumbas"><label for="t9"><strong>Entradas Catacumbas, jueves 4</strong><small>Solo venden los próximos 7 días, por fraude. Hay que comprar el 25 de febrero. No reembolsables. <a href="https://catacombes.paris.fr/es" target="_blank" rel="noopener">Sitio oficial</a></small></label><span class="when">25 de febrero</span></div>
-      <div class="row"><input type="checkbox" id="t10" data-k="seguro"><label for="t10"><strong>Seguro de viaje</strong><small>Cobertura médica en Europa.</small></label><span class="when">Antes de salir</span></div>
-      <div class="row"><input type="checkbox" id="t11" data-k="caveau"><label for="t11"><strong>Caveau de la Huchette: no se reserva</strong><small>Solo llegar a las 20:45 del jueves 4 y hacer fila.</small></label><span class="when">4 de marzo</span></div>
-      <div class="row"><input type="checkbox" id="t12" data-k="offline"><label for="t12"><strong>Mapas sin internet</strong><small>Descargar París y la zona de Royan en Google Maps. Tener eSIM o roaming y cargador portátil.</small></label><span class="when">Antes de salir</span></div>
-      <div class="row"><input type="checkbox" id="t13" data-k="copias"><label for="t13"><strong>Copias digitales de documentos</strong><small>Pasaportes y seguro en la nube y enviados a alguien en Costa Rica. Anotar el teléfono de la embajada de Costa Rica en Francia.</small></label><span class="when">Antes de salir</span></div>
-      <div class="row"><input type="checkbox" id="t14" data-k="ubicacion"><label for="t14"><strong>Compartir ubicación en tiempo real</strong><small>Entre los tres, y definir un punto de encuentro por día.</small></label><span class="when">En el viaje</span></div>
+      <div class="row"><input type="checkbox" id="t3" data-k="hotel"><label for="t3"><strong>Hospedaje en París</strong><small>Comparar el Hilton con descuento de Fabiana contra Airbnb y hoteles económicos, y confirmar cuarto para 3. <a href="#hospedaje">Ver opciones</a></small></label><span class="when">Pronto</span></div>
+      <div class="row"><input type="checkbox" id="t4" data-k="hilton"><label for="t4"><strong>Pedirle a Fabiana su tarifa Hilton</strong><small>Qué descuento tiene, en qué hoteles aplica y si sirve para un cuarto de 3 personas. <a href="https://www.hilton.com/go" target="_blank" rel="noopener">hilton.com/go</a></small></label><span class="when">Esta semana</span></div>
+      <div class="row"><input type="checkbox" id="t5" data-k="eiffel"><label for="t5"><strong>Entradas Torre Eiffel, sábado 27 feb</strong><small>Venta online con hora fija. El sitio indica entre 60 y 90 días de anticipación y la cima se agota rápido. <a href="https://ticket.toureiffel.paris/en" target="_blank" rel="noopener">Comprar</a></small></label><span class="when">Ya, y revisar</span></div>
+      <div class="row"><input type="checkbox" id="t6" data-k="louvre"><label for="t6"><strong>Entradas Louvre, lunes 1 mar</strong><small>Hora fija. 32 € para no europeos. <a href="https://www.louvre.fr/en/visit/hours-admission/tickets-and-prices" target="_blank" rel="noopener">Comprar</a></small></label><span class="when">Enero</span></div>
+      <div class="row"><input type="checkbox" id="t7" data-k="orsay"><label for="t7"><strong>Entradas Musée d'Orsay, martes 2 mar</strong><small>Reservar con hora. <a href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e+d%27Orsay" target="_blank" rel="noopener">Mapa</a></small></label><span class="when">Enero</span></div>
+      <div class="row"><input type="checkbox" id="t8" data-k="versalles"><label for="t8"><strong>Entradas Versalles, miércoles 3 mar</strong><small>Palacio y jardines, día completo. Reservar con hora.</small></label><span class="when">Enero</span></div>
+      <div class="row"><input type="checkbox" id="t9" data-k="catacumbas"><label for="t9"><strong>Entradas Catacumbas, jueves 4 mar</strong><small>Solo venden los próximos 7 días, por fraude. Hay que comprar el <strong>25 de febrero</strong>, justo antes de salir. No reembolsables. <a href="https://catacombes.paris.fr/es" target="_blank" rel="noopener">Sitio oficial</a></small></label><span class="when">25 de febrero</span></div>
+      <div class="row"><input type="checkbox" id="t10" data-k="caveau"><label for="t10"><strong>Caveau de la Huchette: no se reserva</strong><small>Solo llegar a las 20:45 del jueves 4 y hacer fila.</small></label><span class="when">4 de marzo</span></div>
+      <div class="row"><input type="checkbox" id="t11" data-k="tren"><label for="t11"><strong>Trenes París a Royan y regreso (solo Plan A)</strong><small>Ida viernes 5 en la tarde, vuelta lunes 8. <a href="https://www.sncf-connect.com/en-en/train/timetables/paris/royan" target="_blank" rel="noopener">Ver horarios</a></small></label><span class="when">Cuando abra la venta</span></div>
+      <div class="row"><input type="checkbox" id="t12" data-k="carro"><label for="t12"><strong>Carro o transporte en la zona de Médis</strong><small>El hiking y Pointe de Suzac o La Coubre casi exigen carro. Preguntar si la mamá tiene o si hay que alquilar.</small></label><span class="when">Febrero</span></div>
+      <div class="row"><input type="checkbox" id="t13" data-k="etias"><label for="t13"><strong>Confirmar si hace falta ETIAS</strong><small>Hoy el sistema no está en operación y la UE retiró su fecha. Revisar de nuevo a principios de febrero. <a href="https://travel-europe.europa.eu/etias/faq" target="_blank" rel="noopener">Sitio oficial</a></small></label><span class="when">Febrero</span></div>
+      <div class="row"><input type="checkbox" id="t14" data-k="seguro"><label for="t14"><strong>Seguro de viaje</strong><small>Cobertura médica en Europa, 13 días.</small></label><span class="when">Antes de salir</span></div>
+      <div class="row"><input type="checkbox" id="t15" data-k="offline"><label for="t15"><strong>Mapas sin internet</strong><small>Descargar París y la zona de Royan en Google Maps. Tener eSIM o roaming y cargador portátil.</small></label><span class="when">Antes de salir</span></div>
+      <div class="row"><input type="checkbox" id="t16" data-k="copias"><label for="t16"><strong>Copias digitales de documentos</strong><small>Pasaportes y seguro en la nube y enviados a alguien en Costa Rica. Anotar el teléfono de la embajada de Costa Rica en Francia.</small></label><span class="when">Antes de salir</span></div>
+      <div class="row"><input type="checkbox" id="t17" data-k="ubicacion"><label for="t17"><strong>Compartir ubicación en tiempo real</strong><small>Entre los tres, y definir un punto de encuentro por día.</small></label><span class="when">En el viaje</span></div>
     </div>
   </div>
 </section>
@@ -573,8 +510,6 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <div class="cols" style="margin-top:18px">
       <div class="card"><h3>Duc des Lombards</h3><p>Jazz con reserva, alternativa si el Caveau está lleno.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Duc%20des%20Lombards%2C%2042%20Rue%20des%20Lombards%2C%2075001%20Paris" target="_blank" rel="noopener">Mapa</a><a class="chip" href="https://ducdeslombards.com/" target="_blank" rel="noopener">Sitio oficial</a></div></div>
       <div class="card"><h3>Serpent à Plume</h3><p>Bar-lounge en la Place des Vosges, si prefieren cócteles a baile.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Serpent%20%C3%A0%20Plume%2C%2024%20Place%20des%20Vosges%2C%2075003%20Paris" target="_blank" rel="noopener">Mapa</a><a class="chip" href="https://www.opentable.fr/r/serpent-a-plume-paris" target="_blank" rel="noopener">OpenTable</a></div></div>
-      <div class="card"><img class="cimg" src="images/orsay.jpg" alt="Reloj del Musée d'Orsay" loading="lazy"><h3>Musée d'Orsay</h3><p>Impresionistas. Abre martes a domingo, cierra los lunes.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Mus%C3%A9e%20d%27Orsay%2C%20Paris" target="_blank" rel="noopener">Mapa</a></div></div>
-      <div class="card"><h3>Versalles</h3><p>Día completo, solo en el Plan B. Cierra los lunes. RER C hasta Versailles-Château-Rive Gauche.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau%20de%20Versailles" target="_blank" rel="noopener">Mapa</a></div></div>
       <div class="card"><h3>Bosque de Fontainebleau</h3><p>El mejor hiking de la zona de París, día completo. Puede haber lodo en marzo.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=For%C3%AAt%20de%20Fontainebleau" target="_blank" rel="noopener">Mapa</a></div></div>
       <div class="card"><h3>Île de la Cité</h3><p>Paseo corto, cerca de Saint-Michel. Cabe antes del Caveau.</p><div class="chips"><a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%8Ele%20de%20la%20Cit%C3%A9%2C%20Paris" target="_blank" rel="noopener">Mapa</a></div></div>
     </div>
@@ -588,9 +523,10 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     <div class="note">
       <ol style="margin:0;padding-left:1.2em">
         <li><strong>Plan A o Plan B.</strong> El A incluye Médis, a unos 500 km de París (de 3h45 a 5h20 en tren, unas 4h45 en carro, por lado). El B no va a Royan ni a Médis y se queda en París y alrededores.</li>
-        <li>Cuántas noches de fiesta quieren.</li>
-        <li>Cuándo llegan realmente a París (¿1 o 2 de marzo?).</li>
+        <li><strong>Hospedaje:</strong> descuento real de Fabiana en Hilton, y si ese cuarto sirve para 3 personas. Se compara con Airbnb y con el Solar Hotel.</li>
         <li>La mamá: ¿los hospeda en Médis (Plan A, opcional) o viene a París (Plan B, y entonces son 4 personas)? En el segundo caso, qué días llega y cuántas noches se queda.</li>
+        <li>Cuándo llegan realmente a París: ¿26 o 27 de febrero?</li>
+        <li>Cuántas noches de fiesta quieren (hoy hay una: jueves 4 de marzo, y el sábado 27 de febrero queda libre).</li>
         <li>Si la mamá puede recoger en la estación o prestar carro.</li>
         <li>Presupuesto y moneda.</li>
       </ol>
@@ -612,9 +548,9 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
-/* countdown hasta el 1 de marzo 2027 hora de costa rica */
+/* countdown hasta el 26 de febrero 2027 hora de costa rica */
 (function(){
-  var target = new Date("2027-03-01T00:00:00-06:00").getTime();
+  var target = new Date("2027-02-26T00:00:00-06:00").getTime();
   var d=document.getElementById("cd-d"), h=document.getElementById("cd-h"), m=document.getElementById("cd-m");
   function tick(){
     var s = Math.max(0, Math.floor((target - Date.now())/1000));
@@ -661,8 +597,8 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
 
 /* mapas con leaflet, si el cdn no carga pues se queda el aviso */
 (function(){
-  var P = [{"n": "H", "name": "Hotel provisional, zona Saint-Michel", "day": "Día 1", "lat": 48.85332, "lng": 2.34376, "url": "https://www.google.com/maps/search/?api=1&query=Place%20Saint-Michel%2C%20Paris", "cls": ""}, {"n": "2", "name": "Torre Eiffel", "day": "Día 2 · martes", "lat": 48.85826, "lng": 2.2945, "url": "https://www.google.com/maps/search/?api=1&query=Tour%20Eiffel%2C%20Paris", "cls": ""}, {"n": "2", "name": "Arco del Triunfo", "day": "Día 2 · martes", "lat": 48.87378, "lng": 2.29504, "url": "https://www.google.com/maps/search/?api=1&query=Arc%20de%20Triomphe%2C%20Paris", "cls": ""}, {"n": "3", "name": "Museo del Louvre", "day": "Día 3 · miércoles", "lat": 48.86115, "lng": 2.33803, "url": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Louvre%2C%20Paris", "cls": ""}, {"n": "4", "name": "Catacumbas de París", "day": "Día 4 · jueves", "lat": 48.83374, "lng": 2.33229, "url": "https://www.google.com/maps/search/?api=1&query=Catacombes%20de%20Paris%2C%201%20Avenue%20du%20Colonel%20Henri%20Rol-Tanguy%2C%20Paris", "cls": ""}, {"n": "4", "name": "Caveau de la Huchette", "day": "Día 4 · jueves, noche", "lat": 48.85279, "lng": 2.3463, "url": "https://www.google.com/maps/search/?api=1&query=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris", "cls": ""}, {"n": "5", "name": "Gare Montparnasse", "day": "Día 5 (ida) y día 8 (regreso)", "lat": 48.84006, "lng": 2.31911, "url": "https://www.google.com/maps/search/?api=1&query=Gare%20Montparnasse%2C%20Paris", "cls": ""}, {"n": "9", "name": "Sacré-Cœur y Montmartre", "day": "Día 9 · martes", "lat": 48.88681, "lng": 2.34302, "url": "https://www.google.com/maps/search/?api=1&query=Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris", "cls": ""}, {"n": "9", "name": "Musée d'Orsay", "day": "Día 9 · opción", "lat": 48.85992, "lng": 2.32658, "url": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20d%27Orsay%2C%20Paris", "cls": ""}, {"n": "i", "name": "Serpent à Plume", "day": "Idea en la banca", "lat": 48.85613, "lng": 2.3667, "url": "https://www.google.com/maps/search/?api=1&query=Serpent%20%C3%A0%20Plume%2C%2024%20Place%20des%20Vosges%2C%20Paris", "cls": "idea"}];
-  var R = [{"n": "M", "name": "Médis (zona de la mamá)", "day": "Días 5 a 8", "lat": 45.64225, "lng": -0.96603, "url": "https://www.google.com/maps/search/?api=1&query=M%C3%A9dis%2C%2017600", "cls": "home"},{"n": "5", "name": "Estación de Royan", "day": "Día 5 y día 8", "lat": 45.62633, "lng": -1.01622, "url": "https://www.google.com/maps/search/?api=1&query=Gare%20de%20Royan", "cls": ""}, {"n": "6", "name": "Pointe de Suzac", "day": "Días 6 y 7 · hiking", "lat": 45.57758, "lng": -0.99195, "url": "https://www.google.com/maps/search/?api=1&query=Pointe%20de%20Suzac", "cls": ""}, {"n": "7", "name": "Forêt de la Coubre", "day": "Días 6 y 7 · hiking", "lat": 45.74348, "lng": -1.20758, "url": "https://www.google.com/maps/search/?api=1&query=For%C3%AAt%20de%20la%20Coubre", "cls": ""}];
+  var P = [{"n": "H", "name": "Hotel provisional, zona Saint-Michel", "day": "Día 1", "lat": 48.85332, "lng": 2.34376, "url": "https://www.google.com/maps/search/?api=1&query=Place%20Saint-Michel%2C%20Paris", "cls": ""}, {"n": "2", "name": "Torre Eiffel", "day": "Día 2 · sábado 27 feb", "lat": 48.85826, "lng": 2.2945, "url": "https://www.google.com/maps/search/?api=1&query=Tour%20Eiffel%2C%20Paris", "cls": ""}, {"n": "2", "name": "Arco del Triunfo", "day": "Día 2 · sábado 27 feb", "lat": 48.87378, "lng": 2.29504, "url": "https://www.google.com/maps/search/?api=1&query=Arc%20de%20Triomphe%2C%20Paris", "cls": ""}, {"n": "3", "name": "Sacré-Cœur y Montmartre", "day": "Día 3 · domingo 28 feb", "lat": 48.88681, "lng": 2.34302, "url": "https://www.google.com/maps/search/?api=1&query=Basilique%20du%20Sacr%C3%A9-C%C5%93ur%2C%20Paris", "cls": ""}, {"n": "4", "name": "Museo del Louvre", "day": "Día 4 · lunes 1 mar", "lat": 48.86115, "lng": 2.33803, "url": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20du%20Louvre%2C%20Paris", "cls": ""}, {"n": "5", "name": "Musée d'Orsay", "day": "Día 5 · martes 2 mar", "lat": 48.85992, "lng": 2.32658, "url": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e%20d%27Orsay%2C%20Paris", "cls": ""}, {"n": "7", "name": "Catacumbas de París", "day": "Día 7 · jueves 4 mar", "lat": 48.83374, "lng": 2.33229, "url": "https://www.google.com/maps/search/?api=1&query=Catacombes%20de%20Paris%2C%201%20Avenue%20du%20Colonel%20Henri%20Rol-Tanguy%2C%20Paris", "cls": ""}, {"n": "7", "name": "Caveau de la Huchette", "day": "Día 7 · jueves 4 mar, noche", "lat": 48.85279, "lng": 2.3463, "url": "https://www.google.com/maps/search/?api=1&query=Caveau%20de%20la%20Huchette%2C%205%20Rue%20de%20la%20Huchette%2C%20Paris", "cls": ""}, {"n": "8", "name": "Gare Montparnasse", "day": "Día 8 (ida) y día 11 (regreso)", "lat": 48.84006, "lng": 2.31911, "url": "https://www.google.com/maps/search/?api=1&query=Gare%20Montparnasse%2C%20Paris", "cls": ""}, {"n": "i", "name": "Serpent à Plume", "day": "Idea en la banca", "lat": 48.85613, "lng": 2.3667, "url": "https://www.google.com/maps/search/?api=1&query=Serpent%20%C3%A0%20Plume%2C%2024%20Place%20des%20Vosges%2C%20Paris", "cls": "idea"}];
+  var R = [{"n": "M", "name": "Médis, casa de la mamá (Rue des Sports)", "day": "Días 8 a 11", "lat": 45.64225, "lng": -0.96603, "url": "https://www.google.com/maps/search/?api=1&query=Rue%20des%20Sports%2C%2017600%20M%C3%A9dis", "cls": "home"}, {"n": "8", "name": "Estación de Royan", "day": "Día 8 y día 11", "lat": 45.62633, "lng": -1.01622, "url": "https://www.google.com/maps/search/?api=1&query=Gare%20de%20Royan", "cls": ""}, {"n": "9", "name": "Pointe de Suzac", "day": "Días 9 y 10 · hiking", "lat": 45.57758, "lng": -0.99195, "url": "https://www.google.com/maps/search/?api=1&query=Pointe%20de%20Suzac", "cls": ""}, {"n": "10", "name": "Forêt de la Coubre", "day": "Días 9 y 10 · hiking", "lat": 45.74348, "lng": -1.20758, "url": "https://www.google.com/maps/search/?api=1&query=For%C3%AAt%20de%20la%20Coubre", "cls": ""}];
   function noMap(id){ var e=document.getElementById(id); e.innerHTML='<p style="padding:20px;color:var(--dim)">No se pudo cargar el mapa. Usa la tabla de ubicaciones de abajo.</p>'; }
   if (typeof L === "undefined"){ noMap("map-paris"); noMap("map-royan"); return; }
   function base(id){
@@ -684,32 +620,43 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
   mp.fitBounds(P.map(function(p){return [p.lat,p.lng];}),{padding:[30,30]});
   var rb = R.map(function(p){ pin(mr,p); return [p.lat,p.lng]; });
   mr.fitBounds(rb,{padding:[40,40]});
-  window.__mr = mr; window.__rb = rb;
 })();
 
-/* tabla de hospedaje: recalcula colones segun tipo de cambio y escenario */
+/* tabla de hospedaje: recalcula segun escenario, tipo de cambio, descuento hilton y tarifas airbnb */
 (function(){
-  var fx=document.getElementById("fx"), esc=document.getElementById("esc"); if(!fx||!esc) return;
-  var DEF=477, USD=442.8;
+  var $=function(i){return document.getElementById(i);};
+  var fx=$("fx"), esc=$("esc"), dc=$("disc"), fe=$("fee"), best=$("best");
+  if(!fx||!esc||!dc||!fe) return;
+  var DEF=477, rows=[].slice.call(document.querySelectorAll("#opts tbody tr[data-g]"));
+  function num(el,def,max){ var v=parseFloat(String(el.value).replace(",",".")); return (v>=0&&v<=max)?v:def; }
   function fmt(x){ return "₡"+(Math.round(x/1000)*1000).toLocaleString("de-DE"); }
+  function rng(lo,hi,desde){ return desde ? "desde "+fmt(lo) : fmt(lo)+" a "+fmt(hi); }
   function paint(){
-    var r=parseFloat(String(fx.value).replace(",","."));
-    if(!(r>0)) r=DEF;
+    var r=num(fx,DEF,5000); if(!(r>0)) r=DEF;
+    var d=num(dc,35,90)/100, f=num(fe,15,60)/100;
     var sc=esc.value.split("|"), noches=+sc[0], pers=+sc[1], cuartos=Math.ceil(pers/3);
-    document.getElementById("th-n").textContent=noches+" noches en colones";
-    document.querySelectorAll("#opts .eur").forEach(function(e){
-      if(e.dataset.k==="pp") e.textContent=e.dataset.a+" a "+e.dataset.b+" € (x"+pers+")";
+    $("th-n").textContent=noches+" noches en colones";
+    var res=[];
+    rows.forEach(function(tr){
+      var g=tr.dataset.g, a=+tr.dataset.a, b=+tr.dataset.b, k=tr.dataset.k, desde=(a===b);
+      var m = k==="pp"?pers:(k==="apt"?1:cuartos);
+      var fac = g==="hilton"?(1-d):(g==="airbnb"?(1+f):1);
+      var lo=a*m*fac*r, hi=b*m*fac*r;
+      tr.querySelector(".c1").textContent=rng(lo,hi,desde);
+      tr.querySelector(".cn").textContent=rng(lo*noches,hi*noches,desde);
+      var e=tr.querySelector(".eur");
+      if(g==="hilton") e.textContent=a+" € (con descuento: "+Math.round(a*(1-d))+" €)";
+      if(k==="pp") e.textContent=a+" a "+b+" € (x"+pers+")";
+      res.push({name:tr.dataset.name,g:g,lo:lo*noches});
     });
-    document.querySelectorAll("#opts .crc").forEach(function(e){
-      var a=+e.dataset.a,b=+e.dataset.b,n=e.dataset.n==="1"?1:noches;
-      var m=e.dataset.k==="pp"?pers:cuartos, rate=e.dataset.usd?USD:r;
-      var lo=a*m*n*rate, hi=b*m*n*rate;
-      e.textContent=(a===b?"desde "+fmt(lo):fmt(lo)+" a "+fmt(hi));
-    });
+    function min(g){ var x=res.filter(function(q){return !g||q.g===g;}); return x.reduce(function(m,q){return q.lo<m.lo?q:m;},x[0]); }
+    var all=min(), h=min("hilton"), ab=min("airbnb");
+    var cmp = h.lo<=ab.lo ? "El Hilton más barato sale "+fmt(ab.lo-h.lo)+" menos que el Airbnb promedio." : "El Airbnb promedio sale "+fmt(h.lo-ab.lo)+" menos que el Hilton más barato.";
+    best.innerHTML="<strong>Resumen del escenario ("+noches+" noches, "+pers+" personas):</strong> lo más barato, en el mejor caso, es "+all.name+" (desde "+fmt(all.lo)+"). El Hilton más barato con "+Math.round(d*100)+" % de descuento es "+h.name+" (desde "+fmt(h.lo)+"), y el Airbnb promedio es desde "+fmt(ab.lo)+" con "+Math.round(f*100)+" % de tarifas. "+cmp;
   }
-  fx.addEventListener("input",paint);
+  [fx,dc,fe].forEach(function(el){ el.addEventListener("input",paint); });
   esc.addEventListener("change",paint);
-  document.getElementById("fx-reset").addEventListener("click",function(){ fx.value=DEF; paint(); });
+  $("fx-reset").addEventListener("click",function(){ fx.value=DEF; dc.value=35; fe.value=15; esc.value="9|3"; paint(); });
   paint();
 })();
 
@@ -742,41 +689,6 @@ footer{margin-top:64px;padding:28px 0 56px;border-top:1px solid var(--line);colo
     var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ init(); io.disconnect(); } },{rootMargin:"300px"});
     io.observe(box);
   } else { init(); }
-})();
-
-/* ubicacion privada de la mama, solo localstorage, nunca va al repo */
-(function(){
-  var KEY="francia-2027-mama", inp=document.getElementById("priv-in"), box=document.getElementById("priv-links"), marker=null;
-  function parse(t){
-    var m = (t||"").match(/(-?\d{1,3}\.\d+)[\s,;]+(-?\d{1,3}\.\d+)/);
-    return m ? [parseFloat(m[1]),parseFloat(m[2])] : null;
-  }
-  function show(ll){
-    box.innerHTML=""; box.hidden=!ll;
-    if (marker && window.__mr){ window.__mr.removeLayer(marker); marker=null; }
-    if(!ll) return;
-    function chip(t,h){ var a=document.createElement("a"); a.className="chip"; a.href=h; a.target="_blank"; a.rel="noopener"; a.textContent=t; box.appendChild(a); }
-    var q = ll[0]+","+ll[1];
-    chip("Abrir la casa en Maps","https://www.google.com/maps/search/?api=1&query="+q);
-    chip("Cómo llegar desde la estación de Royan","https://www.google.com/maps/dir/?api=1&origin=Gare+de+Royan&destination="+q+"&travelmode=driving");
-    chip("Ruta desde mi ubicación","https://www.google.com/maps/dir/?api=1&destination="+q);
-    if (window.__mr && typeof L!=="undefined"){
-      var ic=L.divIcon({className:"pin home",html:"<span>C</span>",iconSize:[28,28],iconAnchor:[14,14]});
-      marker=L.marker(ll,{icon:ic}).addTo(window.__mr).bindPopup("Punto exacto de la casa");
-      window.__mr.fitBounds(window.__rb.concat([ll]),{padding:[40,40]});
-    }
-  }
-  var saved=null; try{ saved=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
-  if (saved){ inp.value = saved[0]+", "+saved[1]; show(saved); }
-  document.getElementById("priv-save").addEventListener("click",function(){
-    var ll=parse(inp.value);
-    if(!ll){ alert("No encontré coordenadas. Pega algo como 48.8584, 2.2945 o el link largo de Google Maps."); return; }
-    try{ localStorage.setItem(KEY,JSON.stringify(ll)); }catch(e){}
-    show(ll);
-  });
-  document.getElementById("priv-clear").addEventListener("click",function(){
-    try{ localStorage.removeItem(KEY); }catch(e){} inp.value=""; show(null);
-  });
 })();
 </script>
 </body>
